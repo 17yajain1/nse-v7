@@ -1,0 +1,16 @@
+upstox_token.json
+upstox_creds.json
+.env
+signal_history.json
+star_trades.json
+quality_trades.json
+quality_dataset.json
+__pycache__/
+*.pyc
+*.pyo
+venv/
+env/
+.venv/
+*.bat
+*.log
+.DS_Store

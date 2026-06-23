@@ -1,0 +1,1465 @@
+{
+  "days": {
+    "2026-05-20": {
+      "date": "2026-05-20",
+      "recorded_at": "2026-05-20T17:10:07.487579",
+      "trades": [
+        {
+          "symbol": "MARICO",
+          "signal": "BUY",
+          "tier": "INSTANT",
+          "confidence": 83,
+          "rr": 2.0,
+          "outcome": "TIMEOUT",
+          "won": false,
+          "pnl_pct": 0.12
+        },
+        {
+          "symbol": "DMART",
+          "signal": "BUY",
+          "tier": "CONFIRMED",
+          "confidence": 71,
+          "rr": 1.67,
+          "outcome": "TIMEOUT",
+          "won": false,
+          "pnl_pct": 0.16
+        },
+        {
+          "symbol": "BERGEPAINT",
+          "signal": "BUY",
+          "tier": "INSTANT",
+          "confidence": 83,
+          "rr": 1.66,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.36
+        },
+        {
+          "symbol": "COALINDIA",
+          "signal": "SHORT",
+          "tier": "CONFIRMED",
+          "confidence": 73,
+          "rr": 2.0,
+          "outcome": "TIMEOUT",
+          "won": false,
+          "pnl_pct": -0.02
+        },
+        {
+          "symbol": "EICHERMOT",
+          "signal": "SHORT",
+          "tier": "CONFIRMED",
+          "confidence": 81,
+          "rr": 1.86,
+          "outcome": "TIMEOUT",
+          "won": false,
+          "pnl_pct": -0.1
+        },
+        {
+          "symbol": "GRASIM",
+          "signal": "BUY",
+          "tier": "STABLE",
+          "confidence": 98,
+          "rr": 1.67,
+          "outcome": "TIMEOUT",
+          "won": false,
+          "pnl_pct": 0.1
+        },
+        {
+          "symbol": "TITAN",
+          "signal": "BUY",
+          "tier": "STABLE",
+          "confidence": 86,
+          "rr": 2.0,
+          "outcome": "TIMEOUT",
+          "won": false,
+          "pnl_pct": -0.09
+        },
+        {
+          "symbol": "SBICARD",
+          "signal": "BUY",
+          "tier": "INSTANT",
+          "confidence": 90,
+          "rr": 2.0,
+          "outcome": "TIMEOUT",
+          "won": false,
+          "pnl_pct": 0.23
+        },
+        {
+          "symbol": "PAGEIND",
+          "signal": "BUY",
+          "tier": "INSTANT",
+          "confidence": 83,
+          "rr": 2.0,
+          "outcome": "TIMEOUT",
+          "won": false,
+          "pnl_pct": 0.13
+        },
+        {
+          "symbol": "NMDC",
+          "signal": "BUY",
+          "tier": "STABLE",
+          "confidence": 88,
+          "rr": 2.0,
+          "outcome": "TIMEOUT",
+          "won": false,
+          "pnl_pct": -0.02
+        },
+        {
+          "symbol": "HDFCAMC",
+          "signal": "BUY",
+          "tier": "CONFIRMED",
+          "confidence": 82,
+          "rr": 1.67,
+          "outcome": "TIMEOUT",
+          "won": false,
+          "pnl_pct": -0.18
+        },
+        {
+          "symbol": "BPCL",
+          "signal": "BUY",
+          "tier": "STABLE",
+          "confidence": 99,
+          "rr": 1.66,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.36
+        },
+        {
+          "symbol": "NESTLEIND",
+          "signal": "BUY",
+          "tier": "INSTANT",
+          "confidence": 89,
+          "rr": 2.0,
+          "outcome": "TIMEOUT",
+          "won": false,
+          "pnl_pct": 0.08
+        },
+        {
+          "symbol": "HCLTECH",
+          "signal": "SHORT",
+          "tier": "STABLE",
+          "confidence": 74,
+          "rr": 2.0,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.3
+        },
+        {
+          "symbol": "BAJAJFINSV",
+          "signal": "SHORT",
+          "tier": "CONFIRMED",
+          "confidence": 74,
+          "rr": 1.81,
+          "outcome": "TIMEOUT",
+          "won": false,
+          "pnl_pct": 0.45
+        },
+        {
+          "symbol": "BAJAJ-AUTO",
+          "signal": "BUY",
+          "tier": "STABLE",
+          "confidence": 71,
+          "rr": 1.67,
+          "outcome": "TIMEOUT",
+          "won": false,
+          "pnl_pct": -0.1
+        },
+        {
+          "symbol": "APOLLOHOSP",
+          "signal": "BUY",
+          "tier": "INSTANT",
+          "confidence": 80,
+          "rr": 2.0,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.3
+        },
+        {
+          "symbol": "SHREECEM",
+          "signal": "BUY",
+          "tier": "CONFIRMED",
+          "confidence": 78,
+          "rr": 2.0,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.3
+        },
+        {
+          "symbol": "GRASIM",
+          "signal": "BUY",
+          "tier": "STABLE",
+          "confidence": 99,
+          "rr": 2.0,
+          "outcome": "TIMEOUT",
+          "won": false,
+          "pnl_pct": 0.29
+        },
+        {
+          "symbol": "WIPRO",
+          "signal": "BUY",
+          "tier": "CONFIRMED",
+          "confidence": 91,
+          "rr": 1.66,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.36
+        },
+        {
+          "symbol": "TATAMOTORS",
+          "signal": "BUY",
+          "tier": "STABLE",
+          "confidence": 83,
+          "rr": 2.0,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.3
+        },
+        {
+          "symbol": "ICICIBANK",
+          "signal": "BUY",
+          "tier": "STABLE",
+          "confidence": 78,
+          "rr": 2.0,
+          "outcome": "TIMEOUT",
+          "won": false,
+          "pnl_pct": -0.06
+        },
+        {
+          "symbol": "VOLTAS",
+          "signal": "BUY",
+          "tier": "STABLE",
+          "confidence": 91,
+          "rr": 1.67,
+          "outcome": "TIMEOUT",
+          "won": false,
+          "pnl_pct": 0.02
+        },
+        {
+          "symbol": "TORNTPHARM",
+          "signal": "BUY",
+          "tier": "INSTANT",
+          "confidence": 83,
+          "rr": 2.0,
+          "outcome": "WIN",
+          "won": true,
+          "pnl_pct": 0.6
+        },
+        {
+          "symbol": "SRF",
+          "signal": "BUY",
+          "tier": "INSTANT",
+          "confidence": 83,
+          "rr": 1.67,
+          "outcome": "TIMEOUT",
+          "won": false,
+          "pnl_pct": -0.21
+        },
+        {
+          "symbol": "SBICARD",
+          "signal": "BUY",
+          "tier": "CONFIRMED",
+          "confidence": 88,
+          "rr": 1.9,
+          "outcome": "TIMEOUT",
+          "won": false,
+          "pnl_pct": 0.22
+        },
+        {
+          "symbol": "NMDC",
+          "signal": "BUY",
+          "tier": "STABLE",
+          "confidence": 83,
+          "rr": 1.68,
+          "outcome": "TIMEOUT",
+          "won": false,
+          "pnl_pct": -0.14
+        },
+        {
+          "symbol": "IOC",
+          "signal": "BUY",
+          "tier": "INSTANT",
+          "confidence": 80,
+          "rr": 1.67,
+          "outcome": "WIN",
+          "won": true,
+          "pnl_pct": 0.6
+        },
+        {
+          "symbol": "ADANIGREEN",
+          "signal": "BUY",
+          "tier": "STABLE",
+          "confidence": 83,
+          "rr": 1.67,
+          "outcome": "TIMEOUT",
+          "won": false,
+          "pnl_pct": 0.34
+        },
+        {
+          "symbol": "CIPLA",
+          "signal": "BUY",
+          "tier": "INSTANT",
+          "confidence": 80,
+          "rr": 2.0,
+          "outcome": "TIMEOUT",
+          "won": false,
+          "pnl_pct": 0.04
+        },
+        {
+          "symbol": "TECHM",
+          "signal": "BUY",
+          "tier": "CONFIRMED",
+          "confidence": 83,
+          "rr": 2.0,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.3
+        },
+        {
+          "symbol": "ONGC",
+          "signal": "BUY",
+          "tier": "INSTANT",
+          "confidence": 82,
+          "rr": 1.66,
+          "outcome": "TIMEOUT",
+          "won": false,
+          "pnl_pct": 0.17
+        },
+        {
+          "symbol": "INFY",
+          "signal": "BUY",
+          "tier": "INSTANT",
+          "confidence": 83,
+          "rr": 1.67,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.36
+        },
+        {
+          "symbol": "ADANITRANS",
+          "signal": "BUY",
+          "tier": "INSTANT",
+          "confidence": 83,
+          "rr": 1.79,
+          "outcome": "WIN",
+          "won": true,
+          "pnl_pct": 0.6
+        },
+        {
+          "symbol": "ADANIENT",
+          "signal": "BUY",
+          "tier": "INSTANT",
+          "confidence": 83,
+          "rr": 1.8,
+          "outcome": "TIMEOUT",
+          "won": false,
+          "pnl_pct": -0.03
+        },
+        {
+          "symbol": "BAJAJ-AUTO",
+          "signal": "BUY",
+          "tier": "CONFIRMED",
+          "confidence": 79,
+          "rr": 2.0,
+          "outcome": "TIMEOUT",
+          "won": false,
+          "pnl_pct": 0.09
+        },
+        {
+          "symbol": "DRREDDY",
+          "signal": "SHORT",
+          "tier": "CONFIRMED",
+          "confidence": 74,
+          "rr": 1.67,
+          "outcome": "TIMEOUT",
+          "won": false,
+          "pnl_pct": 0.03
+        },
+        {
+          "symbol": "TATAMOTORS",
+          "signal": "BUY",
+          "tier": "CONFIRMED",
+          "confidence": 78,
+          "rr": 2.0,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.3
+        },
+        {
+          "symbol": "PIDILITIND",
+          "signal": "BUY",
+          "tier": "STABLE",
+          "confidence": 76,
+          "rr": 2.0,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.3
+        },
+        {
+          "symbol": "DLF",
+          "signal": "BUY",
+          "tier": "STABLE",
+          "confidence": 70,
+          "rr": 2.0,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.3
+        },
+        {
+          "symbol": "INDUSINDBK",
+          "signal": "BUY",
+          "tier": "CONFIRMED",
+          "confidence": 81,
+          "rr": 1.67,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.37
+        },
+        {
+          "symbol": "GRASIM",
+          "signal": "BUY",
+          "tier": "CONFIRMED",
+          "confidence": 99,
+          "rr": 1.67,
+          "outcome": "TIMEOUT",
+          "won": false,
+          "pnl_pct": 0.34
+        },
+        {
+          "symbol": "ADANIPORTS",
+          "signal": "BUY",
+          "tier": "CONFIRMED",
+          "confidence": 84,
+          "rr": 2.0,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.3
+        },
+        {
+          "symbol": "INFY",
+          "signal": "BUY",
+          "tier": "CONFIRMED",
+          "confidence": 82,
+          "rr": 2.0,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.3
+        },
+        {
+          "symbol": "ICICIBANK",
+          "signal": "BUY",
+          "tier": "STABLE",
+          "confidence": 83,
+          "rr": 2.0,
+          "outcome": "TIMEOUT",
+          "won": false,
+          "pnl_pct": -0.15
+        },
+        {
+          "symbol": "HDFCBANK",
+          "signal": "BUY",
+          "tier": "CONFIRMED",
+          "confidence": 88,
+          "rr": 2.0,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.3
+        },
+        {
+          "symbol": "VOLTAS",
+          "signal": "BUY",
+          "tier": "STABLE",
+          "confidence": 91,
+          "rr": 2.0,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.3
+        },
+        {
+          "symbol": "SRF",
+          "signal": "BUY",
+          "tier": "CONFIRMED",
+          "confidence": 85,
+          "rr": 2.0,
+          "outcome": "TIMEOUT",
+          "won": false,
+          "pnl_pct": -0.15
+        },
+        {
+          "symbol": "NMDC",
+          "signal": "BUY",
+          "tier": "CONFIRMED",
+          "confidence": 81,
+          "rr": 1.73,
+          "outcome": "WIN_T2",
+          "won": true,
+          "pnl_pct": 1.04
+        },
+        {
+          "symbol": "MFSL",
+          "signal": "BUY",
+          "tier": "CONFIRMED",
+          "confidence": 83,
+          "rr": 2.0,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.3
+        },
+        {
+          "symbol": "IOC",
+          "signal": "BUY",
+          "tier": "STABLE",
+          "confidence": 91,
+          "rr": 2.0,
+          "outcome": "WIN",
+          "won": true,
+          "pnl_pct": 0.6
+        },
+        {
+          "symbol": "INDUSTOWER",
+          "signal": "BUY",
+          "tier": "INSTANT",
+          "confidence": 83,
+          "rr": 1.7,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.35
+        },
+        {
+          "symbol": "COLPAL",
+          "signal": "BUY",
+          "tier": "INSTANT",
+          "confidence": 91,
+          "rr": 2.0,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.3
+        },
+        {
+          "symbol": "AUROPHARMA",
+          "signal": "BUY",
+          "tier": "STABLE",
+          "confidence": 77,
+          "rr": 2.0,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.3
+        },
+        {
+          "symbol": "AMBUJACEM",
+          "signal": "BUY",
+          "tier": "CONFIRMED",
+          "confidence": 94,
+          "rr": 1.71,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.35
+        },
+        {
+          "symbol": "ADANIGREEN",
+          "signal": "BUY",
+          "tier": "STABLE",
+          "confidence": 83,
+          "rr": 2.0,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.3
+        },
+        {
+          "symbol": "ADANIENT",
+          "signal": "BUY",
+          "tier": "CONFIRMED",
+          "confidence": 83,
+          "rr": 2.0,
+          "outcome": "TIMEOUT",
+          "won": false,
+          "pnl_pct": 0.07
+        },
+        {
+          "symbol": "HINDALCO",
+          "signal": "BUY",
+          "tier": "STABLE",
+          "confidence": 78,
+          "rr": 1.88,
+          "outcome": "TIMEOUT",
+          "won": false,
+          "pnl_pct": 0.06
+        },
+        {
+          "symbol": "COALINDIA",
+          "signal": "BUY",
+          "tier": "INSTANT",
+          "confidence": 91,
+          "rr": 2.0,
+          "outcome": "TIMEOUT",
+          "won": false,
+          "pnl_pct": -0.07
+        },
+        {
+          "symbol": "HEROMOTOCO",
+          "signal": "BUY",
+          "tier": "INSTANT",
+          "confidence": 83,
+          "rr": 2.0,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.3
+        },
+        {
+          "symbol": "TECHM",
+          "signal": "BUY",
+          "tier": "CONFIRMED",
+          "confidence": 83,
+          "rr": 2.0,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.3
+        },
+        {
+          "symbol": "ULTRACEMCO",
+          "signal": "BUY",
+          "tier": "CONFIRMED",
+          "confidence": 74,
+          "rr": 1.67,
+          "outcome": "TIMEOUT",
+          "won": false,
+          "pnl_pct": 0.01
+        },
+        {
+          "symbol": "PNB",
+          "signal": "BUY",
+          "tier": "STABLE",
+          "confidence": 81,
+          "rr": 1.88,
+          "outcome": "TIMEOUT",
+          "won": false,
+          "pnl_pct": 0.16
+        },
+        {
+          "symbol": "JUBLFOOD",
+          "signal": "BUY",
+          "tier": "STABLE",
+          "confidence": 81,
+          "rr": 2.0,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.3
+        },
+        {
+          "symbol": "DLF",
+          "signal": "BUY",
+          "tier": "CONFIRMED",
+          "confidence": 88,
+          "rr": 1.67,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.36
+        },
+        {
+          "symbol": "CHOLAFIN",
+          "signal": "BUY",
+          "tier": "STABLE",
+          "confidence": 91,
+          "rr": 1.89,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.32
+        },
+        {
+          "symbol": "BOSCHLTD",
+          "signal": "BUY",
+          "tier": "INSTANT",
+          "confidence": 83,
+          "rr": 2.0,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.3
+        },
+        {
+          "symbol": "GRASIM",
+          "signal": "BUY",
+          "tier": "INSTANT",
+          "confidence": 98,
+          "rr": 1.67,
+          "outcome": "WIN",
+          "won": true,
+          "pnl_pct": 1.15
+        },
+        {
+          "symbol": "DRREDDY",
+          "signal": "BUY",
+          "tier": "STABLE",
+          "confidence": 72,
+          "rr": 2.0,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.3
+        },
+        {
+          "symbol": "BAJAJFINSV",
+          "signal": "BUY",
+          "tier": "INSTANT",
+          "confidence": 82,
+          "rr": 2.0,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.3
+        },
+        {
+          "symbol": "TITAN",
+          "signal": "BUY",
+          "tier": "CONFIRMED",
+          "confidence": 81,
+          "rr": 1.67,
+          "outcome": "TIMEOUT",
+          "won": false,
+          "pnl_pct": 0.07
+        },
+        {
+          "symbol": "LT",
+          "signal": "BUY",
+          "tier": "STABLE",
+          "confidence": 83,
+          "rr": 2.0,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.3
+        },
+        {
+          "symbol": "ICICIBANK",
+          "signal": "BUY",
+          "tier": "STABLE",
+          "confidence": 76,
+          "rr": 1.84,
+          "outcome": "TIMEOUT",
+          "won": false,
+          "pnl_pct": -0.05
+        },
+        {
+          "symbol": "INFY",
+          "signal": "BUY",
+          "tier": "CONFIRMED",
+          "confidence": 83,
+          "rr": 2.0,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.3
+        },
+        {
+          "symbol": "HDFCBANK",
+          "signal": "BUY",
+          "tier": "CONFIRMED",
+          "confidence": 82,
+          "rr": 2.0,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.3
+        },
+        {
+          "symbol": "VOLTAS",
+          "signal": "BUY",
+          "tier": "STABLE",
+          "confidence": 91,
+          "rr": 2.0,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.3
+        },
+        {
+          "symbol": "JINDALSTEL",
+          "signal": "BUY",
+          "tier": "STABLE",
+          "confidence": 98,
+          "rr": 1.7,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.35
+        },
+        {
+          "symbol": "IOC",
+          "signal": "BUY",
+          "tier": "CONFIRMED",
+          "confidence": 91,
+          "rr": 2.0,
+          "outcome": "WIN",
+          "won": true,
+          "pnl_pct": 0.6
+        },
+        {
+          "symbol": "INDUSTOWER",
+          "signal": "BUY",
+          "tier": "CONFIRMED",
+          "confidence": 83,
+          "rr": 1.66,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.36
+        },
+        {
+          "symbol": "BIOCON",
+          "signal": "BUY",
+          "tier": "STABLE",
+          "confidence": 91,
+          "rr": 1.67,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.36
+        },
+        {
+          "symbol": "BANDHANBNK",
+          "signal": "BUY",
+          "tier": "STABLE",
+          "confidence": 90,
+          "rr": 1.66,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.36
+        },
+        {
+          "symbol": "AUROPHARMA",
+          "signal": "BUY",
+          "tier": "STABLE",
+          "confidence": 83,
+          "rr": 2.0,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.3
+        },
+        {
+          "symbol": "ADANIGREEN",
+          "signal": "BUY",
+          "tier": "CONFIRMED",
+          "confidence": 83,
+          "rr": 1.67,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.36
+        },
+        {
+          "symbol": "SBILIFE",
+          "signal": "BUY",
+          "tier": "INSTANT",
+          "confidence": 83,
+          "rr": 2.0,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.3
+        },
+        {
+          "symbol": "HEROMOTOCO",
+          "signal": "BUY",
+          "tier": "STABLE",
+          "confidence": 77,
+          "rr": 2.0,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.3
+        },
+        {
+          "symbol": "KOTAKBANK",
+          "signal": "BUY",
+          "tier": "STABLE",
+          "confidence": 74,
+          "rr": 2.0,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.3
+        },
+        {
+          "symbol": "TCS",
+          "signal": "BUY",
+          "tier": "CONFIRMED",
+          "confidence": 83,
+          "rr": 2.0,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.3
+        },
+        {
+          "symbol": "SBICARD",
+          "signal": "BUY",
+          "tier": "STABLE",
+          "confidence": 83,
+          "rr": 2.0,
+          "outcome": "TIMEOUT",
+          "won": false,
+          "pnl_pct": 0.33
+        },
+        {
+          "symbol": "PNB",
+          "signal": "BUY",
+          "tier": "STABLE",
+          "confidence": 87,
+          "rr": 1.88,
+          "outcome": "TIMEOUT",
+          "won": false,
+          "pnl_pct": 0.26
+        },
+        {
+          "symbol": "PIDILITIND",
+          "signal": "BUY",
+          "tier": "STABLE",
+          "confidence": 75,
+          "rr": 2.0,
+          "outcome": "TIMEOUT",
+          "won": false,
+          "pnl_pct": 0.54
+        },
+        {
+          "symbol": "HAVELLS",
+          "signal": "BUY",
+          "tier": "STABLE",
+          "confidence": 74,
+          "rr": 2.0,
+          "outcome": "TIMEOUT",
+          "won": false,
+          "pnl_pct": -0.06
+        },
+        {
+          "symbol": "BERGEPAINT",
+          "signal": "BUY",
+          "tier": "INSTANT",
+          "confidence": 91,
+          "rr": 2.0,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.3
+        },
+        {
+          "symbol": "TATASTEEL",
+          "signal": "BUY",
+          "tier": "STABLE",
+          "confidence": 79,
+          "rr": 1.68,
+          "outcome": "WIN",
+          "won": true,
+          "pnl_pct": 0.6
+        },
+        {
+          "symbol": "MARUTI",
+          "signal": "BUY",
+          "tier": "STABLE",
+          "confidence": 76,
+          "rr": 2.0,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.3
+        },
+        {
+          "symbol": "AXISBANK",
+          "signal": "BUY",
+          "tier": "STABLE",
+          "confidence": 86,
+          "rr": 2.0,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.3
+        },
+        {
+          "symbol": "LT",
+          "signal": "BUY",
+          "tier": "STABLE",
+          "confidence": 77,
+          "rr": 2.0,
+          "outcome": "TIMEOUT",
+          "won": false,
+          "pnl_pct": -0.05
+        },
+        {
+          "symbol": "ICICIBANK",
+          "signal": "BUY",
+          "tier": "STABLE",
+          "confidence": 82,
+          "rr": 2.0,
+          "outcome": "TIMEOUT",
+          "won": false,
+          "pnl_pct": 0.12
+        },
+        {
+          "symbol": "VOLTAS",
+          "signal": "BUY",
+          "tier": "INSTANT",
+          "confidence": 86,
+          "rr": 1.67,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.36
+        },
+        {
+          "symbol": "BIOCON",
+          "signal": "BUY",
+          "tier": "STABLE",
+          "confidence": 78,
+          "rr": 1.67,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.38
+        },
+        {
+          "symbol": "BANDHANBNK",
+          "signal": "BUY",
+          "tier": "CONFIRMED",
+          "confidence": 83,
+          "rr": 1.66,
+          "outcome": "WIN",
+          "won": true,
+          "pnl_pct": 0.62
+        },
+        {
+          "symbol": "UPL",
+          "signal": "BUY",
+          "tier": "STABLE",
+          "confidence": 94,
+          "rr": 2.0,
+          "outcome": "WIN",
+          "won": true,
+          "pnl_pct": 0.6
+        },
+        {
+          "symbol": "SHREECEM",
+          "signal": "BUY",
+          "tier": "CONFIRMED",
+          "confidence": 83,
+          "rr": 1.84,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.33
+        },
+        {
+          "symbol": "HEROMOTOCO",
+          "signal": "BUY",
+          "tier": "CONFIRMED",
+          "confidence": 81,
+          "rr": 1.93,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.31
+        },
+        {
+          "symbol": "DRREDDY",
+          "signal": "BUY",
+          "tier": "STABLE",
+          "confidence": 71,
+          "rr": 1.9,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.32
+        },
+        {
+          "symbol": "DIVISLAB",
+          "signal": "BUY",
+          "tier": "INSTANT",
+          "confidence": 83,
+          "rr": 2.0,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.3
+        },
+        {
+          "symbol": "TCS",
+          "signal": "BUY",
+          "tier": "STABLE",
+          "confidence": 83,
+          "rr": 2.0,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.3
+        },
+        {
+          "symbol": "PNB",
+          "signal": "BUY",
+          "tier": "STABLE",
+          "confidence": 77,
+          "rr": 1.72,
+          "outcome": "TIMEOUT",
+          "won": false,
+          "pnl_pct": 0.37
+        },
+        {
+          "symbol": "JUBLFOOD",
+          "signal": "BUY",
+          "tier": "CONFIRMED",
+          "confidence": 78,
+          "rr": 1.72,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.36
+        },
+        {
+          "symbol": "IOC",
+          "signal": "BUY",
+          "tier": "STABLE",
+          "confidence": 91,
+          "rr": 2.0,
+          "outcome": "WIN",
+          "won": true,
+          "pnl_pct": 0.6
+        },
+        {
+          "symbol": "HAVELLS",
+          "signal": "BUY",
+          "tier": "STABLE",
+          "confidence": 75,
+          "rr": 2.0,
+          "outcome": "TIMEOUT",
+          "won": false,
+          "pnl_pct": 0.0
+        },
+        {
+          "symbol": "MARUTI",
+          "signal": "BUY",
+          "tier": "STABLE",
+          "confidence": 71,
+          "rr": 2.0,
+          "outcome": "TIMEOUT",
+          "won": false,
+          "pnl_pct": -0.15
+        },
+        {
+          "symbol": "LT",
+          "signal": "BUY",
+          "tier": "CONFIRMED",
+          "confidence": 91,
+          "rr": 2.0,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.3
+        },
+        {
+          "symbol": "INFY",
+          "signal": "BUY",
+          "tier": "STABLE",
+          "confidence": 82,
+          "rr": 2.0,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.3
+        },
+        {
+          "symbol": "VOLTAS",
+          "signal": "BUY",
+          "tier": "CONFIRMED",
+          "confidence": 83,
+          "rr": 1.67,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.36
+        },
+        {
+          "symbol": "TVSMOTOR",
+          "signal": "BUY",
+          "tier": "CONFIRMED",
+          "confidence": 87,
+          "rr": 2.0,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.3
+        },
+        {
+          "symbol": "MUTHOOTFIN",
+          "signal": "BUY",
+          "tier": "CONFIRMED",
+          "confidence": 86,
+          "rr": 2.0,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.3
+        },
+        {
+          "symbol": "MPHASIS",
+          "signal": "BUY",
+          "tier": "CONFIRMED",
+          "confidence": 83,
+          "rr": 1.75,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.34
+        },
+        {
+          "symbol": "GODREJCP",
+          "signal": "BUY",
+          "tier": "INSTANT",
+          "confidence": 83,
+          "rr": 2.0,
+          "outcome": "WIN",
+          "won": true,
+          "pnl_pct": 0.6
+        },
+        {
+          "symbol": "DABUR",
+          "signal": "BUY",
+          "tier": "CONFIRMED",
+          "confidence": 98,
+          "rr": 2.0,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.3
+        },
+        {
+          "symbol": "CHOLAFIN",
+          "signal": "BUY",
+          "tier": "CONFIRMED",
+          "confidence": 91,
+          "rr": 2.0,
+          "outcome": "TIMEOUT",
+          "won": false,
+          "pnl_pct": -0.11
+        },
+        {
+          "symbol": "BIOCON",
+          "signal": "BUY",
+          "tier": "INSTANT",
+          "confidence": 98,
+          "rr": 1.67,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.36
+        },
+        {
+          "symbol": "UPL",
+          "signal": "BUY",
+          "tier": "CONFIRMED",
+          "confidence": 98,
+          "rr": 2.0,
+          "outcome": "WIN",
+          "won": true,
+          "pnl_pct": 0.6
+        },
+        {
+          "symbol": "BPCL",
+          "signal": "BUY",
+          "tier": "INSTANT",
+          "confidence": 91,
+          "rr": 1.66,
+          "outcome": "WIN",
+          "won": true,
+          "pnl_pct": 0.6
+        },
+        {
+          "symbol": "SHREECEM",
+          "signal": "BUY",
+          "tier": "INSTANT",
+          "confidence": 83,
+          "rr": 2.0,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.3
+        },
+        {
+          "symbol": "DRREDDY",
+          "signal": "BUY",
+          "tier": "CONFIRMED",
+          "confidence": 80,
+          "rr": 2.0,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.3
+        },
+        {
+          "symbol": "NTPC",
+          "signal": "BUY",
+          "tier": "INSTANT",
+          "confidence": 90,
+          "rr": 2.0,
+          "outcome": "TIMEOUT",
+          "won": false,
+          "pnl_pct": 0.08
+        },
+        {
+          "symbol": "WIPRO",
+          "signal": "BUY",
+          "tier": "CONFIRMED",
+          "confidence": 91,
+          "rr": 2.0,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.3
+        },
+        {
+          "symbol": "TCS",
+          "signal": "BUY",
+          "tier": "CONFIRMED",
+          "confidence": 83,
+          "rr": 2.0,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.3
+        },
+        {
+          "symbol": "ICICIBANK",
+          "signal": "BUY",
+          "tier": "CONFIRMED",
+          "confidence": 80,
+          "rr": 2.0,
+          "outcome": "TIMEOUT",
+          "won": false,
+          "pnl_pct": 0.24
+        },
+        {
+          "symbol": "PNB",
+          "signal": "BUY",
+          "tier": "CONFIRMED",
+          "confidence": 81,
+          "rr": 2.0,
+          "outcome": "WIN",
+          "won": true,
+          "pnl_pct": 0.59
+        },
+        {
+          "symbol": "PIDILITIND",
+          "signal": "BUY",
+          "tier": "CONFIRMED",
+          "confidence": 72,
+          "rr": 1.69,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.35
+        },
+        {
+          "symbol": "IOC",
+          "signal": "BUY",
+          "tier": "CONFIRMED",
+          "confidence": 91,
+          "rr": 1.78,
+          "outcome": "WIN",
+          "won": true,
+          "pnl_pct": 0.6
+        },
+        {
+          "symbol": "IGL",
+          "signal": "BUY",
+          "tier": "INSTANT",
+          "confidence": 83,
+          "rr": 2.0,
+          "outcome": "TIMEOUT",
+          "won": false,
+          "pnl_pct": -0.01
+        },
+        {
+          "symbol": "HAVELLS",
+          "signal": "BUY",
+          "tier": "CONFIRMED",
+          "confidence": 95,
+          "rr": 2.0,
+          "outcome": "TIMEOUT",
+          "won": false,
+          "pnl_pct": -0.09
+        },
+        {
+          "symbol": "CONCOR",
+          "signal": "BUY",
+          "tier": "INSTANT",
+          "confidence": 96,
+          "rr": 1.66,
+          "outcome": "WIN_T2",
+          "won": true,
+          "pnl_pct": 1.05
+        },
+        {
+          "symbol": "NESTLEIND",
+          "signal": "BUY",
+          "tier": "CONFIRMED",
+          "confidence": 83,
+          "rr": 2.0,
+          "outcome": "TIMEOUT",
+          "won": false,
+          "pnl_pct": 0.15
+        },
+        {
+          "symbol": "MARUTI",
+          "signal": "BUY",
+          "tier": "CONFIRMED",
+          "confidence": 85,
+          "rr": 2.0,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.3
+        },
+        {
+          "symbol": "INFY",
+          "signal": "BUY",
+          "tier": "CONFIRMED",
+          "confidence": 76,
+          "rr": 1.98,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.3
+        },
+        {
+          "symbol": "MOTHERSON",
+          "signal": "BUY",
+          "tier": "INSTANT",
+          "confidence": 83,
+          "rr": 1.66,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.4
+        },
+        {
+          "symbol": "BIOCON",
+          "signal": "BUY",
+          "tier": "INSTANT",
+          "confidence": 98,
+          "rr": 2.0,
+          "outcome": "WIN",
+          "won": true,
+          "pnl_pct": 0.6
+        },
+        {
+          "symbol": "VEDL",
+          "signal": "BUY",
+          "tier": "INSTANT",
+          "confidence": 87,
+          "rr": 1.67,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.36
+        },
+        {
+          "symbol": "TCS",
+          "signal": "BUY",
+          "tier": "INSTANT",
+          "confidence": 83,
+          "rr": 2.0,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.3
+        },
+        {
+          "symbol": "DLF",
+          "signal": "BUY",
+          "tier": "INSTANT",
+          "confidence": 80,
+          "rr": 1.67,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.36
+        },
+        {
+          "symbol": "EICHERMOT",
+          "signal": "BUY",
+          "tier": "INSTANT",
+          "confidence": 88,
+          "rr": 1.79,
+          "outcome": "LOSS",
+          "won": false,
+          "pnl_pct": -0.34
+        }
+      ],
+      "summary": {
+        "total_trades": 148,
+        "closed": 144,
+        "wins": 18,
+        "win_t2": 2,
+        "losses": 76,
+        "timeouts": 50,
+        "pending": 4,
+        "win_rate": 12.5,
+        "avg_pnl_pct": -0.06,
+        "total_pnl_pct": -8.63,
+        "expectancy_pct": -0.08,
+        "verdict": "\u274c NO EDGE \u2014 losing money on average. Strategy not working today, paper trade until edge returns."
+      }
+    }
+  },
+  "created": "2026-05-20T17:10:07.487140"
+}

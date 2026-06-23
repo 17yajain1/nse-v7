@@ -1,0 +1,1980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>NSE Signal Engine v2</title>
+<style>
+:root{
+  --bg:#0d1117;--bg2:#161b22;--bg3:#21262d;--bg4:#30363d;
+  --border:#30363d;--b2:#484f58;
+  --text:#e6edf3;--t2:#8b949e;--t3:#6e7681;
+  --green:#3fb950;--g2:#238636;--gbg:rgba(35,134,54,.15);
+  --red:#f85149;--r2:#b62324;--rbg:rgba(182,35,36,.15);
+  --blue:#58a6ff;--b2c:#1f6feb;--bbg:rgba(31,111,235,.15);
+  --yellow:#d29922;--ybg:rgba(210,153,34,.15);
+  --purple:#bc8cff;--pbg:rgba(110,64,201,.15);
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --mono:'SF Mono',Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px}
+
+/* Header */
+.hdr{background:var(--bg2);border-bottom:1px solid var(--border);padding:0 20px;height:52px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.logo{display:flex;align-items:center;gap:9px}
+.logo-icon{width:30px;height:30px;background:linear-gradient(135deg,#238636,#1f6feb);border-radius:8px;display:grid;place-items:center;font-size:15px}
+.logo-name{font-weight:700;font-size:14px}
+.logo-sub{font-size:10px;color:var(--t3)}
+.hdr-right{display:flex;align-items:center;gap:10px;font-size:12px}
+.token-badge{padding:4px 10px;border-radius:12px;border:1px solid var(--border);font-size:11px}
+.tb-ok{background:var(--gbg);color:var(--green);border-color:rgba(63,185,80,.3)}
+.tb-no{background:var(--rbg);color:var(--red);border-color:rgba(248,81,73,.3)}
+.tb-wait{background:var(--ybg);color:var(--yellow);border-color:rgba(210,153,34,.3)}
+.ist{font-size:11px;color:var(--t3);font-family:var(--mono)}
+.mkt-dot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:4px}
+.dot-open{background:var(--green);animation:blink 1.5s infinite}
+.dot-closed{background:var(--t3)}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* Tabs */
+.tabs{background:var(--bg2);border-bottom:1px solid var(--border);padding:0 20px;display:flex;overflow-x:auto}
+.tab{padding:11px 16px;font-size:13px;cursor:pointer;border-bottom:2px solid transparent;color:var(--t2);white-space:nowrap;transition:all .15s}
+.tab:hover{color:var(--text)}
+.tab.active{color:var(--blue);border-color:var(--blue);font-weight:500}
+
+/* Pages */
+.page{padding:16px 20px;max-width:1400px;margin:0 auto;display:none}
+.page.active{display:block}
+
+/* Cards */
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:12px}
+.ch{padding:10px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.ct{font-size:11px;font-weight:600;color:var(--t2);text-transform:uppercase;letter-spacing:.07em}
+.cb{padding:14px}
+
+/* Layout */
+.g2{display:grid;grid-template-columns:300px 1fr;gap:14px;align-items:start}
+@media(max-width:800px){.g2{grid-template-columns:1fr}}
+
+/* Form */
+.fl{margin-bottom:10px}
+.fl-lbl{font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+input[type=text],input[type=number],input[type=date],select{
+  width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:6px;
+  color:var(--text);font-size:13px;padding:7px 10px;outline:none;transition:border-color .15s
+}
+input:focus,select:focus{border-color:var(--blue)}
+input::placeholder{color:var(--t3)}
+select option{background:var(--bg2)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:5px;border:none;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;padding:8px 16px;transition:all .15s;white-space:nowrap}
+.btn-g{background:var(--g2);color:#fff}.btn-g:hover{background:#2ea043}
+.btn-g:disabled{opacity:.45;cursor:not-allowed}
+.btn-b{background:var(--b2c);color:#fff}.btn-b:hover{background:#388bfd}
+.btn-ghost{background:transparent;border:1px solid var(--b2);color:var(--t2)}.btn-ghost:hover{background:var(--bg3);color:var(--text)}
+.btn-r{background:var(--r2);color:#fff}.btn-r:hover{background:#d73a49}
+.btn-full{width:100%;justify-content:center;padding:9px}
+
+/* Pills */
+.pills{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.pill{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:3px 10px;font-size:11px;cursor:pointer;color:var(--t2);transition:all .12s}
+.pill:hover{background:var(--bg4);color:var(--text)}
+
+/* Signal Hero */
+.sig-hero{border-radius:8px;padding:18px;margin-bottom:12px;border:1px solid var(--border);position:relative;overflow:hidden}
+.sig-hero::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.sh-buy{background:var(--gbg);border-color:rgba(63,185,80,.3)}.sh-buy::before{background:linear-gradient(90deg,#238636,#3fb950)}
+.sh-short{background:var(--rbg);border-color:rgba(248,81,73,.3)}.sh-short::before{background:linear-gradient(90deg,#b62324,#f85149)}
+.sh-wait{background:var(--ybg);border-color:rgba(210,153,34,.3)}.sh-wait::before{background:linear-gradient(90deg,#9e6a03,#d29922)}
+.sig-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.sig-val{font-size:30px;font-weight:900;letter-spacing:-1px}
+.sh-buy .sig-val{color:var(--green)}.sh-short .sig-val{color:var(--red)}.sh-wait .sig-val{color:var(--yellow)}
+.conf-track{background:var(--bg4);border-radius:3px;height:5px;overflow:hidden;margin-top:8px}
+.conf-fill{height:100%;border-radius:3px;transition:width 1s ease}
+.cf-g{background:linear-gradient(90deg,#238636,#3fb950)}
+.cf-r{background:linear-gradient(90deg,#b62324,#f85149)}
+.cf-y{background:linear-gradient(90deg,#9e6a03,#d29922)}
+.scores{display:flex;gap:12px;font-size:11px;color:var(--t2);margin-top:4px}
+.score-val{font-size:16px;font-weight:700;font-family:var(--mono)}
+
+/* Trade Plan */
+.tp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}
+@media(max-width:600px){.tp-grid{grid-template-columns:1fr 1fr}}
+.tp-box{border-radius:7px;padding:9px;text-align:center}
+.tp-e{background:var(--bbg);border:1px solid rgba(88,166,255,.3)}
+.tp-sl{background:var(--rbg);border:1px solid rgba(248,81,73,.3)}
+.tp-t1{background:var(--gbg);border:1px solid rgba(63,185,80,.3)}
+.tp-t2{background:var(--pbg);border:1px solid rgba(188,140,255,.3)}
+.tp-v{font-size:14px;font-weight:700;font-family:var(--mono)}
+.tp-l{font-size:9px;opacity:.6;text-transform:uppercase;margin-top:2px}
+.rr-badge{background:var(--bbg);border:1px solid rgba(88,166,255,.3);border-radius:10px;padding:2px 9px;font-size:11px;font-weight:700;color:var(--blue)}
+
+/* Pattern items */
+.pats{display:flex;flex-direction:column;gap:5px}
+.pat{display:flex;gap:8px;padding:8px 10px;border-radius:6px;font-size:12px;line-height:1.5;border:1px solid transparent}
+.pat-bull{background:var(--gbg);border-color:rgba(63,185,80,.2)}
+.pat-bear{background:var(--rbg);border-color:rgba(248,81,73,.2)}
+.pat-neutral{background:var(--bg3);border-color:var(--border)}
+.pat-icon{flex-shrink:0;font-size:12px;margin-top:1px}
+.pat-body{color:var(--t2)}.pat-body strong{color:var(--text)}
+.tier-badge{display:inline-block;border-radius:8px;padding:1px 6px;font-size:9px;font-weight:700;margin-bottom:2px}
+.tb1{background:rgba(248,81,73,.25);color:var(--red)}
+.tb2{background:rgba(210,153,34,.2);color:var(--yellow)}
+.tb3{background:var(--bg4);color:var(--t2)}
+
+/* Indicator grid */
+.ind-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ind-box{background:var(--bg3);border-radius:6px;padding:8px 10px;border:1px solid var(--border)}
+.ind-n{font-size:9px;color:var(--t3);text-transform:uppercase;letter-spacing:.05em}
+.ind-v{font-size:13px;font-weight:700;margin-top:1px;font-family:var(--mono)}
+.ind-b{font-size:10px;margin-top:1px}
+
+/* Scanner table */
+.scan-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:8px}
+.stbl{width:100%;border-collapse:collapse;font-size:12px}
+.stbl th{padding:7px 12px;text-align:left;font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid var(--border);font-weight:600;white-space:nowrap;background:var(--bg3);position:sticky;top:0}
+.stbl td{padding:8px 12px;border-bottom:1px solid rgba(48,54,61,.5);vertical-align:middle;white-space:nowrap}
+.stbl tr:hover td{background:rgba(255,255,255,.02);cursor:pointer}
+.stbl tr.top1 td{background:rgba(35,134,54,.06)}
+.stbl tr.top2 td{background:rgba(35,134,54,.03)}
+.tag{display:inline-block;border-radius:8px;padding:2px 7px;font-size:10px;font-weight:700}
+.tag-buy{background:rgba(35,134,54,.25);color:var(--green)}
+.tag-short{background:rgba(182,35,36,.25);color:var(--red)}
+.tag-wait{background:rgba(210,153,34,.2);color:var(--yellow)}
+.cpill{display:inline-block;border-radius:7px;padding:2px 7px;font-size:10px;font-weight:700;font-family:var(--mono)}
+.cp-hi{background:rgba(35,134,54,.3);color:var(--green)}
+.cp-md{background:rgba(210,153,34,.25);color:var(--yellow)}
+.cp-lo{background:rgba(248,81,73,.2);color:var(--red)}
+.t1-star{color:var(--red);font-size:10px;margin-left:3px}
+.mono{font-family:var(--mono)}
+.up{color:var(--green)}.dn{color:var(--red)}.na{color:var(--t3)}
+
+/* Backtest */
+.bt-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:14px}
+@media(max-width:700px){.bt-stats{grid-template-columns:repeat(3,1fr)}}
+.bt-st{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:12px;text-align:center}
+.bt-sv{font-size:22px;font-weight:800;font-family:var(--mono)}
+.bt-sl{font-size:10px;color:var(--t3);text-transform:uppercase;margin-top:3px}
+.conf-bands{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px}
+.cb-box{border-radius:8px;padding:12px;border:1px solid var(--border);text-align:center}
+.cb-hi{background:rgba(35,134,54,.1);border-color:rgba(63,185,80,.2)}
+.cb-md{background:rgba(210,153,34,.08);border-color:rgba(210,153,34,.2)}
+.cb-lo{background:rgba(182,35,36,.08);border-color:rgba(248,81,73,.2)}
+.cb-wr{font-size:28px;font-weight:900;font-family:var(--mono)}
+.tlog{border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.tlog-hdr{display:grid;grid-template-columns:80px 60px 70px 70px 60px 60px 55px 65px 1fr;gap:4px;padding:7px 12px;background:var(--bg3);font-size:10px;color:var(--t3);text-transform:uppercase}
+.tlog-row{display:grid;grid-template-columns:80px 60px 70px 70px 60px 60px 55px 65px 1fr;gap:4px;padding:8px 12px;border-top:1px solid var(--border);font-size:11px;align-items:center}
+.tlog-row.win{border-left:3px solid var(--green)}
+.tlog-row.loss{border-left:3px solid var(--red)}
+.ow{background:rgba(35,134,54,.3);color:var(--green);border-radius:4px;padding:1px 6px;font-size:10px;font-weight:700}
+.ol{background:rgba(182,35,36,.3);color:var(--red);border-radius:4px;padding:1px 6px;font-size:10px;font-weight:700}
+@media(max-width:800px){.tlog-hdr,.tlog-row{grid-template-columns:65px 55px 65px 60px 1fr}}
+
+/* Ticker bar */
+.ticker{display:flex;gap:16px;padding:8px 0;border-bottom:1px solid var(--border);margin-bottom:14px;overflow-x:auto;flex-wrap:wrap}
+.tk{min-width:75px}
+.tk-sym{font-size:10px;color:var(--t3);font-weight:600;text-transform:uppercase}
+.tk-p{font-size:13px;font-weight:700;font-family:var(--mono);margin-top:1px}
+.tk-c{font-size:10px;margin-top:1px}
+
+/* Loading / error */
+.spinner{display:inline-block;width:13px;height:13px;border:2px solid rgba(255,255,255,.15);border-top-color:var(--blue);border-radius:50%;animation:spin .6s linear infinite;vertical-align:-2px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:50px;color:var(--t2);font-size:13px;border:1px solid var(--border);border-radius:8px;background:var(--bg2)}
+.err-box{background:var(--rbg);border:1px solid rgba(248,81,73,.3);border-radius:8px;padding:12px 14px;color:var(--red);font-size:13px;margin-bottom:12px}
+.demo-box{background:var(--ybg);border:1px solid rgba(210,153,34,.3);border-radius:8px;padding:10px 14px;font-size:12px;color:var(--yellow);margin-bottom:12px}
+.disc{background:rgba(210,153,34,.07);border:1px solid rgba(210,153,34,.25);border-radius:8px;padding:9px 12px;font-size:11px;color:var(--yellow);line-height:1.7;margin-top:12px}
+.prog-wrap{margin-bottom:12px}
+.prog-bar{height:4px;background:var(--bg3);border-radius:2px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--b2c),var(--blue));border-radius:2px;transition:width .3s}
+.prog-lbl{font-size:11px;color:var(--t2);display:flex;justify-content:space-between;margin-bottom:4px}
+.primary-reason{background:var(--bg3);border:1px solid var(--border);border-radius:7px;padding:10px 12px;font-size:12px;line-height:1.6;margin-bottom:12px;color:var(--t2)}
+.primary-reason strong{color:var(--text)}
+
+/* Source label */
+.src-label{font-size:10px;color:var(--t3);display:inline-flex;align-items:center;gap:4px}
+.src-live{color:var(--green)}.src-demo{color:var(--yellow)}
+
+/* Guide */
+.guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:700px){.guide-grid{grid-template-columns:1fr}}
+.g-box{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:12px}
+.g-title{font-weight:700;font-size:12px;margin-bottom:5px}
+.g-body{font-size:12px;color:var(--t2);line-height:1.7}
+.checklist{list-style:none;font-size:13px;color:var(--t2);line-height:2.2}
+.checklist li::before{content:'☐ '}
+
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--bg4);border-radius:3px}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div class="logo">
+    <div class="logo-icon">📊</div>
+    <div>
+      <div class="logo-name">NSE Signal Engine v2</div>
+      <div class="logo-sub">Upstox Live · Expert Patterns + Indicators</div>
+    </div>
+  </div>
+  <div class="hdr-right">
+    <div class="ist" id="istClock">—</div>
+    <div class="mkt-dot dot-closed" id="mktDot"></div><span id="mktTxt" style="font-size:12px">—</span>
+    <div class="token-badge tb-wait" id="tokenBadge">Checking…</div>
+  </div>
+</div>
+
+<div class="tabs">
+  <div class="tab" onclick="tab('star')">⭐ Star Trades <span id="starBadge" style="background:var(--red);color:#fff;border-radius:8px;padding:0 6px;font-size:10px;margin-left:4px;display:none">0</span></div>
+  <div class="tab active" onclick="tab('live')">🔴 Live Signal</div>
+  <div class="tab" onclick="tab('scan')">🔍 Nifty 50 Scanner</div>
+  <div class="tab" onclick="tab('bt')">📋 Backtest</div>
+  <div class="tab" onclick="tab('setup')">⚙️ Setup</div>
+  <div class="tab" onclick="tab('guide')">📖 Strategy Guide</div>
+  <div class="tab" onclick="tab('quality')" id="tabQuality">🏆 Quality Trades</div>
+  <div class="tab" onclick="tab('qbacktest')" id="tabQbacktest">🔬 Quality Backtest</div>
+</div>
+
+<!-- STAR TRADES -->
+<div id="page-star" class="page">
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+    <div>
+      <div style="font-size:18px;font-weight:700">⭐ Star Trades — Live Feed</div>
+      <div style="font-size:12px;color:var(--t2)">Auto-scans Nifty 100 every 5 min. Only Tier 1 patterns + ≥70% conf + R:R ≥1.5 qualify.</div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <label style="font-size:11px;color:var(--t2);display:flex;align-items:center;gap:4px">
+        <input type="checkbox" id="autoScan" checked style="cursor:pointer"/> Auto-scan every 5 min
+      </label>
+      <label style="font-size:11px;color:var(--t2);display:flex;align-items:center;gap:4px">
+        <input type="checkbox" id="soundAlerts" checked style="cursor:pointer"/> 🔔 Sound on INSTANT
+      </label>
+      <button class="btn btn-g" id="scanStarBtn" onclick="scanStars()">
+        <span class="spinner" id="scanStarSpin" style="display:none"></span>⚡ Scan Now
+      </button>
+      <button class="btn btn-b" id="eodBtn" onclick="runEOD()">
+        <span class="spinner" id="eodSpin" style="display:none"></span>📊 EOD Report
+      </button>
+      <button class="btn btn-ghost" id="trackBtn" onclick="viewTrackRecord()" style="font-size:12px">
+        📈 My Track Record
+      </button>
+    </div>
+  </div>
+
+  <!-- EOD Report Container -->
+  <div id="eodReport" style="display:none"></div>
+
+  <!-- Tier explanation -->
+  <div class="card" style="margin-bottom:12px">
+    <div class="cb" style="padding:10px 14px;font-size:11px;color:var(--t2);line-height:1.6">
+      <strong style="color:var(--text)">3 Quality Tiers:</strong>
+      <span style="color:var(--green);margin-left:6px">🟢 INSTANT</span> = Tier 1 + ≥80% conf + Vol ≥1.5x (enter NOW) ·
+      <span style="color:var(--yellow);margin-left:4px">🟡 CONFIRMED</span> = Same signal 5+ min (safer entry) ·
+      <span style="color:var(--blue);margin-left:4px">⚪ STABLE</span> = Same signal 15+ min (most reliable)
+    </div>
+  </div>
+
+  <!-- Stats bar -->
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px" id="starStats"></div>
+
+  <!-- Trades list -->
+  <div id="starList">
+    <div class="empty"><div style="font-size:36px;margin-bottom:10px">⭐</div>
+      <div>No star trades yet</div>
+      <div style="font-size:12px;color:var(--t3);margin-top:6px">Click <strong>⚡ Scan Now</strong> to scan all Nifty 100 stocks for high-conviction setups</div>
+    </div>
+  </div>
+</div>
+
+<!-- LIVE -->
+<div id="page-live" class="page active">
+  <div class="ticker" id="tickerBar"><div style="color:var(--t3);font-size:12px;align-self:center"><span class="spinner"></span> Loading quotes…</div></div>
+  <div class="g2">
+    <div>
+      <div class="card">
+        <div class="ch"><span class="ct">Stock Analysis</span>
+          <button class="btn btn-ghost" style="font-size:11px;padding:3px 9px" onclick="fetchLive()"><span class="spinner" id="liveSpinner" style="display:none"></span>Refresh</button>
+        </div>
+        <div class="cb">
+          <div class="fl"><div class="fl-lbl">NSE Symbol — type or pick from Nifty 50</div>
+            <input type="text" id="liveSym" value="RELIANCE" placeholder="Type symbol or select below…"
+              list="nifty50List" autocomplete="off"/>
+            <datalist id="nifty50List"></datalist>
+          </div>
+          <div class="fl"><div class="fl-lbl">Or pick from full Nifty 50 list</div>
+            <select id="symSelect" onchange="document.getElementById('liveSym').value=this.value;this.value=''">
+              <option value="">— Select any Nifty 50 stock —</option>
+            </select>
+          </div>
+          <div class="fl"><div class="fl-lbl">Timeframe</div>
+            <select id="liveTf">
+              <option value="5m">5 Min (best for intraday)</option>
+              <option value="15m">15 Min</option>
+              <option value="1h">1 Hour</option>
+            </select>
+          </div>
+          <button class="btn btn-g btn-full" id="liveBtn" onclick="fetchLive()">⚡ Fetch &amp; Analyze</button>
+          <div class="fl-lbl" style="margin-top:8px">Quick picks</div>
+          <div class="pills" id="quickPills"></div>
+        </div>
+      </div>
+      <div class="card" id="indCard" style="display:none">
+        <div class="ch"><span class="ct">Indicators</span></div>
+        <div class="cb"><div class="ind-grid" id="indPanel"></div></div>
+      </div>
+    </div>
+    <div id="liveResult">
+      <div class="empty"><div style="font-size:36px;margin-bottom:10px">📡</div><div>Select a stock and click <strong>Fetch &amp; Analyze</strong></div><div style="font-size:12px;color:var(--t3);margin-top:5px">Live Upstox data · Tier 1/2/3 patterns · Expert signal</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SCANNER -->
+<div id="page-scan" class="page">
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+    <div>
+      <div style="font-size:17px;font-weight:700">🔍 Nifty 50 Live Scanner</div>
+      <div style="font-size:12px;color:var(--t2)">Ranked by Confidence × R:R · Tier 1 patterns highlighted</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <select id="scanFilter" style="width:130px" onchange="filterScan()">
+        <option value="all">All Signals</option><option value="BUY">BUY only</option>
+        <option value="SHORT">SHORT only</option><option value="WAIT">WAIT only</option>
+      </select>
+      <select id="scanConf" style="width:140px" onchange="filterScan()">
+        <option value="0">Min Conf: Any</option><option value="60">Min 60%</option>
+        <option value="70">Min 70%</option><option value="80">Min 80%</option>
+      </select>
+      <button class="btn btn-g" id="scanBtn" onclick="runScan()">
+        <span class="spinner" id="scanSpin" style="display:none"></span>🔄 Scan All
+      </button>
+    </div>
+  </div>
+  <div id="scanProg" style="display:none" class="prog-wrap">
+    <div class="prog-lbl"><span id="progTxt">Scanning…</span><span id="progPct">0%</span></div>
+    <div class="prog-bar"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+  </div>
+  <div id="scanResult">
+    <div class="empty"><div style="font-size:32px;margin-bottom:10px">🔍</div><div>Click <strong>Scan All</strong> to find today's best opportunities</div></div>
+  </div>
+</div>
+
+<!-- QUALITY TRADES -->
+<div id="page-quality" class="page">
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+    <div>
+      <div style="font-size:18px;font-weight:700">🏆 Quality Trades — Best Setups Only</div>
+      <div style="font-size:12px;color:var(--t2)">All 5 hard stops + ≥5 of 6 quality checks. These are your most trustworthy signals.</div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <label style="font-size:11px;color:var(--t2);display:flex;align-items:center;gap:4px">
+        <input type="checkbox" id="qualAutoScan" checked style="cursor:pointer"/> Auto-scan every 5 min
+      </label>
+      <label style="font-size:11px;color:var(--t2);display:flex;align-items:center;gap:4px">
+        <input type="checkbox" id="qualSoundAlert" checked style="cursor:pointer"/> 🔔 Sound on Quality
+      </label>
+      <button class="btn btn-g" id="scanQualBtn" onclick="scanQuality()">
+        <span class="spinner" id="scanQualSpin" style="display:none"></span>⚡ Scan Now
+      </button>
+      <button class="btn btn-b" onclick="loadQualityEOD()">📊 EOD Report</button>
+      <button class="btn btn-ghost" style="font-size:12px" onclick="loadQualityTrades()">↻ Refresh</button>
+    </div>
+  </div>
+
+  <!-- Checklist legend -->
+  <div class="card" style="margin-bottom:12px">
+    <div class="cb" style="padding:10px 14px;font-size:11px;color:var(--t2);line-height:1.8">
+      <div style="margin-bottom:6px"><strong style="color:var(--text)">Pre-Trade Checklist (all 11 must pass)</strong></div>
+      <span style="color:var(--red)">🔴 HARD STOPS:</span>
+      <span style="margin-left:6px">⏰ 10:30 AM–3:00 PM</span> ·
+      <span>🌊 Nifty not choppy</span> ·
+      <span>🌊 Aligned with Nifty tide</span> ·
+      <span>📊 Not UNSTABLE</span> ·
+      <span>⚖️ R:R ≥ 1.5</span>
+      <br>
+      <span style="color:var(--yellow)">🟡 QUALITY (need 5/6):</span>
+      <span style="margin-left:6px">💯 Conf ≥ 70%</span> ·
+      <span>📈 ADX ≥ 25</span> ·
+      <span>📦 Vol ≥ 1.5×</span> ·
+      <span>⭐ Tier 1 pattern</span> ·
+      <span>🏆 Proven tier (not NEW/UNSTABLE)</span> ·
+      <span>🔮 Supertrend aligned</span>
+    </div>
+  </div>
+
+  <!-- Stats bar -->
+  <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:6px" id="qualStats"></div>
+  <div style="font-size:11px;color:var(--t3);margin-bottom:12px;text-align:right" id="qualLastUpdate"></div>
+
+  <!-- EOD panel -->
+  <div id="qualEodPanel" style="display:none;margin-bottom:14px"></div>
+
+  <!-- Scan status -->
+  <div id="qualScanStatus" style="display:none;text-align:center;padding:20px;color:var(--t3);font-size:13px"></div>
+
+  <!-- Trade list -->
+  <div id="qualList">
+    <div class="empty">
+      <div style="font-size:36px;margin-bottom:10px">🏆</div>
+      <div>No quality trades yet today</div>
+      <div style="font-size:12px;color:var(--t3);margin-top:6px">Click <strong>⚡ Scan Nifty 100</strong> to find setups that pass ALL quality checks</div>
+    </div>
+  </div>
+</div>
+
+<!-- QUALITY BACKTEST -->
+<div id="page-qbacktest" class="page">
+  <div style="margin-bottom:14px">
+    <div style="font-size:18px;font-weight:700">🔬 Quality Backtest</div>
+    <div style="font-size:12px;color:var(--t2)">Test the full quality filter on past dates — same 11 checks as live tab. Verify the edge before trading real money.</div>
+  </div>
+
+  <!-- Controls -->
+  <div class="card" style="margin-bottom:14px">
+    <div class="cb" style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end">
+      <div class="fl" style="min-width:160px">
+        <div class="fl-lbl">Date (within last 58 days)</div>
+        <input type="date" id="qbtDate" style="background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:6px 10px;border-radius:6px;font-size:13px;width:100%"/>
+      </div>
+      <div class="fl" style="min-width:130px">
+        <div class="fl-lbl">Min Confidence</div>
+        <select id="qbtConf" style="width:100%">
+          <option value="70">70%+</option>
+          <option value="75">75%+</option>
+          <option value="80">80%+</option>
+        </select>
+      </div>
+      <div class="fl" style="min-width:180px">
+        <div class="fl-lbl">Symbols</div>
+        <select id="qbtSyms" style="width:100%">
+          <option value="">Nifty 100 (top 30)</option>
+          <option value="RELIANCE,TCS,INFY,HDFCBANK,ICICIBANK,KOTAKBANK,LT,AXISBANK,WIPRO,SBIN">Nifty 10 (faster)</option>
+          <option value="RELIANCE,TCS,INFY,HDFCBANK,ICICIBANK,KOTAKBANK,LT,AXISBANK,WIPRO,SBIN,BAJFINANCE,MARUTI,TITAN,NESTLEIND,ASIANPAINT,TECHM,ULTRACEMCO,POWERGRID,NTPC,ONGC">Nifty 20</option>
+        </select>
+      </div>
+      <button class="btn btn-b" id="qbtBtn" onclick="runQualityBacktest()">
+        <span class="spinner" id="qbtSpin" style="display:none"></span>🔬 Run Backtest
+      </button>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:14px;font-size:11px;color:var(--t3);line-height:1.7">
+    <div class="cb" style="padding:10px 14px">
+      <strong style="color:var(--t2)">ℹ️ How this works:</strong>
+      Replays every signal on the chosen date through the Quality Filter (all 11 checks). Only signals that would have been approved appear here, then checks if T1 or SL hit first.
+      <br>⚠️ <em>Nifty regime is approximated in backtest. Focus on pattern + volume + R:R edge. Run 5+ dates before drawing conclusions.</em>
+    </div>
+  </div>
+
+  <div id="qbtSummary" style="display:none;margin-bottom:14px"></div>
+  <div id="qbtStatus" style="display:none;text-align:center;padding:20px;color:var(--t3);font-size:13px"></div>
+  <div id="qbtList"></div>
+</div>
+
+<!-- BACKTEST -->
+<div id="page-bt" class="page">
+  <div style="display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:16px">
+    <div style="flex:1;min-width:260px">
+      <div style="font-size:17px;font-weight:700;margin-bottom:4px">📋 Strategy Backtester</div>
+      <div style="font-size:12px;color:var(--t2)">Signal checks every 15 min (10:30–14:00 IST). Tracks real outcomes. Shows if high-confidence signals can be trusted Monday.</div>
+    </div>
+    <div class="card" style="margin-bottom:0;min-width:300px">
+      <div class="ch"><span class="ct">Backtest Settings</span></div>
+      <div class="cb">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <div class="fl"><div class="fl-lbl">Date (within last 58 days)</div><input type="date" id="btDate" min="2026-03-21" max="2026-05-18" value="2026-05-08"/></div>
+          <div class="fl"><div class="fl-lbl">Scope</div>
+            <select id="btScope">
+              <option value="top10">Top 10 Nifty50</option>
+              <option value="top15" selected>Top 15 Nifty50</option>
+              <option value="top20">Top 20 Nifty50</option>
+              <option value="custom">Custom</option>
+            </select>
+          </div>
+        </div>
+        <div class="fl" id="customField" style="display:none"><div class="fl-lbl">Symbols (comma separated)</div><input type="text" id="btSyms" placeholder="RELIANCE,TCS,HDFCBANK"/></div>
+        <div class="fl"><div class="fl-lbl">Min Confidence to trade</div>
+          <select id="btConf">
+            <option value="60">60% (more trades)</option>
+            <option value="65" selected>65% (balanced)</option>
+            <option value="70">70% (quality focus)</option>
+            <option value="75">75% (high conf only)</option>
+          </select>
+        </div>
+        <button class="btn btn-g btn-full" id="btBtn" onclick="runBt()">
+          <span class="spinner" id="btSpin" style="display:none"></span>▶ Run Backtest
+        </button>
+      </div>
+    </div>
+  </div>
+  <div id="btProg" style="display:none" class="prog-wrap">
+    <div class="prog-lbl"><span id="btProgTxt">Running…</span><span id="btProgPct">0%</span></div>
+    <div class="prog-bar"><div class="prog-fill" id="btProgFill" style="width:0%"></div></div>
+  </div>
+  <div id="btResult">
+    <div class="empty"><div style="font-size:32px;margin-bottom:10px">📋</div><div>Configure and click <strong>Run Backtest</strong></div></div>
+  </div>
+</div>
+
+<!-- SETUP -->
+<div id="page-setup" class="page">
+  <div style="max-width:720px">
+    <div style="font-size:17px;font-weight:700;margin-bottom:4px">⚙️ Upstox Live Data Setup</div>
+    <div style="font-size:12px;color:var(--t2);margin-bottom:14px">Connect live NSE data. Choose the method that works for you.</div>
+
+    <!-- Current Status -->
+    <div class="card" style="margin-bottom:14px">
+      <div class="ch"><span class="ct">📡 Current Data Status</span></div>
+      <div class="cb">
+        <div id="tokenDetail" style="font-size:13px;color:var(--t2);margin-bottom:10px">Checking…</div>
+        <button class="btn btn-ghost" onclick="checkToken()" style="font-size:12px">🔄 Refresh Status</button>
+      </div>
+    </div>
+
+    <!-- METHOD 1: Analytics Token (recommended) -->
+    <div class="card" style="margin-bottom:14px">
+      <div class="ch">
+        <span class="ct">⭐ Method 1 — Analytics Token (1 year validity, recommended)</span>
+        <span style="font-size:10px;background:var(--gbg);color:var(--green);border-radius:8px;padding:2px 8px;border:1px solid rgba(63,185,80,.3)">BEST</span>
+      </div>
+      <div class="cb">
+        <div style="font-size:12px;color:var(--t2);margin-bottom:12px">
+          You already have this! Go to <strong style="color:var(--text)">Upstox → Apps → My Apps → Analytics tab</strong> → copy the token.
+          Valid for <strong style="color:var(--green)">1 full year</strong> — no daily login needed.
+        </div>
+        <div class="fl"><div class="fl-lbl">Paste your Analytics Token here</div>
+          <input type="text" id="analyticsToken" placeholder="Paste your full Analytics Token (long string starting with ey...)"/>
+        </div>
+        <button class="btn btn-g" onclick="saveAnalyticsToken()" style="margin-top:8px">
+          💾 Save & Test Token
+        </button>
+        <div id="analyticsResult" style="margin-top:8px;font-size:12px"></div>
+
+        <div style="margin-top:12px;padding:10px;background:var(--bg3);border-radius:6px;border:1px solid var(--border);font-size:12px;color:var(--t2)">
+          <strong style="color:var(--text)">Alternative — create file manually:</strong><br>
+          In your <code style="color:var(--yellow)">NSE_Signal_Engine</code> folder, create <code style="color:var(--yellow)">upstox_token.json</code>:<br>
+          <div style="background:var(--bg);border-radius:4px;padding:8px;margin-top:6px;font-family:var(--mono);font-size:12px;color:var(--green)">
+            {<br>&nbsp;&nbsp;"access_token": "your-analytics-token-here"<br>}
+          </div>
+          Save as type <strong>All Files</strong> (not .txt)
+        </div>
+      </div>
+    </div>
+
+    <!-- METHOD 2: API Key + Secret (daily) -->
+    <div class="card" style="margin-bottom:14px">
+      <div class="ch">
+        <span class="ct">🔑 Method 2 — API Key + Secret (Algo Trading, daily login)</span>
+        <span style="font-size:10px;background:var(--ybg);color:var(--yellow);border-radius:8px;padding:2px 8px;border:1px solid rgba(210,153,34,.3)">DAILY</span>
+      </div>
+      <div class="cb">
+        <div style="font-size:12px;color:var(--t2);margin-bottom:12px">
+          Use your <strong style="color:var(--text)">Algo Trading App</strong> API Key + Secret.
+          Every morning: click "Get Login URL" → log in → paste the code → get token. Takes 30 seconds.
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
+          <div class="fl"><div class="fl-lbl">API Key (Client ID)</div>
+            <input type="text" id="apiKey" placeholder="Your Algo Trading API Key"/>
+          </div>
+          <div class="fl"><div class="fl-lbl">API Secret (Client Secret)</div>
+            <input type="password" id="apiSecret" placeholder="Your API Secret"/>
+          </div>
+        </div>
+
+        <button class="btn btn-b" onclick="getAuthUrl()" style="margin-bottom:10px">
+          🌐 Step 1 — Open Upstox Login Page
+        </button>
+        <div id="authUrlBox" style="display:none;margin-bottom:10px;padding:10px;background:var(--bg3);border-radius:6px;border:1px solid var(--border);font-size:12px;color:var(--t2)">
+          <strong style="color:var(--text)">Login page opened in new tab.</strong><br>
+          After logging in, Upstox will redirect to a page that may show an error — that's normal.<br>
+          Copy the <strong style="color:var(--yellow)">code=XXXX</strong> value from the URL bar and paste below:
+        </div>
+
+        <div class="fl" id="authCodeField" style="display:none">
+          <div class="fl-lbl">Auth Code from redirect URL</div>
+          <input type="text" id="authCode" placeholder="Paste the code= value from the redirect URL"/>
+        </div>
+        <button class="btn btn-g" id="exchangeBtn" style="display:none;margin-top:4px" onclick="exchangeToken()">
+          ✅ Step 2 — Exchange Code for Token
+        </button>
+        <div id="exchangeResult" style="margin-top:8px;font-size:12px"></div>
+      </div>
+    </div>
+
+    <!-- Status explanation -->
+    <div class="card">
+      <div class="ch"><span class="ct">ℹ️ Data Source Guide</span></div>
+      <div class="cb" style="font-size:12px;color:var(--t2);line-height:1.9">
+        <div style="display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:start">
+          <span style="color:var(--green)">✅ Upstox Live</span><span>Real-time NSE 5-min candles. Most accurate. Use for live trading.</span>
+          <span style="color:var(--yellow)">⚠️ Yahoo Fallback</span><span>Free data, 15-min delayed last candle. OK for analysis, NOT for live entry decisions.</span>
+          <span style="color:var(--red)">⚠️ Demo Mode</span><span>Simulated data for testing only. Never trade on this.</span>
+        </div>
+        <div style="margin-top:10px;padding:8px 10px;background:var(--bg3);border-radius:6px;border:1px solid var(--border)">
+          <strong style="color:var(--yellow)">⚠️ Important:</strong> If showing Yahoo Fallback during market hours,
+          refresh your Upstox token before making any trades.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GUIDE -->
+<div id="page-guide" class="page">
+  <div style="max-width:820px">
+    <div style="font-size:17px;font-weight:700;margin-bottom:4px">📖 Strategy Rulebook</div>
+    <div style="font-size:12px;color:var(--t2);margin-bottom:18px">Pattern-first expert strategy. Indicators confirm, patterns lead.</div>
+    <div class="card" style="margin-bottom:12px">
+      <div class="ch"><span class="ct">🎯 Pattern Tier System (Chart is PRIMARY)</span></div>
+      <div class="cb">
+        <div style="font-size:12px;color:var(--t2);margin-bottom:10px;padding:8px 10px;background:var(--bg3);border-radius:6px;border:1px solid var(--border)">
+          <strong style="color:var(--text)">Philosophy:</strong> Chart patterns tell the STORY. Indicators confirm or deny it. 
+          A Tier 1 pattern alone can fire a signal. A Tier 3 pattern needs 2+ indicators. 
+          Per Kirkpatrick research: pattern + volume = highest probability trade.
+        </div>
+        <div class="guide-grid">
+          <div class="g-box"><div class="g-title" style="color:var(--red)">🔴 TIER 1 — High Reliability (trade alone + volume)</div>
+            <div class="g-body">PDH/PDL Breakout (45 pts), Head &amp; Shoulders (42 pts), Morning/Evening Star (42 pts), Three Soldiers/Crows (40 pts), Bullish/Bearish Engulfing (38-40 pts). Weighted 1.5× in scoring.</div></div>
+          <div class="g-box"><div class="g-title" style="color:var(--yellow)">🟡 TIER 2 — Good Reliability (need 1 indicator)</div>
+            <div class="g-body">Double Top/Bottom (30 pts), Marubozu (28 pts), Rectangle/Triangle Breakout (22-28 pts), Piercing/Dark Cloud (25 pts), Cup &amp; Handle (26 pts). Weighted 1.0× in scoring.</div></div>
+          <div class="g-box"><div class="g-title" style="color:var(--t2)">⚪ TIER 3 — Confirmation Only (need 2 indicators)</div>
+            <div class="g-body">Hammer (12 pts), Shooting Star (14 pts), Doji (0 pts), Harami (0 pts), Flag/Pennant (20 pts), Inside Bar (0), NR4 (0). Weighted 0.5× in scoring. Per Kirkpatrick: BELOW AVERAGE standalone.</div></div>
+          <div class="g-box"><div class="g-title" style="color:var(--blue)">📊 Indicator Scoring</div>
+            <div class="g-body">EMA Stack (25 pts), VWAP (22 pts), Supertrend (22 pts), RSI (22 pts), MACD (20 pts), Bollinger (16 pts), Stochastic (16 pts), Volume (20 pts), OBV (10 pts). Signal fires at edge ≥35.</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:12px">
+      <div class="ch"><span class="ct">⏰ NSE Time Rules</span></div>
+      <div class="cb">
+        <div class="pats">
+          <div class="pat pat-bear"><span class="pat-icon">🚫</span><div class="pat-body"><strong>9:15–10:30 AM — DO NOT TRADE</strong><br>Gap opens, huge spreads, institutional dumps. Most retail losses happen here.</div></div>
+          <div class="pat pat-bull"><span class="pat-icon">✅</span><div class="pat-body"><strong>10:30 AM–12:30 PM — PRIME ZONE</strong><br>Cleanest trends, best breakouts, most reliable signals. Focus here.</div></div>
+          <div class="pat pat-neutral"><span class="pat-icon">⚡</span><div class="pat-body"><strong>12:30–2:00 PM — CONTINUATION ONLY</strong><br>Trade with trend only. Sideways risk increases.</div></div>
+          <div class="pat pat-bear"><span class="pat-icon">⚠️</span><div class="pat-body"><strong>2:00–3:30 PM — CAUTION / NO NEW ENTRIES after 3PM</strong><br>Unwinding begins. Only Tier 1 patterns ≥75% confidence.</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ch"><span class="ct">📱 Monday Morning Checklist</span></div>
+      <div class="cb">
+        <ul class="checklist">
+          <li>Run <code style="color:var(--yellow)">python upstox_token.py</code> — get fresh token</li>
+          <li>Run <code style="color:var(--yellow)">python app.py</code> — start engine</li>
+          <li>Check SGX Nifty gap, global cues (NASDAQ, Hang Seng)</li>
+          <li>Note any big news: RBI, results, global events</li>
+          <li>Wait until 10:30 AM before any trade</li>
+          <li>Run Nifty 50 Scanner at 10:30 AM sharp</li>
+          <li>Pick top 2: confidence ≥70% AND R:R ≥1.5 AND Tier 1 pattern</li>
+          <li>Verify entry/SL on Zerodha Kite or TradingView chart</li>
+          <li>Set stop loss order IMMEDIATELY after entry</li>
+          <li>Max 3 trades/day. Stop after 2 losses.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── Utilities ──
+const fmt = (n,d=2) => n!=null ? '₹'+Number(n).toLocaleString('en-IN',{maximumFractionDigits:d,minimumFractionDigits:d}) : '—';
+const pct = n => n!=null ? (n>=0?'+':'')+Number(n).toFixed(2)+'%' : '—';
+const fN  = (n,d=1) => n!=null ? Number(n).toFixed(d) : '—';
+const cpCls = c => c>=75?'cp-hi':c>=65?'cp-md':'cp-lo';
+
+// ── Clock + Market Status ──
+function clock(){
+  const ist=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'}));
+  document.getElementById('istClock').textContent=ist.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+' IST';
+  const h=ist.getHours(),m=ist.getMinutes(),d=ist.getDay(),mins=h*60+m;
+  const dot=document.getElementById('mktDot'),txt=document.getElementById('mktTxt');
+  if(d>=1&&d<=5&&mins>=9*60+15&&mins<15*60+30){dot.className='mkt-dot dot-open';txt.textContent='Open';}
+  else{dot.className='mkt-dot dot-closed';txt.textContent='Closed';}
+}
+setInterval(clock,1000);clock();
+
+// ── Token status ──
+async function checkToken(){
+  const badge=document.getElementById('tokenBadge');
+  badge.className='token-badge tb-wait';badge.textContent='Checking…';
+  try{
+    const r=await fetch('/api/token_status');const d=await r.json();
+    const det=document.getElementById('tokenDetail');
+
+    const isLive = d.has_token && d.api_status && d.api_status.includes('✅');
+    const isMarketClosed = d.api_status && d.api_status.includes('closed');
+
+    if(isLive){
+      badge.className='token-badge tb-ok';badge.textContent='✅ Upstox Live';
+    } else if(isMarketClosed){
+      badge.className='token-badge tb-wait';badge.textContent='⚠️ Market Closed';
+    } else {
+      badge.className='token-badge tb-no';badge.textContent='⚠️ Yahoo Fallback';
+    }
+
+    if(det){
+      const src = d.active_source || 'None';
+      const prev = d.token_preview || '—';
+      const sources = (d.sources||[]).map(s=>
+        `<div style="padding:4px 0;border-bottom:1px solid var(--border);display:flex;gap:8px;align-items:center">
+          <span style="color:${s.valid?'var(--green)':'var(--red)'}">${s.valid?'✅':'❌'}</span>
+          <span style="color:var(--text);font-weight:600">${s.file}</span>
+          <span style="color:var(--t3)">${s.preview||s.reason||''}</span>
+        </div>`
+      ).join('');
+
+      det.innerHTML=`
+        <div style="padding:10px;background:var(--bg3);border-radius:6px;border:1px solid var(--border);margin-bottom:8px">
+          <div style="margin-bottom:8px">
+            <strong style="color:var(--text)">Active source:</strong>
+            <span style="color:${d.has_token?'var(--green)':'var(--yellow)'};margin-left:6px">${src||'None — Yahoo Fallback'}</span>
+          </div>
+          <div style="margin-bottom:8px"><strong style="color:var(--text)">API test:</strong>
+            <span style="margin-left:6px;color:${d.api_status&&d.api_status.includes('✅')?'var(--green)':'var(--yellow)'}">${d.api_status||'Not tested'}</span>
+          </div>
+          ${sources?`<div style="margin-top:8px"><strong style="color:var(--text)">Token files found:</strong>${sources}</div>`:''}
+        </div>`;
+    }
+  }catch(e){
+    document.getElementById('tokenBadge').className='token-badge tb-no';
+    document.getElementById('tokenBadge').textContent='❌ Server Error';
+  }
+}
+checkToken();setInterval(checkToken,120000);
+
+// ── Analytics Token save ──
+async function saveAnalyticsToken(){
+  const token = document.getElementById('analyticsToken').value.trim();
+  const res   = document.getElementById('analyticsResult');
+  if(!token){res.innerHTML='<span style="color:var(--red)">Paste your token first</span>';return;}
+  res.innerHTML='<span class="spinner"></span> Saving & testing…';
+  try{
+    const r = await fetch('/api/set_token',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token})});
+    const d = await r.json();
+    if(d.ok){
+      res.innerHTML=`<span style="color:var(--green)">✅ ${d.status}</span>`;
+      checkToken();
+    } else {
+      res.innerHTML=`<span style="color:var(--red)">❌ ${d.error}</span>`;
+    }
+  }catch(e){res.innerHTML=`<span style="color:var(--red)">❌ ${e.message}</span>`;}
+}
+
+// ── Algo Trading OAuth flow ──
+async function getAuthUrl(){
+  const key = document.getElementById('apiKey').value.trim();
+  if(!key){alert('Enter your API Key first');return;}
+  const r = await fetch('/api/auth_url?api_key='+key);
+  const d = await r.json();
+  window.open(d.url,'_blank');
+  document.getElementById('authUrlBox').style.display='block';
+  document.getElementById('authCodeField').style.display='block';
+  document.getElementById('exchangeBtn').style.display='inline-flex';
+}
+
+// ── STAR TRADES ──
+let lastStarCount = 0;
+let starAutoTimer = null;
+let knownStarKeys = new Set();
+
+async function loadStarTrades(){
+  try{
+    const r = await fetch('/api/star_trades');
+    const d = await r.json();
+    renderStars(d.trades || [], d.stats || {});
+  }catch(e){
+    console.error('Load stars failed', e);
+  }
+}
+
+async function scanStars(){
+  const btn = document.getElementById('scanStarBtn');
+  document.getElementById('scanStarSpin').style.display = 'inline-block';
+  btn.disabled = true;
+  try{
+    const r = await fetch('/api/star_trades/scan', {method:'POST'});
+    const d = await r.json();
+    renderStars(d.trades || [], {total_star_trades: d.total_stars, scanned: d.scanned, new_stars: d.new_stars});
+    if(d.new_stars > 0) playAlertSound();
+  }catch(e){
+    alert('Scan failed: '+e.message);
+  }finally{
+    document.getElementById('scanStarSpin').style.display = 'none';
+    btn.disabled = false;
+  }
+}
+
+function renderStars(trades, stats){
+  const statsEl = document.getElementById('starStats');
+  if(statsEl){
+    statsEl.innerHTML = `
+      <div class="bt-st"><div class="bt-sv">${stats.total_star_trades||0}</div><div class="bt-sl">Total Today</div></div>
+      <div class="bt-st"><div class="bt-sv" style="color:var(--green)">${stats.instant||0}</div><div class="bt-sl">🟢 INSTANT</div></div>
+      <div class="bt-st"><div class="bt-sv" style="color:var(--yellow)">${stats.confirmed||0}</div><div class="bt-sl">🟡 CONFIRMED</div></div>
+      <div class="bt-st"><div class="bt-sv" style="color:var(--blue)">${stats.stable||0}</div><div class="bt-sl">⚪ STABLE</div></div>
+    `;
+  }
+
+  // Update badge in nav
+  const badge = document.getElementById('starBadge');
+  if(badge){
+    if(trades.length > 0){
+      badge.style.display = 'inline-block';
+      badge.textContent = trades.length;
+    } else {
+      badge.style.display = 'none';
+    }
+  }
+
+  const list = document.getElementById('starList');
+  if(!trades.length){
+    list.innerHTML = `<div class="empty"><div style="font-size:36px;margin-bottom:10px">⭐</div>
+      <div>No star trades yet today</div>
+      <div style="font-size:12px;color:var(--t3);margin-top:6px">Auto-scanning every 5 min when market is open</div></div>`;
+    return;
+  }
+
+  // Detect new trades for browser notification
+  let hasNew = false;
+  trades.forEach(t=>{
+    const key = `${t.symbol}_${t.signal}_${t.time}`;
+    if(!knownStarKeys.has(key)){
+      knownStarKeys.add(key);
+      if(knownStarKeys.size > trades.length) hasNew = true;
+      if(t.tier === 'INSTANT'){
+        notifyInstant(t);
+      }
+    }
+  });
+
+  // Update tab title
+  if(trades.length > lastStarCount && lastStarCount > 0){
+    document.title = `🚨 ${trades.length - lastStarCount} new — NSE Signal Engine`;
+    setTimeout(()=>{ document.title = 'NSE Signal Engine v2'; }, 8000);
+  }
+  lastStarCount = trades.length;
+
+  list.innerHTML = trades.map(t=>{
+    const tierClass = t.tier==='INSTANT'?'sh-buy':t.tier==='CONFIRMED'?'sh-wait':'';
+    const tierColor = t.tier==='INSTANT'?'var(--green)':t.tier==='CONFIRMED'?'var(--yellow)':'var(--blue)';
+    const tierIcon  = t.tier==='INSTANT'?'🟢':t.tier==='CONFIRMED'?'🟡':'⚪';
+    const sigClass  = t.signal==='BUY'?'tag-buy':'tag-short';
+    return `<div class="card" style="margin-bottom:8px;border-left:3px solid ${tierColor}">
+      <div class="cb">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+              <span style="font-family:var(--mono);font-size:12px;color:var(--t3)">${t.time_display}</span>
+              <span class="tag" style="background:${tierColor}33;color:${tierColor};border:1px solid ${tierColor}66">${tierIcon} ${t.tier}</span>
+              <strong style="font-size:16px">${t.symbol}</strong>
+              <span class="tag ${sigClass}">${t.signal}</span>
+              <span class="cpill cp-hi">${t.confidence}%</span>
+              <span class="rr-badge">R:R 1:${t.rr}</span>
+            </div>
+            <div style="font-size:11px;color:var(--t2);margin-bottom:6px">${t.primary_reason||''}</div>
+            <div style="display:flex;gap:14px;font-size:12px;flex-wrap:wrap">
+              <span>Entry: <strong style="color:var(--blue);font-family:var(--mono)">₹${t.entry}</strong></span>
+              <span>SL: <strong style="color:var(--red);font-family:var(--mono)">₹${t.sl}</strong> <span style="color:var(--t3)">(-${t.risk_pct}%)</span></span>
+              <span>T1: <strong style="color:var(--green);font-family:var(--mono)">₹${t.t1}</strong> <span style="color:var(--t3)">(+${t.profit_pct}%)</span></span>
+              <span>T2: <strong style="color:var(--purple);font-family:var(--mono)">₹${t.t2}</strong></span>
+              <span style="color:var(--t3)">Vol ${t.vol_ratio}x</span>
+            </div>
+          </div>
+          <button class="btn btn-ghost" style="font-size:11px;padding:4px 10px;flex-shrink:0" onclick="loadSym('${t.symbol}')">View Full Analysis →</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+async function runEOD(){
+  const btn = document.getElementById('eodBtn');
+  document.getElementById('eodSpin').style.display = 'inline-block';
+  btn.disabled = true;
+  const rep = document.getElementById('eodReport');
+  rep.style.display = 'block';
+  rep.innerHTML = '<div class="empty"><span class="spinner" style="width:24px;height:24px;border-width:3px"></span><div style="margin-top:10px">Analyzing all star trades — fetching today\'s candles to check outcomes…</div><div style="font-size:11px;color:var(--t3);margin-top:5px">30-60 seconds for full Nifty 100 analysis</div></div>';
+  try{
+    const r = await fetch('/api/eod_analysis?save=false');
+    const d = await r.json();
+    renderEOD(d);
+  }catch(e){
+    rep.innerHTML = '<div class="err-box">❌ EOD analysis failed: '+e.message+'</div>';
+  }finally{
+    document.getElementById('eodSpin').style.display = 'none';
+    btn.disabled = false;
+  }
+}
+
+function renderEOD(d){
+  const o = d.overall || {};
+  const verdict_color = o.verdict && o.verdict.includes('✅') ? 'var(--green)' : 
+                        o.verdict && o.verdict.includes('❌') ? 'var(--red)' : 'var(--yellow)';
+  
+  let html = `
+    <div class="card" style="margin-bottom:14px;border:2px solid ${verdict_color}">
+      <div class="ch"><span class="ct">📊 End-of-Day Report Card</span>
+        <span style="font-size:11px;color:var(--t3)">${new Date().toLocaleString('en-IN')}</span>
+      </div>
+      <div class="cb">
+        <div style="background:${verdict_color}22;border:1px solid ${verdict_color}66;border-radius:8px;padding:12px 14px;font-size:14px;font-weight:600;margin-bottom:14px;color:${verdict_color}">
+          ${o.verdict||'No data'}
+        </div>
+        
+        <div class="bt-stats">
+          <div class="bt-st"><div class="bt-sv">${o.total_trades||0}</div><div class="bt-sl">Total Trades</div></div>
+          <div class="bt-st"><div class="bt-sv" style="color:var(--green)">${o.wins||0}</div><div class="bt-sl">Wins ✅</div></div>
+          <div class="bt-st"><div class="bt-sv" style="color:var(--red)">${o.losses||0}</div><div class="bt-sl">Losses ❌</div></div>
+          <div class="bt-st"><div class="bt-sv" style="color:var(--yellow)">${o.timeouts||0}</div><div class="bt-sl">Timeouts ⏱</div></div>
+          <div class="bt-st"><div class="bt-sv" style="color:${o.win_rate>=55?'var(--green)':'var(--red)'}">${o.win_rate||0}%</div><div class="bt-sl">Win Rate</div></div>
+        </div>
+        
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px">
+          <div class="bt-st"><div class="bt-sv" style="color:${o.total_pnl_pct>=0?'var(--green)':'var(--red)'}">${o.total_pnl_pct>=0?'+':''}${o.total_pnl_pct||0}%</div><div class="bt-sl">Total P&L</div></div>
+          <div class="bt-st"><div class="bt-sv" style="color:${o.avg_pnl_pct>=0?'var(--green)':'var(--red)'}">${o.avg_pnl_pct>=0?'+':''}${o.avg_pnl_pct||0}%</div><div class="bt-sl">Avg P&L/Trade</div></div>
+          <div class="bt-st"><div class="bt-sv" style="color:${o.expectancy_pct>=0?'var(--green)':'var(--red)'}">${o.expectancy_pct>=0?'+':''}${o.expectancy_pct||0}%</div><div class="bt-sl">Expectancy</div></div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  // Save to track record button
+  html += `<div style="margin-bottom:14px;text-align:center">
+    <button class="btn btn-g" onclick="saveToTrackRecord()">💾 Save Today's Results to Track Record</button>
+    <div style="font-size:11px;color:var(--t3);margin-top:6px">Builds your permanent win-rate history for self-calibration</div>
+    <div id="saveResult" style="margin-top:6px;font-size:12px"></div>
+  </div>`;
+
+  // Show calibration if we have track record data
+  if(d.calibration && d.calibration.has_data){
+    html += renderCalibration(d.calibration);
+  }
+
+  // Render segment tables
+  html += renderSegment('🎯 By Stability Tier', d.by_tier, 'Most important — which tier (INSTANT/CONFIRMED/STABLE) wins most?');
+  html += renderSegment('📈 By Signal Direction', d.by_signal, 'Are BUYs or SHORTs more reliable today?');
+  html += renderSegment('🎚️ By Confidence Band', d.by_confidence, 'Does higher confidence = higher win rate? (it should!)');
+  html += renderSegment('⚖️ By R:R Ratio', d.by_rr, 'Tighter R:R wins more often but less money. Wider R:R wins less but more money.');
+  html += renderSegment('🕐 By Time of Day', d.by_hour, 'Which time windows work best? (10:30-12:30 should be highest)');
+  
+  // Trade log
+  if(d.trades && d.trades.length){
+    html += `<div class="card" style="margin-bottom:14px">
+      <div class="ch"><span class="ct">📜 Detailed Trade Log (${d.trades.length})</span></div>
+      <div class="cb" style="padding:0;overflow-x:auto">
+        <table class="stbl">
+          <thead><tr>
+            <th>Time</th><th>Symbol</th><th>Tier</th><th>Signal</th><th>Conf</th><th>R:R</th>
+            <th>Entry</th><th>SL</th><th>T1</th><th>Exit</th><th>P&L</th><th>Outcome</th><th>Reason</th>
+          </tr></thead><tbody>`;
+    d.trades.forEach(t=>{
+      const oc = t.outcome;
+      const ocCls = (oc==='WIN'||oc==='WIN_T2')?'tag-buy':oc==='LOSS'?'tag-short':'tag-wait';
+      const sigCls = t.signal==='BUY'?'tag-buy':'tag-short';
+      const tCol = t.tier==='INSTANT'?'var(--green)':t.tier==='CONFIRMED'?'var(--yellow)':'var(--blue)';
+      html += `<tr>
+        <td class="mono" style="font-size:11px">${t.time_display||''}</td>
+        <td><strong>${t.symbol}</strong></td>
+        <td><span style="color:${tCol};font-size:11px;font-weight:700">${t.tier}</span></td>
+        <td><span class="tag ${sigCls}">${t.signal}</span></td>
+        <td><span class="cpill ${cpCls(t.confidence)}">${t.confidence}%</span></td>
+        <td class="mono">1:${t.rr}</td>
+        <td class="mono">${fmt(t.entry,1)}</td>
+        <td class="mono dn">${fmt(t.sl,1)}</td>
+        <td class="mono up">${fmt(t.t1,1)}</td>
+        <td class="mono">${fmt(t.exit_price,1)}</td>
+        <td class="mono ${t.pnl_pct>=0?'up':'dn'}">${t.pnl_pct>=0?'+':''}${t.pnl_pct}%</td>
+        <td><span class="tag ${ocCls}">${oc}</span></td>
+        <td style="font-size:11px;color:var(--t3)">${t.reason||''}</td>
+      </tr>`;
+    });
+    html += `</tbody></table></div></div>`;
+  }
+  
+  document.getElementById('eodReport').innerHTML = html;
+}
+
+function renderSegment(title, data, hint){
+  if(!data || !Object.keys(data).length) return '';
+  const rows = Object.entries(data).map(([key, s])=>{
+    const wrCol = s.win_rate>=60?'var(--green)':s.win_rate>=50?'var(--yellow)':'var(--red)';
+    const pnlCol = s.total_pnl>=0?'var(--green)':'var(--red)';
+    return `<tr>
+      <td><strong>${key}</strong></td>
+      <td class="mono">${s.count}</td>
+      <td class="mono up">${s.wins}</td>
+      <td class="mono dn">${s.losses}</td>
+      <td class="mono" style="color:var(--yellow)">${s.timeouts}</td>
+      <td class="mono" style="color:${wrCol};font-weight:700">${s.win_rate}%</td>
+      <td class="mono" style="color:${s.avg_pnl>=0?'var(--green)':'var(--red)'}">${s.avg_pnl>=0?'+':''}${s.avg_pnl}%</td>
+      <td class="mono" style="color:${pnlCol};font-weight:700">${s.total_pnl>=0?'+':''}${s.total_pnl}%</td>
+    </tr>`;
+  }).join('');
+  return `<div class="card" style="margin-bottom:12px">
+    <div class="ch"><span class="ct">${title}</span></div>
+    <div class="cb" style="padding:6px 0 0 0">
+      <div style="font-size:11px;color:var(--t3);padding:0 14px 8px 14px">${hint}</div>
+      <table class="stbl">
+        <thead><tr><th>Segment</th><th>Trades</th><th>Wins</th><th>Loss</th><th>Timeout</th><th>Win %</th><th>Avg P&L</th><th>Total P&L</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+async function saveToTrackRecord(){
+  const res = document.getElementById('saveResult');
+  res.innerHTML = '<span class="spinner"></span> Saving…';
+  try{
+    const r = await fetch('/api/track_record/save', {method:'POST'});
+    const d = await r.json();
+    if(d.ok){
+      res.innerHTML = `<span style="color:var(--green)">✅ ${d.message}</span>`;
+    } else {
+      res.innerHTML = `<span style="color:var(--yellow)">${d.error}</span>`;
+    }
+  }catch(e){
+    res.innerHTML = `<span style="color:var(--red)">❌ ${e.message}</span>`;
+  }
+}
+
+async function viewTrackRecord(){
+  const rep = document.getElementById('eodReport');
+  rep.style.display = 'block';
+  rep.innerHTML = '<div class="empty"><span class="spinner" style="width:24px;height:24px;border-width:3px"></span><div style="margin-top:10px">Loading your track record…</div></div>';
+  try{
+    const r = await fetch('/api/calibration');
+    const d = await r.json();
+    if(!d.has_data){
+      rep.innerHTML = `<div class="card"><div class="cb" style="text-align:center;padding:30px">
+        <div style="font-size:36px;margin-bottom:10px">📈</div>
+        <div style="font-size:14px;font-weight:600;margin-bottom:6px">No Track Record Yet</div>
+        <div style="font-size:12px;color:var(--t2);max-width:400px;margin:0 auto">${d.message}</div>
+      </div></div>`;
+      return;
+    }
+    rep.innerHTML = `<div class="card" style="margin-bottom:14px">
+      <div class="ch"><span class="ct">📈 My Track Record — Self-Calibration</span>
+        <span style="font-size:11px;color:var(--t3)">${d.date_range}</span></div>
+      <div class="cb">
+        <div style="font-size:12px;color:var(--t2);margin-bottom:12px">
+          Based on <strong style="color:var(--text)">${d.total_trades} real trades</strong> over <strong style="color:var(--text)">${d.total_days} days</strong>.
+          Overall win rate: <strong style="color:${d.overall_win_rate>=55?'var(--green)':'var(--red)'}">${d.overall_win_rate}%</strong>
+          · Total P&L: <strong style="color:${d.total_pnl_pct>=0?'var(--green)':'var(--red)'}">${d.total_pnl_pct>=0?'+':''}${d.total_pnl_pct}%</strong>
+        </div>
+      </div>
+    </div>` + renderCalibration(d);
+  }catch(e){
+    rep.innerHTML = `<div class="err-box">❌ ${e.message}</div>`;
+  }
+}
+
+function renderCalibration(cal){
+  let html = `<div class="card" style="margin-bottom:14px;border:2px solid var(--blue)">
+    <div class="ch"><span class="ct">🎯 Self-Learning Calibration</span>
+      <span style="font-size:11px;color:var(--t3)">${cal.total_trades} trades · needs ${cal.min_sample}+ per band to trust</span>
+    </div>
+    <div class="cb">`;
+
+  // Recommendations
+  if(cal.recommendations && cal.recommendations.length){
+    html += '<div style="margin-bottom:14px">';
+    cal.recommendations.forEach(rec=>{
+      const rcol = rec.type==='trust'?'var(--green)':rec.type==='avoid'?'var(--red)':'var(--yellow)';
+      html += `<div style="background:${rcol}1a;border:1px solid ${rcol}55;border-radius:6px;padding:8px 12px;margin-bottom:6px;font-size:13px;color:${rcol}">${rec.text}</div>`;
+    });
+    html += '</div>';
+  }
+
+  // Calibration tables
+  const renderCalTable = (title, data)=>{
+    if(!data || !Object.keys(data).length) return '';
+    const rows = Object.entries(data).map(([k,s])=>{
+      const wrCol = !s.reliable?'var(--t3)':s.win_rate>=cal.trust_threshold?'var(--green)':'var(--red)';
+      return `<tr>
+        <td><strong>${k}</strong></td>
+        <td class="mono">${s.count}</td>
+        <td class="mono up">${s.wins}</td>
+        <td class="mono dn">${s.losses}</td>
+        <td class="mono" style="color:${wrCol};font-weight:700">${s.win_rate}%</td>
+        <td style="font-size:11px;color:${wrCol}">${s.verdict}</td>
+      </tr>`;
+    }).join('');
+    return `<div style="margin-bottom:14px">
+      <div style="font-size:12px;font-weight:600;margin-bottom:6px">${title}</div>
+      <table class="stbl">
+        <thead><tr><th>Band</th><th>Trades</th><th>Wins</th><th>Loss</th><th>Win%</th><th>Status</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>`;
+  };
+
+  html += renderCalTable('By Confidence Band', cal.by_confidence);
+  html += renderCalTable('By Stability Tier', cal.by_tier);
+  html += renderCalTable('By Signal Direction', cal.by_signal);
+
+  html += `<div style="font-size:11px;color:var(--t3);margin-top:8px;padding-top:8px;border-top:1px solid var(--border)">
+    💡 "TRUSTED ✅" = proven ≥${cal.trust_threshold}% win rate over ${cal.min_sample}+ trades. "UNDERPERFORMING 🚫" = consider skipping. "building" = not enough data yet.
+  </div></div></div>`;
+  return html;
+}
+
+function notifyInstant(trade){
+  // Browser notification
+  if('Notification' in window && Notification.permission === 'granted'){
+    new Notification(`🟢 INSTANT ${trade.signal}: ${trade.symbol}`, {
+      body: `Confidence ${trade.confidence}% · R:R 1:${trade.rr}\nEntry ₹${trade.entry} · T1 ₹${trade.t1}`,
+      icon: '/static/favicon.ico',
+      tag: trade.symbol + trade.time,
+    });
+  }
+  playAlertSound();
+}
+
+function playAlertSound(){
+  if(!document.getElementById('soundAlerts').checked) return;
+  try{
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.frequency.value = 880;
+    gain.gain.setValueAtTime(0.3, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.5);
+    osc.start(); osc.stop(ctx.currentTime + 0.5);
+    setTimeout(()=>{
+      const o2 = ctx.createOscillator(); const g2 = ctx.createGain();
+      o2.connect(g2); g2.connect(ctx.destination);
+      o2.frequency.value = 1320;
+      g2.gain.setValueAtTime(0.3, ctx.currentTime);
+      g2.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.5);
+      o2.start(); o2.stop(ctx.currentTime + 0.5);
+    }, 150);
+  }catch(e){}
+}
+
+// Request notification permission on first visit
+if('Notification' in window && Notification.permission === 'default'){
+  Notification.requestPermission();
+}
+
+// Auto-scan every 5 minutes if enabled
+function startAutoScan(){
+  if(starAutoTimer) clearInterval(starAutoTimer);
+  starAutoTimer = setInterval(()=>{
+    if(document.getElementById('autoScan') && document.getElementById('autoScan').checked){
+      // Only scan during market hours (Mon-Fri 9:15-15:30 IST)
+      const ist = new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'}));
+      const d = ist.getDay(), m = ist.getHours()*60 + ist.getMinutes();
+      if(d>=1 && d<=5 && m>=9*60+15 && m<15*60+30){
+        scanStars();
+      }
+    }
+  }, 5*60*1000);  // 5 minutes
+}
+
+// Load star trades on page load
+loadStarTrades();
+startAutoScan();
+// Refresh display every 30 sec
+setInterval(loadStarTrades, 30000);
+
+async function exchangeToken(){
+  const key    = document.getElementById('apiKey').value.trim();
+  const secret = document.getElementById('apiSecret').value.trim();
+  const code   = document.getElementById('authCode').value.trim();
+  const res    = document.getElementById('exchangeResult');
+  if(!key||!secret||!code){res.innerHTML='<span style="color:var(--red)">Fill in API Key, Secret, and Auth Code</span>';return;}
+  res.innerHTML='<span class="spinner"></span> Exchanging code for token…';
+  try{
+    const r=await fetch('/api/exchange_token',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({api_key:key,api_secret:secret,auth_code:code})});
+    const d=await r.json();
+    if(d.ok){
+      res.innerHTML=`<span style="color:var(--green)">✅ ${d.message}</span>`;
+      document.getElementById('authCode').value='';
+      checkToken();
+    } else {
+      res.innerHTML=`<span style="color:var(--red)">❌ ${d.error}</span>`;
+    }
+  }catch(e){res.innerHTML=`<span style="color:var(--red)">❌ ${e.message}</span>`;}
+}
+
+// ── Quick pills ──
+const ALL_NIFTY50 = ["RELIANCE", "TCS", "HDFCBANK", "INFY", "ICICIBANK", "HINDUNILVR", "SBIN", "BAJFINANCE", "KOTAKBANK", "ITC", "LT", "AXISBANK", "ASIANPAINT", "MARUTI", "TITAN", "SUNPHARMA", "TATAMOTORS", "WIPRO", "ULTRACEMCO", "BAJAJFINSV", "NTPC", "POWERGRID", "ONGC", "TATASTEEL", "ADANIPORTS", "TECHM", "HCLTECH", "NESTLEIND", "CIPLA", "DRREDDY", "DIVISLAB", "GRASIM", "BRITANNIA", "EICHERMOT", "TATACONSUM", "HEROMOTOCO", "SHREECEM", "APOLLOHOSP", "BPCL", "COALINDIA", "HINDALCO", "JSWSTEEL", "BAJAJ-AUTO", "SBILIFE", "HDFCLIFE", "INDUSINDBK", "UPL", "ADANIENT", "LTIM", "VEDL"];
+
+// Populate datalist for autocomplete
+const dl = document.getElementById('nifty50List');
+ALL_NIFTY50.forEach(s=>{ const o=document.createElement('option');o.value=s;dl.appendChild(o); });
+
+// Populate full dropdown
+const sel = document.getElementById('symSelect');
+ALL_NIFTY50.forEach(s=>{ const o=document.createElement('option');o.value=s;o.textContent=s;sel.appendChild(o); });
+
+// Quick pills (top 10)
+['RELIANCE','TCS','HDFCBANK','INFY','ICICIBANK','SBIN','TATAMOTORS','BAJFINANCE','TITAN','WIPRO']
+.forEach(s=>{
+  const p=document.createElement('div');p.className='pill';p.textContent=s;
+  p.onclick=()=>{document.getElementById('liveSym').value=s;fetchLive();};
+  document.getElementById('quickPills').appendChild(p);
+});
+
+// Also allow Enter key to trigger fetch
+document.getElementById('liveSym').addEventListener('keydown', e=>{ if(e.key==='Enter') fetchLive(); });
+
+// ── Ticker bar ──
+async function loadTicker(){
+  const bar=document.getElementById('tickerBar');
+  const ist=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'}));
+  const d=ist.getDay(),h=ist.getHours(),m=ist.getMinutes(),mins=h*60+m;
+  const isOpen=d>=1&&d<=5&&mins>=9*60+15&&mins<15*60+30;
+  if(!isOpen){
+    bar.innerHTML='<div style="color:var(--t3);font-size:12px;align-self:center">📴 Market closed — ticker auto-loads when NSE opens Mon–Fri 9:15AM IST &nbsp;·&nbsp; <span style="cursor:pointer;color:var(--blue)" onclick="fetchTicker()">Force load</span></div>';
+    return;
+  }
+  await fetchTicker();
+}
+async function fetchTicker(){
+  const bar=document.getElementById('tickerBar');
+  bar.innerHTML='<div style="color:var(--t3);font-size:12px"><span class="spinner"></span> Loading quotes…</div>';
+  const syms=['RELIANCE','TCS','HDFCBANK','SBIN','INFY','BAJFINANCE','ICICIBANK','TATAMOTORS'];
+  try{
+    const controller=new AbortController();
+    setTimeout(()=>controller.abort(),10000);
+    const r=await fetch('/api/quotes?symbols='+syms.join(','),{signal:controller.signal});
+    const d=await r.json();
+    bar.innerHTML='';
+    syms.forEach(s=>{
+      const q=d[s];if(!q||!q.price)return;
+      const el=document.createElement('div');el.className='tk';
+      el.innerHTML=`<div class="tk-sym">${s}</div><div class="tk-p">${fmt(q.price,1)}</div><div class="tk-c ${q.change_pct>=0?'up':'dn'}">${pct(q.change_pct)}</div>`;
+      bar.appendChild(el);
+    });
+    if(!bar.children.length) bar.innerHTML='<div style="color:var(--t3);font-size:12px">Quotes unavailable</div>';
+  }catch(e){bar.innerHTML='<div style="color:var(--t3);font-size:12px">Quotes unavailable &nbsp;·&nbsp; <span style="cursor:pointer;color:var(--blue)" onclick="fetchTicker()">Retry</span></div>';}
+}
+loadTicker();setInterval(()=>{const ist=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'}));const d=ist.getDay(),m=ist.getHours()*60+ist.getMinutes();if(d>=1&&d<=5&&m>=9*60+15&&m<15*60+30)fetchTicker();},60000);
+
+// ── Tab switching ──
+function tab(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  const tabs=['star','live','scan','bt','setup','guide','quality','qbacktest'];
+  const idx=tabs.indexOf(name);
+  if(idx>=0) document.querySelectorAll('.tab')[idx].classList.add('active');
+  if(name==='setup')checkToken();
+  if(name==='star')loadStarTrades();
+  if(name==='quality')loadQualityTrades();
+}
+document.getElementById('btScope').addEventListener('change',function(){
+  document.getElementById('customField').style.display=this.value==='custom'?'block':'none';
+});
+
+// ── Live Signal ──
+async function fetchLive(){
+  const sym=document.getElementById('liveSym').value.trim().toUpperCase();
+  const tf =document.getElementById('liveTf').value;
+  if(!sym)return;
+  const btn=document.getElementById('liveBtn');
+  document.getElementById('liveSpinner').style.display='inline-block';
+  btn.disabled=true;
+  document.getElementById('liveResult').innerHTML='<div class="empty"><span class="spinner" style="width:24px;height:24px;border-width:3px"></span><div style="margin-top:10px">Fetching '+sym+' from Upstox…</div><div style="font-size:11px;color:var(--t3);margin-top:4px">Pulling 5-day candles → 15+ pattern checks → 9 indicator signals</div></div>';
+  try{
+    const r=await fetch(`/api/signal?symbol=${sym}&interval=${tf}`);
+    const d=await r.json();
+    btn.disabled=false;document.getElementById('liveSpinner').style.display='none';
+    if(d.error){document.getElementById('liveResult').innerHTML=`<div class="err-box">❌ ${d.error}</div>`;return;}
+    renderLive(d);
+  }catch(e){
+    btn.disabled=false;document.getElementById('liveSpinner').style.display='none';
+    document.getElementById('liveResult').innerHTML=`<div class="err-box">❌ Connection error: ${e.message}<br><small>Make sure app.py is running in terminal.</small></div>`;
+  }
+}
+
+function renderLive(d){
+  const hc=d.signal==='BUY'?'sh-buy':d.signal==='SHORT'?'sh-short':'sh-wait';
+  const cf=d.signal==='BUY'?'cf-g':d.signal==='SHORT'?'cf-r':'cf-y';
+  const emoji=d.signal==='BUY'?'🟢 BUY':d.signal==='SHORT'?'🔴 SHORT':'⏸ WAIT';
+  const srcLbl=d.source&&d.source.includes('upstox')?`<span class="src-label src-live">● Upstox Live</span>`:d.source&&d.source==='demo'?`<span class="src-label src-demo">⚠ Demo Data</span>`:`<span class="src-label">Yahoo Fallback</span>`;
+  const t1Flag=d.has_tier1_pattern?'<span class="t1-star">★ Tier 1</span>':'';
+
+  const patHtml=(d.patterns||[]).map(p=>{
+    const cls=p.type==='bull'?'pat-bull':p.type==='bear'?'pat-bear':'pat-neutral';
+    const tbCls=p.tier===1?'tb1':p.tier===2?'tb2':'tb3';
+    return `<div class="pat ${cls}">
+      <span class="pat-icon">${p.type==='bull'?'🟢':p.type==='bear'?'🔴':'⚪'}</span>
+      <div class="pat-body">
+        <div><span class="tier-badge ${tbCls}">${p.tier_label}</span></div>
+        <strong>${p.name}</strong><br>${p.detail}<br>
+        <span style="font-size:10px;color:var(--t3)">↳ Entry: ${p.entry_trigger}</span>
+      </div></div>`;
+  }).join('');
+
+  const sigHtml=(d.indicator_signals||[]).map(s=>{
+    const cls=s.type==='bull'?'pat-bull':s.type==='bear'?'pat-bear':'pat-neutral';
+    return `<div class="pat ${cls}">
+      <span class="pat-icon" style="font-size:11px">${s.type==='bull'?'↑':s.type==='bear'?'↓':'—'}</span>
+      <div class="pat-body"><span style="font-size:9px;color:var(--t3);text-transform:uppercase">${s.cat}</span><br>${s.text}</div>
+    </div>`;
+  }).join('');
+
+  const ind=d.indicators||{};
+  const rsiC=ind.rsi<30?'var(--green)':ind.rsi>70?'var(--red)':'var(--text)';
+
+  document.getElementById('liveResult').innerHTML=`
+    ${d.is_demo?`<div class="demo-box">⚠️ <strong>Demo Mode</strong> — Upstox token missing or expired. Run <code>upstox_token.py</code> for live data. All signal logic is fully functional on demo data.</div>`:''}
+    ${(()=>{
+      const reg = d.regime;
+      const rc = d.regime_check;
+      if(!reg || !reg.available) return '';
+      const tc = reg.trend==='up'?'var(--green)':reg.trend==='down'?'var(--red)':'var(--yellow)';
+      const ti = reg.trend==='up'?'📈':reg.trend==='down'?'📉':'➡️';
+      let alignBadge = '';
+      if(rc && rc.aligned===true){
+        alignBadge = `<span style="background:var(--gbg);color:var(--green);border:1px solid var(--green)66;border-radius:8px;padding:2px 8px;font-size:11px;font-weight:700">✅ ALIGNED with market</span>`;
+      } else if(rc && rc.aligned===false){
+        alignBadge = `<span style="background:var(--rbg);color:var(--red);border:1px solid var(--red)66;border-radius:8px;padding:2px 8px;font-size:11px;font-weight:700">⚠️ FIGHTING THE TIDE</span>`;
+      }
+      // Choppiness meter for the index
+      const cond = reg.condition || 'unknown';
+      const ccol = cond==='trending'?'var(--green)':cond==='choppy'?'var(--red)':'var(--yellow)';
+      const condLabel = cond==='trending'?'🟢 TRENDING':cond==='choppy'?'🔴 CHOPPY':'🟡 WEAK';
+      return `<div style="background:${tc}1a;border:1px solid ${tc}55;border-radius:8px;padding:10px 14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <div style="font-size:13px">
+          <strong style="color:${tc}">${ti} Market: Nifty ${reg.trend.toUpperCase()}</strong>
+          <span style="background:${ccol}33;color:${ccol};border:1px solid ${ccol}66;border-radius:8px;padding:1px 8px;font-size:11px;font-weight:700;margin-left:8px">${condLabel}</span>
+          <span style="color:var(--t2);font-size:12px;margin-left:6px">${reg.chop_summary||reg.summary||''}</span>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <span style="font-size:11px;color:var(--t3)">ADX ${reg.adx||'?'} · Chop ${reg.chop||'?'} · 15m: ${reg.regime_15m?reg.regime_15m.trend:'?'}</span>
+          ${alignBadge}
+        </div>
+      </div>
+      ${cond==='choppy'?`<div style="background:var(--rbg);border:1px solid var(--red)66;border-radius:8px;padding:10px 14px;margin-bottom:10px;font-size:13px;color:var(--red);text-align:center">
+        🚫 <strong>NIFTY IS CHOPPY</strong> — Breakout signals fail in sideways markets. Best to WAIT for a clear trend before trading today.
+      </div>`:''}
+      ${rc && rc.warning ? `<div style="background:var(--rbg);border:1px solid var(--red)66;border-radius:8px;padding:10px 14px;margin-bottom:10px;font-size:13px;color:var(--red)">
+        ${rc.warning}<br><span style="color:var(--t2);font-size:12px">${rc.recommendation||''}</span>
+        ${d.original_confidence?`<span style="font-size:11px;color:var(--t3);float:right">Confidence reduced ${d.original_confidence}% → ${d.confidence}% due to regime</span>`:''}
+      </div>` : (rc && rc.aligned===true ? `<div style="background:var(--gbg);border:1px solid var(--green)44;border-radius:8px;padding:8px 14px;margin-bottom:10px;font-size:12px;color:var(--green)">${rc.recommendation||''}</div>` : '')}`;
+    })()}
+    <div class="sig-hero ${hc}">
+      <div class="sig-top">
+        <div>
+          <div style="font-size:11px;color:var(--t2);margin-bottom:4px">${d.symbol} · ${d.last_time?d.last_time.slice(11,16)+' IST':''} · ${d.candles_used} candles · ${srcLbl}
+              ${d.market_condition?(()=>{const mc=d.market_condition;const mcol=mc==='trending'?'var(--green)':mc==='choppy'?'var(--red)':'var(--yellow)';const mi=mc==='trending'?'🟢':mc==='choppy'?'🔴':'🟡';return `<span style="background:${mcol}22;color:${mcol};border-radius:6px;padding:1px 6px;font-size:10px;margin-left:6px">${mi} ${mc.toUpperCase()} ADX${d.adx}</span>`;})():''}
+            </div>
+          <div class="sig-val">${emoji}${t1Flag}</div>
+          <div style="font-size:12px;color:var(--t2);margin-top:4px">${fmt(d.last_price)} · Vol ${fN(ind.vol_ratio)}x avg · ATR ₹${d.atr}</div>
+        </div>
+        <div style="text-align:right">
+          <div class="scores"><div title="Total bullish indicator points"><div class="score-val" style="color:var(--green)">${d.bull_score}</div><div style="font-size:10px;color:var(--t3)">Bull pts</div></div>
+          <div title="Total bearish indicator points"><div class="score-val" style="color:var(--red)">${d.bear_score}</div><div style="font-size:10px;color:var(--t3)">Bear pts</div></div></div>
+          <div style="margin-top:6px"><span class="rr-badge">R:R 1:${d.rr}</span></div>
+        </div>
+      </div>
+      <div style="font-size:11px;color:var(--t2);display:flex;justify-content:space-between;margin-bottom:5px"><span>Confidence</span><strong>${d.confidence}%</strong></div>
+      <div class="conf-track"><div class="conf-fill ${cf}" style="width:${d.confidence}%"></div></div>
+    </div>
+
+    ${(()=>{
+  if(d.stability_tier==='WAIT'||!d.stability_tier) return '';
+  const tcol = d.stability_tier==='INSTANT'?'var(--green)':d.stability_tier==='CONFIRMED'?'var(--yellow)':d.stability_tier==='STABLE'?'var(--blue)':d.stability_tier==='UNSTABLE'?'var(--red)':'var(--t2)';
+  const ticon = d.stability_tier==='INSTANT'?'🟢':d.stability_tier==='CONFIRMED'?'🟡':d.stability_tier==='STABLE'?'⚪':d.stability_tier==='UNSTABLE'?'⚠️':'🆕';
+  const tdesc = d.stability_tier==='INSTANT'?'High-conviction Tier 1 — enter NOW':d.stability_tier==='CONFIRMED'?'Signal held 5+ min — safer entry':d.stability_tier==='STABLE'?'Signal held 15+ min — most reliable':d.stability_tier==='UNSTABLE'?'Signal flipped multiple times — DO NOT TRADE':'Just appeared — wait for confirmation';
+  return `<div style="background:${tcol}22;border:1px solid ${tcol}66;border-radius:8px;padding:10px 12px;margin-bottom:10px;font-size:13px">
+    <strong style="color:${tcol}">${ticon} ${d.stability_tier}</strong>
+    <span style="color:var(--t2)"> — ${tdesc}</span>
+    <span style="font-size:11px;color:var(--t3);float:right">
+      Held for ${d.signal_age_min||0} min · ${d.flip_count||0} flips in 30 min · ${d.check_count||0} total checks
+    </span>
+  </div>`;
+})()}
+
+${d.chop_warning?`<div style="background:var(--ybg);border:1px solid var(--yellow)66;border-radius:8px;padding:8px 12px;margin-bottom:10px;font-size:12px;color:var(--yellow)">⚠️ <strong>${d.symbol} Choppiness:</strong> ${d.chop_warning}${d.original_confidence?` (confidence reduced ${d.original_confidence}%→${d.confidence}%)`:''}</div>`:''}
+
+<div class="primary-reason"><strong>WHY THIS SIGNAL:</strong> ${d.primary_reason}
+  <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);font-size:11px;color:var(--t3)">
+    <strong style="color:var(--text)">Bull/Bear Points Explained:</strong> Each indicator (EMA, RSI, MACD etc.) and pattern contributes points based on its signal direction.
+    Bull pts (${d.bull_score}) = sum of bullish signals · Bear pts (${d.bear_score}) = sum of bearish signals.
+    Signal fires when difference exceeds threshold. Higher difference = stronger conviction.
+  </div>
+</div>
+
+${d.signal_history && d.signal_history.length > 1 ? `
+<div class="card" style="margin-bottom:10px">
+  <div class="ch"><span class="ct">📜 Signal History — Last 30 min (${d.signal_history.length} checks)</span></div>
+  <div class="cb" style="padding:8px 12px">
+    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+      ${d.signal_history.slice().reverse().map(h=>{
+        const t = new Date(h.time).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+        const c = h.signal==='BUY'?'var(--green)':h.signal==='SHORT'?'var(--red)':'var(--yellow)';
+        const ic = h.signal==='BUY'?'▲':h.signal==='SHORT'?'▼':'⏸';
+        return `<div style="background:${c}22;border:1px solid ${c}66;border-radius:6px;padding:4px 8px;font-size:11px;font-family:var(--mono)">
+          <span style="color:var(--t3)">${t}</span>
+          <span style="color:${c};font-weight:700;margin-left:4px">${ic} ${h.signal}</span>
+          <span style="color:var(--t2);margin-left:4px">${h.confidence}%</span>
+        </div>`;
+      }).join('')}
+    </div>
+  </div>
+</div>` : ''}
+
+    ${d.signal!=='WAIT'?`
+    <div class="card" style="margin-bottom:10px">
+      <div class="ch"><span class="ct">Trade Plan</span><span class="rr-badge">Profit:Risk = 1:${d.rr}</span></div>
+      <div class="cb">
+        <div class="tp-grid">
+          <div class="tp-box tp-e"><div class="tp-v" style="color:var(--blue)">${fmt(d.entry)}</div><div class="tp-l">Entry</div></div>
+          <div class="tp-box tp-sl"><div class="tp-v" style="color:var(--red)">${fmt(d.sl)}</div><div class="tp-l">Stop Loss −${d.risk_pct}%</div></div>
+          <div class="tp-box tp-t1"><div class="tp-v" style="color:var(--green)">${fmt(d.t1)}</div><div class="tp-l">Target 1 +${d.profit_pct}%</div></div>
+          <div class="tp-box tp-t2"><div class="tp-v" style="color:var(--purple)">${fmt(d.t2)}</div><div class="tp-l">Target 2</div></div>
+        </div>
+        <div style="font-size:11px;color:var(--t2);display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:6px">
+          <div>ATR: <strong style="color:var(--text)">₹${d.atr}</strong></div>
+          <div>Supertrend: <strong style="color:${ind.st_trend===1?'var(--green)':'var(--red)'}">${ind.st_trend===1?'🟢 BULL':'🔴 BEAR'}</strong></div>
+          <div>PDH: <strong>${fmt(ind.pdh,0)}</strong></div>
+        </div>
+        <div style="font-size:11px;color:var(--t3);margin-top:8px;padding-top:8px;border-top:1px solid var(--border)">
+          📌 Sizing (1.5% risk on ₹1L): <strong style="color:var(--text)">~${Math.floor(1500/Math.max(Math.abs(d.entry-d.sl),1))} shares</strong>
+        </div>
+      </div>
+    </div>`:''}
+
+    <div class="card" style="margin-bottom:10px">
+      <div class="ch"><span class="ct">Chart Patterns (${(d.patterns||[]).length} detected)</span></div>
+      <div class="cb"><div class="pats">${patHtml||'<div style="color:var(--t3);font-size:12px">No patterns detected</div>'}</div></div>
+    </div>
+    <div class="card" style="margin-bottom:10px">
+      <div class="ch"><span class="ct">Indicator Signals (${(d.indicator_signals||[]).length})</span></div>
+      <div class="cb"><div class="pats">${sigHtml}</div></div>
+    </div>
+    <div class="disc">⚠️ Decision-support tool only. Always verify on broker chart. Never trade without a stop loss. Past performance ≠ future results.</div>`;
+
+  // Indicator panel
+  document.getElementById('indPanel').innerHTML=[
+    ['RSI',`<span style="color:${rsiC}">${fN(ind.rsi)}</span>`,`<span style="color:${rsiC}">${ind.rsi<30?'OVERSOLD':ind.rsi>70?'OVERBOUGHT':ind.rsi>55?'BULL':'NEUTRAL'}</span>`],
+    ['MACD',`<span style="color:${ind.macd>ind.macd_signal?'var(--green)':'var(--red)'}">${fN(ind.macd,2)}</span>`,ind.macd>ind.macd_signal?'🟢 BULL':'🔴 BEAR'],
+    ['EMA 9',fmt(ind.ema9,1),`<span style="color:${d.last_price>ind.ema9?'var(--green)':'var(--red)'}">${d.last_price>ind.ema9?'▲ ABOVE':'▼ BELOW'}</span>`],
+    ['EMA 21',fmt(ind.ema21,1),`<span style="color:${d.last_price>ind.ema21?'var(--green)':'var(--red)'}">${d.last_price>ind.ema21?'▲':'▼'}</span>`],
+    ['EMA 50',fmt(ind.ema50,1),`<span style="color:${d.last_price>ind.ema50?'var(--green)':'var(--red)'}">${d.last_price>ind.ema50?'▲':'▼'}</span>`],
+    ['VWAP',fmt(ind.vwap,1),`<span style="color:${d.last_price>ind.vwap?'var(--green)':'var(--red)'}">${d.last_price>ind.vwap?'▲ ABOVE':'▼ BELOW'}</span>`],
+    ['Supertrend',`<span style="color:${ind.st_trend===1?'var(--green)':'var(--red)'}">${ind.st_trend===1?'BULL':'BEAR'}</span>`,fmt(ind.st_val,1)],
+    ['Stoch K/D',`${fN(ind.stoch_k,0)}/${fN(ind.stoch_d,0)}`,`<span style="color:${ind.stoch_k<20?'var(--green)':ind.stoch_k>80?'var(--red)':'var(--t2)'}">${ind.stoch_k<20?'OVERSOLD':ind.stoch_k>80?'OVERBOUGHT':'NEUTRAL'}</span>`],
+    ['ADX',fN(ind.adx,0),`<span style="color:${ind.adx>=25?'var(--green)':ind.adx<20?'var(--red)':'var(--yellow)'}">${ind.adx>=25?'TRENDING':ind.adx<20?'CHOPPY':'WEAK'}</span>`],
+    ['Choppiness',fN(ind.chop,0),`<span style="color:${ind.chop<38?'var(--green)':ind.chop>61?'var(--red)':'var(--yellow)'}">${ind.chop<38?'TRENDING':ind.chop>61?'CHOPPY':'NEUTRAL'}</span>`],
+  ].map(([n,v,b])=>`<div class="ind-box"><div class="ind-n">${n}</div><div class="ind-v">${v}</div><div class="ind-b">${b}</div></div>`).join('');
+  document.getElementById('indCard').style.display='block';
+}
+
+// ── Scanner ──
+let scanData=[];
+async function runScan(){
+  const btn=document.getElementById('scanBtn');
+  document.getElementById('scanSpin').style.display='inline-block';
+  btn.disabled=true;
+  document.getElementById('scanProg').style.display='block';
+  document.getElementById('scanResult').innerHTML='<div class="empty"><span class="spinner" style="width:24px;height:24px;border-width:3px"></span><div style="margin-top:10px">Scanning 30 stocks via Upstox…</div><div style="font-size:11px;color:var(--t3)">30-60 seconds</div></div>';
+  let prog=3;
+  const pt=setInterval(()=>{prog=Math.min(88,prog+1.8);document.getElementById('progFill').style.width=prog+'%';document.getElementById('progPct').textContent=Math.round(prog)+'%';},700);
+  try{
+    const r=await fetch('/api/scan');const d=await r.json();
+    clearInterval(pt);document.getElementById('progFill').style.width='100%';
+    setTimeout(()=>document.getElementById('scanProg').style.display='none',400);
+    btn.disabled=false;document.getElementById('scanSpin').style.display='none';
+    scanData=d.results||[];renderScan(scanData,d);
+  }catch(e){
+    clearInterval(pt);btn.disabled=false;document.getElementById('scanSpin').style.display='none';
+    document.getElementById('scanProg').style.display='none';
+    document.getElementById('scanResult').innerHTML=`<div class="err-box">❌ Scan failed: ${e.message}</div>`;
+  }
+}
+function filterScan(){if(!scanData.length)return;const sigF=document.getElementById('scanFilter').value,confF=+document.getElementById('scanConf').value;renderScan(scanData.filter(r=>(sigF==='all'||r.signal===sigF)&&r.confidence>=confF));}
+function renderScan(results,meta){
+  const buys=results.filter(r=>r.signal==='BUY').length,shorts=results.filter(r=>r.signal==='SHORT').length;
+  const ts=meta?.timestamp?new Date(meta.timestamp).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}):'-';
+  let html=`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center;font-size:12px;color:var(--t2)">
+    Scanned at ${ts} · ${results.length} stocks
+    <span class="tag tag-buy">🟢 BUY: ${buys}</span><span class="tag tag-short">🔴 SHORT: ${shorts}</span>
+    ${meta?.errors?.length?`<span style="font-size:11px;color:var(--t3)">${meta.errors.length} errors</span>`:''}
+  </div>
+  <div class="scan-wrap"><table class="stbl"><thead><tr>
+    <th>#</th><th>Symbol</th><th>Price</th><th>Signal</th><th>Conf</th><th>R:R</th><th>+Profit%</th><th>−Risk%</th>
+    <th>Entry</th><th>SL</th><th>T1</th><th>Top Pattern</th><th>Supertrend</th><th>RSI</th>
+  </tr></thead><tbody>`;
+  results.forEach((r,i)=>{
+    const sig=r.signal==='BUY'?'tag-buy':r.signal==='SHORT'?'tag-short':'tag-wait';
+    const priceDir=(r.indicators?.momentum_5||0)>=0?'up':'dn';
+    const st=r.indicators?.st_trend;
+    const topPat=(r.patterns||[]).find(p=>p.type!=='neutral');
+    const patName=topPat?`<span class="tier-badge ${topPat.tier===1?'tb1':topPat.tier===2?'tb2':'tb3'}">${topPat.tier_label.replace(/🔴|🟡|⚪/,'').trim()}</span> ${topPat.name.split(' ')[0]}`:'-';
+    const rowCls=i===0?'top1':i===1?'top2':'';
+    html+=`<tr class="${rowCls}" onclick="loadSym('${r.symbol}')">
+      <td style="color:var(--t3);font-family:var(--mono)">#${i+1}</td>
+      <td><strong>${r.symbol}</strong>${r.has_tier1_pattern?'<span class="t1-star">★</span>':''}</td>
+      <td class="mono ${priceDir}">${fmt(r.last_price,1)}</td>
+      <td><span class="tag ${sig}">${r.signal}</span></td>
+      <td><span class="cpill ${cpCls(r.confidence)}">${r.confidence}%</span></td>
+      <td style="color:var(--blue);font-family:var(--mono)">1:${r.rr}</td>
+      <td class="up">+${r.profit_pct}%</td><td class="dn">−${r.risk_pct}%</td>
+      <td class="mono">${fmt(r.entry,1)}</td>
+      <td class="mono dn">${fmt(r.sl,1)}</td>
+      <td class="mono up">${fmt(r.t1,1)}</td>
+      <td style="font-size:11px">${patName}</td>
+      <td><span style="color:${st===1?'var(--green)':'var(--red)'}">${st===1?'🟢':'🔴'}</span></td>
+      <td class="mono" style="color:${(r.indicators?.rsi||50)<30?'var(--green)':(r.indicators?.rsi||50)>70?'var(--red)':'var(--t2)'}">${fN(r.indicators?.rsi||0,0)}</td>
+    </tr>`;
+  });
+  html+='</tbody></table></div><div class="disc" style="margin-top:8px">★ = Tier 1 pattern detected. Click any row to load full analysis.</div>';
+  document.getElementById('scanResult').innerHTML=html;
+}
+function loadSym(s){document.getElementById('liveSym').value=s;tab('live');fetchLive();}
+
+// ── Backtest ──
+async function runBt(){
+  const date=document.getElementById('btDate').value;
+  const scope=document.getElementById('btScope').value;
+  const minConf=document.getElementById('btConf').value;
+  const NIFTY=['RELIANCE','TCS','HDFCBANK','INFY','ICICIBANK','HINDUNILVR','SBIN','BAJFINANCE','KOTAKBANK','ITC','LT','AXISBANK','ASIANPAINT','MARUTI','TITAN','SUNPHARMA','TATAMOTORS','WIPRO','ULTRACEMCO','BAJAJFINSV'];
+  let syms=scope==='top10'?NIFTY.slice(0,10):scope==='top15'?NIFTY.slice(0,15):scope==='top20'?NIFTY.slice(0,20):document.getElementById('btSyms').value.split(',').map(s=>s.trim().toUpperCase()).filter(Boolean)||NIFTY.slice(0,10);
+
+  const btn=document.getElementById('btBtn');
+  document.getElementById('btSpin').style.display='inline-block';btn.disabled=true;
+  document.getElementById('btProg').style.display='block';
+  document.getElementById('btResult').innerHTML='<div class="empty"><span class="spinner" style="width:24px;height:24px;border-width:3px"></span><div style="margin-top:10px">Backtesting '+date+'…</div><div style="font-size:11px;color:var(--t3)">Fetching historical candles → replaying every 15 min → tracking outcomes</div></div>';
+
+  let prog=2;
+  const pt=setInterval(()=>{prog=Math.min(82,prog+1.2);document.getElementById('btProgFill').style.width=prog+'%';document.getElementById('btProgPct').textContent=Math.round(prog)+'%';},900);
+
+  try{
+    const r=await fetch(`/api/backtest?date=${date}&symbols=${syms.join(',')}&min_conf=${minConf}`);
+    const d=await r.json();
+    clearInterval(pt);document.getElementById('btProgFill').style.width='100%';
+    setTimeout(()=>document.getElementById('btProg').style.display='none',400);
+    btn.disabled=false;document.getElementById('btSpin').style.display='none';
+    if(d.error){
+      document.getElementById('btResult').innerHTML=`<div class="err-box">❌ ${d.error}${d.date_warning?'<br><br>💡 <strong>'+d.date_warning+'</strong>':''}</div>`;
+      return;
+    }
+    renderBt(d,minConf);
+  }catch(e){
+    clearInterval(pt);btn.disabled=false;document.getElementById('btSpin').style.display='none';
+    document.getElementById('btProg').style.display='none';
+    document.getElementById('btResult').innerHTML=`<div class="err-box">❌ ${e.message}</div>`;
+  }
+}
+function renderBt(d,minConf){
+  const s=d.summary,ca=d.confidence_buckets,trades=d.trades||[];
+  const wc=s.win_rate>=60?'var(--green)':s.win_rate>=50?'var(--yellow)':'var(--red)';
+  const hcwr=ca.high_75plus.win_rate;
+  const insight=hcwr>=65?`✅ HIGH-CONFIDENCE signals (≥75%) have <strong style="color:var(--green)">${hcwr}% win rate</strong>. This system has EDGE at high confidence. Trust ≥75% signals Monday.`:
+    hcwr>=55?`⚡ High-conf signals scored <strong style="color:var(--yellow)">${hcwr}% win rate</strong>. Moderate edge — use strict R:R ≥2 filter.`:
+    `⚠️ High-conf signals scored <strong style="color:var(--red)">${hcwr}%</strong> on this day. Market may have been choppy. Test 3+ days before trusting.`;
+
+  document.getElementById('btResult').innerHTML=`
+    <div style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.7;margin-bottom:14px">${insight}</div>
+    <div class="bt-stats">
+      <div class="bt-st"><div class="bt-sv">${s.total_trades}</div><div class="bt-sl">Total Trades</div></div>
+      <div class="bt-st"><div class="bt-sv" style="color:var(--green)">${s.wins}</div><div class="bt-sl">Winners ✅</div></div>
+      <div class="bt-st"><div class="bt-sv" style="color:var(--red)">${s.losses}</div><div class="bt-sl">Losers ❌</div></div>
+      <div class="bt-st"><div class="bt-sv" style="color:${wc}">${s.win_rate}%</div><div class="bt-sl">Win Rate</div></div>
+      <div class="bt-st"><div class="bt-sv" style="color:${s.expectancy>=0?'var(--green)':'var(--red)'}">${s.expectancy}</div><div class="bt-sl">Expectancy R</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px">
+      <div class="bt-st"><div class="bt-sv" style="color:var(--blue)">${s.avg_rr}</div><div class="bt-sl">Avg R:R</div></div>
+      <div class="bt-st"><div class="bt-sv" style="color:${s.avg_pnl>=0?'var(--green)':'var(--red)'}">${s.avg_pnl>=0?'+':''}${s.avg_pnl}%</div><div class="bt-sl">Avg P&L/Trade</div></div>
+    </div>
+    <div style="font-size:13px;font-weight:700;margin-bottom:8px">🎯 Win Rate by Confidence — KEY INSIGHT</div>
+    <div class="conf-bands">
+      <div class="cb-box cb-hi"><div style="font-size:11px;font-weight:700;color:var(--green);margin-bottom:6px">≥75% Confidence</div><div class="cb-wr" style="color:var(--green)">${ca.high_75plus.win_rate}%</div><div style="font-size:11px;color:var(--t2);margin-top:4px">${ca.high_75plus.wins}W / ${ca.high_75plus.trades-ca.high_75plus.wins}L (${ca.high_75plus.trades} trades)</div></div>
+      <div class="cb-box cb-md"><div style="font-size:11px;font-weight:700;color:var(--yellow);margin-bottom:6px">65–75% Confidence</div><div class="cb-wr" style="color:var(--yellow)">${ca.med_65_75.win_rate}%</div><div style="font-size:11px;color:var(--t2);margin-top:4px">${ca.med_65_75.wins}W / ${ca.med_65_75.trades-ca.med_65_75.wins}L (${ca.med_65_75.trades} trades)</div></div>
+      <div class="cb-box cb-lo"><div style="font-size:11px;font-weight:700;color:var(--red);margin-bottom:6px">&lt;65% Confidence</div><div class="cb-wr" style="color:var(--red)">${ca.low_below65.win_rate}%</div><div style="font-size:11px;color:var(--t2);margin-top:4px">${ca.low_below65.wins}W / ${ca.low_below65.trades-ca.low_below65.wins}L (${ca.low_below65.trades} trades)</div></div>
+    </div>
+    ${trades.length?`
+    <div class="card" style="margin-bottom:12px">
+      <div class="ch"><span class="ct">Trade Log — ${d.date} (${trades.length} trades, min conf: ${minConf}%)</span></div>
+      <div class="cb" style="padding:0;overflow-x:auto">
+        <div class="tlog">
+          <div class="tlog-hdr"><span>Stock</span><span>Signal</span><span>Entry</span><span>SL</span><span>T1</span><span>Exit ₹</span><span>Conf</span><span>P&L%</span><span>Outcome</span></div>
+          ${trades.map(t=>`<div class="tlog-row ${t.outcome.toLowerCase()}">
+            <strong>${t.symbol}</strong>
+            <span class="tag ${t.signal==='BUY'?'tag-buy':'tag-short'}">${t.signal}</span>
+            <span class="mono">${fmt(t.entry,1)}</span>
+            <span class="mono dn">${fmt(t.sl,1)}</span>
+            <span class="mono up">${fmt(t.t1,1)}</span>
+            <span class="mono">${fmt(t.exit_price,1)}</span>
+            <span class="cpill ${cpCls(t.confidence)}">${t.confidence}%</span>
+            <span class="mono ${t.pnl_pct>=0?'up':'dn'}">${t.pnl_pct>=0?'+':''}${t.pnl_pct}%</span>
+            <span><span class="${t.outcome==='WIN'?'ow':'ol'}">${t.outcome}</span> <span style="font-size:10px;color:var(--t3)">${(t.entry_time||'').slice(11,16)}→${(t.exit_time||'').slice(11,16)}${t.eod_close?' EOD':''}</span></span>
+          </div>`).join('')}
+        </div>
+      </div>
+    </div>`:'<div class="err-box">No trades generated — market may have been closed on this date or data unavailable.</div>'}
+    <div class="disc">⚠️ Backtest uses Upstox historical data (falls back to Yahoo if unavailable). Slippage and brokerage not included. Always test 5+ days before trusting.</div>`;
+}
+// ═══════════════════════════════════════════════════
+// QUALITY TRADES — v2.4
+// ═══════════════════════════════════════════════════
+
+let _knownQualityTrades = new Set();
+let qualAutoTimer = null;
+
+function loadQualityTrades(){
+  fetch('/api/quality_trades')
+    .then(r=>r.json())
+    .then(data=>{
+      const s=data.stats||{};
+      const w=s.quality_wins||0, t=s.quality_traded||0;
+      document.getElementById('qualStats').innerHTML=`
+        ${qStat(s.total_quality_trades||0,'QUALITY TODAY','var(--green)')}
+        ${qStat(s.instant||0,'INSTANT','var(--green)')}
+        ${qStat(s.confirmed||0,'CONFIRMED','var(--yellow)')}
+        ${qStat(t,'I TRADED','var(--purple)')}
+        ${qStat(t>0?Math.round(w/t*100)+'%':'—','MY WIN RATE',w/t>=0.5?'var(--green)':'var(--red)')}`;
+
+      // Timestamp
+      const now=new Date().toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+      const lu=document.getElementById('qualLastUpdate');
+      if(lu) lu.textContent='Last updated: '+now+' IST';
+
+      // Detect new quality trades → sound alert
+      const trades=data.trades||[];
+      let hasNew=false;
+      trades.forEach(t=>{
+        const key=t.symbol+'|'+t.time;
+        if(!_knownQualityTrades.has(key)){
+          _knownQualityTrades.add(key);
+          if(_knownQualityTrades.size>1) hasNew=true; // skip very first load
+        }
+      });
+      if(hasNew) playQualityAlert();
+
+      renderQualList(trades);
+    }).catch(e=>console.error('[QT]',e));
+}
+
+function playQualityAlert(){
+  if(!document.getElementById('qualSoundAlert') || !document.getElementById('qualSoundAlert').checked) return;
+  try{
+    const ctx=new(window.AudioContext||window.webkitAudioContext)();
+    // 3-note rising tone — distinct from Star Trades 2-note
+    [660,880,1100].forEach((freq,i)=>{
+      setTimeout(()=>{
+        const osc=ctx.createOscillator(), gain=ctx.createGain();
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.frequency.value=freq;
+        gain.gain.setValueAtTime(0.25,ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01,ctx.currentTime+0.4);
+        osc.start(); osc.stop(ctx.currentTime+0.4);
+      },i*160);
+    });
+  }catch(e){}
+}
+
+function startQualAutoScan(){
+  if(qualAutoTimer) clearInterval(qualAutoTimer);
+  qualAutoTimer=setInterval(()=>{
+    if(document.getElementById('qualAutoScan')&&document.getElementById('qualAutoScan').checked){
+      const ist=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'}));
+      const d=ist.getDay(), m=ist.getHours()*60+ist.getMinutes();
+      if(d>=1&&d<=5&&m>=9*60+15&&m<15*60+30){
+        // Don't trigger a full scan — Star Trades already scans every 5 min.
+        // Just refresh display to pick up any new quality trades from that scan.
+        loadQualityTrades();
+      }
+    }
+  },5*60*1000);
+}
+startQualAutoScan();
+// Also refresh display every 30 sec (same as star trades)
+setInterval(()=>{
+  if(document.getElementById('page-quality')&&
+     document.getElementById('page-quality').classList.contains('active')){
+    loadQualityTrades();
+  }
+},30000);
+
+function qStat(val,label,color){
+  return `<div class="card" style="margin:0;text-align:center;padding:12px 8px">
+    <div style="font-size:22px;font-weight:800;color:${color}">${val}</div>
+    <div style="font-size:10px;color:var(--t3);margin-top:2px">${label}</div>
+  </div>`;
+}
+
+function scanQuality(){
+  const btn=document.getElementById('scanQualBtn');
+  const spin=document.getElementById('scanQualSpin');
+  const status=document.getElementById('qualScanStatus');
+  btn.disabled=true; spin.style.display='inline-block';
+  status.style.display='block';
+  status.textContent='Scanning Nifty 100 for quality setups… (~60 seconds)';
+  fetch('/api/quality_trades/scan',{method:'POST'})
+    .then(r=>r.json())
+    .then(()=>{
+      status.style.display='none';
+      btn.disabled=false; spin.style.display='none';
+      loadQualityTrades();
+    }).catch(e=>{
+      status.textContent='❌ Scan error: '+e;
+      btn.disabled=false; spin.style.display='none';
+    });
+}
+
+function loadQualityEOD(){
+  const panel=document.getElementById('qualEodPanel');
+  panel.style.display='block';
+  panel.innerHTML='<div class="card"><div class="cb" style="padding:14px;color:var(--t2);font-size:13px"><span class="spinner"></span> Loading EOD report…</div></div>';
+  fetch('/api/quality_eod')
+    .then(r=>r.json())
+    .then(data=>{
+      const o=data.overall||{}, q=data.quality_summary||{};
+      const vc=(o.verdict||'').startsWith('✅')?'var(--green)':(o.verdict||'').startsWith('⚡')?'var(--yellow)':'var(--red)';
+      panel.innerHTML=`<div class="card"><div class="cb" style="padding:14px">
+        <div style="font-size:12px;color:var(--t3);font-weight:700;letter-spacing:.05em;margin-bottom:10px">📊 TODAY'S QUALITY EOD REPORT</div>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:12px">
+          ${eodCard('Signals',o.total_trades||0,'var(--t2)')}
+          ${eodCard('Wins',o.wins||0,'var(--green)')}
+          ${eodCard('Losses',o.losses||0,'var(--red)')}
+          ${eodCard('Win Rate',(o.win_rate||0)+'%',o.win_rate>=50?'var(--green)':'var(--red)')}
+          ${eodCard('Avg PnL',(o.avg_pnl_pct||0)+'%',o.avg_pnl_pct>=0?'var(--green)':'var(--red)')}
+          ${eodCard('You Traded',q.traded||0,'var(--purple)')}
+          ${eodCard('Your WR',q.win_rate?q.win_rate+'%':'—',q.win_rate>=50?'var(--green)':'var(--red)')}
+        </div>
+        <div style="font-size:13px;font-weight:700;color:${vc};margin-bottom:10px">${o.verdict||''}</div>
+        <button class="btn btn-ghost" style="font-size:11px" onclick="saveQualityEOD()">💾 Save to Track Record</button>
+      </div></div>`;
+    }).catch(e=>{panel.innerHTML=`<div class="err-box">EOD error: ${e}</div>`;});
+}
+
+function eodCard(label,val,color){
+  return `<div style="text-align:center;min-width:64px">
+    <div style="font-size:18px;font-weight:800;color:${color}">${val}</div>
+    <div style="font-size:10px;color:var(--t3)">${label}</div>
+  </div>`;
+}
+
+function saveQualityEOD(){
+  fetch('/api/quality_eod?save=true').then(r=>r.json()).then(()=>alert('✅ Saved to Track Record!')).catch(e=>alert('Error: '+e));
+}
+
+function markTrade(symbol,time,outcome){
+  fetch('/api/quality_trades/mark',{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({symbol,time,traded:outcome!=='SKIP',outcome})
+  }).then(r=>r.json()).then(()=>loadQualityTrades()).catch(e=>console.error('[Mark]',e));
+}
+
+function renderQualList(trades){
+  const el=document.getElementById('qualList');
+  if(!trades.length){
+    el.innerHTML='<div class="empty"><div style="font-size:36px;margin-bottom:10px">🏆</div><div>No quality trades yet</div><div style="font-size:12px;color:var(--t3);margin-top:6px">Click <strong>⚡ Scan Nifty 100</strong> to find setups that pass all 11 checks</div></div>';
+    return;
+  }
+  el.innerHTML=trades.map(t=>{
+    const isB=t.signal==='BUY';
+    const sc=t.quality_score||0;
+    const scColor=sc>=6?'var(--green)':sc>=5?'var(--yellow)':'var(--red)';
+
+    // Hard stops row (5 icons)
+    const hIcons=(t.hard_stops||[]).map(h=>`<span title="${h.name}: ${h.reason}" style="cursor:help">${h.pass?'✅':'❌'}</span>`).join(' ');
+    // Quality checks row (6 icons)
+    const qIcons=(t.quality_checks||[]).map(q=>`<span title="${q.name}: ${q.reason}" style="cursor:help">${q.pass?'✅':'⚠️'}</span>`).join(' ');
+
+    const oc=t.trade_outcome;
+    const ocBadge=t.traded
+      ?`<span style="background:${oc==='WIN'?'var(--gbg)':oc==='LOSS'?'var(--rbg)':'var(--bg3)'};color:${oc==='WIN'?'var(--green)':oc==='LOSS'?'var(--red)':'var(--t2)'};padding:1px 7px;border-radius:4px;font-size:11px;font-weight:700">${oc||'TRADED'}</span>`
+      :'<span style="color:var(--t3);font-size:11px">not marked</span>';
+
+    return `<div class="card" style="margin-bottom:8px">
+      <div class="cb" style="padding:12px 14px">
+        <div style="display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap">
+          <!-- Left: symbol + signal -->
+          <div style="min-width:140px">
+            <span style="font-size:15px;font-weight:700">${t.symbol}</span>
+            <span class="tag ${isB?'tag-buy':'tag-short'}" style="margin-left:6px">${t.signal}</span>
+            <div style="font-size:10px;color:var(--t3);margin-top:2px">🕐 ${t.time_display||''}${t.candle_time?' · candle '+(t.candle_time.slice(11,16)||t.candle_time):''} · ${t.tier||''}</div>
+          </div>
+          <!-- Middle: prices -->
+          <div style="display:flex;gap:16px;flex-wrap:wrap;flex:1;font-size:12px">
+            <div><div style="color:var(--t3);font-size:10px">ENTRY</div><div class="mono" style="color:var(--blue)">₹${t.entry||0}</div></div>
+            <div><div style="color:var(--t3);font-size:10px">SL</div><div class="mono dn">₹${t.sl||0}</div></div>
+            <div><div style="color:var(--t3);font-size:10px">T1</div><div class="mono up">₹${t.t1||0}</div></div>
+            <div><div style="color:var(--t3);font-size:10px">CONF</div><div class="mono" style="color:var(--yellow)">${t.confidence||0}%</div></div>
+            <div><div style="color:var(--t3);font-size:10px">R:R</div><div class="mono" style="color:var(--purple)">${t.rr||0}</div></div>
+            <div><div style="color:var(--t3);font-size:10px">VOL</div><div class="mono" style="color:${(t.vol_ratio||0)>=1.5?'var(--green)':'var(--red)'}">${(t.vol_ratio||0).toFixed(2)}×</div></div>
+          </div>
+          <!-- Right: score + outcome -->
+          <div style="text-align:right;min-width:80px">
+            <div style="font-size:18px;font-weight:800;color:${scColor}">${sc}/6</div>
+            <div style="font-size:10px;color:var(--t3)">QUALITY</div>
+            <div style="margin-top:4px">${ocBadge}</div>
+          </div>
+        </div>
+        <!-- Checks row -->
+        <div style="margin-top:10px;padding-top:8px;border-top:1px solid var(--border);display:flex;gap:16px;flex-wrap:wrap;align-items:center">
+          <div>
+            <div style="font-size:10px;color:var(--red);font-weight:700;margin-bottom:3px">HARD STOPS</div>
+            <div style="font-size:13px;letter-spacing:2px">${hIcons}</div>
+          </div>
+          <div>
+            <div style="font-size:10px;color:var(--yellow);font-weight:700;margin-bottom:3px">QUALITY CHECKS</div>
+            <div style="font-size:13px;letter-spacing:2px">${qIcons}</div>
+          </div>
+          <div style="font-size:10px;color:var(--t3);margin-left:auto">Hover each icon for detail</div>
+          <!-- Mark buttons -->
+          <div style="display:flex;gap:6px;margin-left:8px">
+            <button onclick="markTrade('${t.symbol}','${t.time}','WIN')"
+              style="background:var(--gbg);color:var(--green);border:1px solid var(--g2);padding:4px 10px;border-radius:4px;font-size:11px;font-weight:700;cursor:pointer" title="I took this — it WON">✅ Win</button>
+            <button onclick="markTrade('${t.symbol}','${t.time}','LOSS')"
+              style="background:var(--rbg);color:var(--red);border:1px solid var(--r2);padding:4px 10px;border-radius:4px;font-size:11px;font-weight:700;cursor:pointer" title="I took this — it LOST">❌ Loss</button>
+            <button onclick="markTrade('${t.symbol}','${t.time}','SKIP')"
+              style="background:var(--bg3);color:var(--t2);border:1px solid var(--border);padding:4px 10px;border-radius:4px;font-size:11px;cursor:pointer" title="I skipped this">– Skip</button>
+          </div>
+        </div>
+        <!-- Pattern reason -->
+        <div style="margin-top:6px;font-size:11px;color:var(--t3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${(t.primary_reason||'').replace(/"/g,"'")}">
+          ${(t.primary_reason||'').substring(0,120)}${(t.primary_reason||'').length>120?'…':''}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+
+// ═══════════════════════════════════════════════════
+// QUALITY BACKTEST — v2.4
+// ═══════════════════════════════════════════════════
+
+// Set default date to yesterday
+(function(){
+  const d=new Date(); d.setDate(d.getDate()-1);
+  const el=document.getElementById('qbtDate');
+  if(el) el.value=d.toISOString().slice(0,10);
+})();
+
+function runQualityBacktest(){
+  const date=document.getElementById('qbtDate').value;
+  const conf=document.getElementById('qbtConf').value;
+  const syms=document.getElementById('qbtSyms').value;
+  const btn=document.getElementById('qbtBtn');
+  const spin=document.getElementById('qbtSpin');
+  const status=document.getElementById('qbtStatus');
+  const sumDiv=document.getElementById('qbtSummary');
+
+  if(!date){alert('Pick a date first');return;}
+  btn.disabled=true; spin.style.display='inline-block';
+  status.style.display='block';
+  status.textContent=`Running quality backtest for ${date}… (30–90 seconds depending on symbols)`;
+  sumDiv.style.display='none';
+  document.getElementById('qbtList').innerHTML='';
+
+  const url=`/api/quality_backtest?date=${date}&min_conf=${conf}`+(syms?`&symbols=${syms}`:'');
+  fetch(url)
+    .then(r=>r.json())
+    .then(data=>{
+      btn.disabled=false; spin.style.display='none'; status.style.display='none';
+      if(data.error){
+        sumDiv.style.display='block';
+        sumDiv.innerHTML=`<div class="err-box">${data.error}</div>`;
+        return;
+      }
+      const s=data.summary||{};
+      const vc=s.verdict.startsWith('✅')?'var(--green)':(s.verdict.startsWith('⚡')||s.verdict.startsWith('➖')||s.verdict.startsWith('⚠️'))?'var(--yellow)':'var(--red)';
+      const qb=data.quality_buckets||{};
+      sumDiv.style.display='block';
+      sumDiv.innerHTML=`<div class="card" style="margin-bottom:14px"><div class="cb" style="padding:14px">
+        <div style="font-size:11px;color:var(--t3);font-weight:700;letter-spacing:.05em;margin-bottom:10px">BACKTEST RESULTS — ${date}</div>
+        <div style="display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px">
+          ${eodCard('Trades',s.total_trades||0,'var(--t2)')}
+          ${eodCard('Wins',s.wins||0,'var(--green)')}
+          ${eodCard('Losses',s.losses||0,'var(--red)')}
+          ${eodCard('Win Rate',(s.win_rate||0)+'%',s.win_rate>=55?'var(--green)':s.win_rate>=45?'var(--yellow)':'var(--red)')}
+          ${eodCard('Avg R:R',s.avg_rr||0,'var(--purple)')}
+          ${eodCard('Avg PnL',(s.avg_pnl||0)+'%',s.avg_pnl>=0?'var(--green)':'var(--red)')}
+          ${eodCard('Expectancy',(s.expectancy||0)+'R',s.expectancy>0?'var(--green)':'var(--red)')}
+        </div>
+        <div style="font-size:14px;font-weight:700;color:${vc};margin-bottom:8px">${s.verdict||''}</div>
+        ${qb.perfect_6||qb.good_5?`<div style="display:flex;gap:10px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--border)">
+          <div style="font-size:11px;color:var(--t3);align-self:center">WIN RATE BY SCORE:</div>
+          ${qBucket('6/6 Perfect',qb.perfect_6)}
+          ${qBucket('5/6 Good',qb.good_5)}
+        </div>`:''}
+        <div style="font-size:10px;color:var(--t3);margin-top:8px">${data.note||''}</div>
+      </div></div>`;
+      renderQbtTable(data.trades||[]);
+    }).catch(e=>{
+      btn.disabled=false; spin.style.display='none';
+      status.textContent='❌ Error: '+e;
+    });
+}
+
+function qBucket(label,b){
+  if(!b)return'';
+  const wr=b.win_rate||0;
+  const c=wr>=60?'var(--green)':wr>=45?'var(--yellow)':'var(--red)';
+  return `<div class="card" style="margin:0;padding:8px 14px;text-align:center">
+    <div style="font-size:10px;color:var(--t3)">${label}</div>
+    <div style="font-size:16px;font-weight:800;color:${c}">${wr}%</div>
+    <div style="font-size:10px;color:var(--t3)">${b.trades} trades</div>
+  </div>`;
+}
+
+function renderQbtTable(trades){
+  const el=document.getElementById('qbtList');
+  if(!trades.length){
+    el.innerHTML='<div class="empty">No quality trades found on this date with current filters. Try a different date or lower the confidence threshold.</div>';
+    return;
+  }
+  el.innerHTML=`<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12px">
+    <thead><tr style="background:var(--bg2);border-bottom:2px solid var(--border)">
+      <th style="padding:8px;text-align:left;color:var(--t3)">SYMBOL</th>
+      <th style="padding:8px 6px;text-align:left;color:var(--t3)">DIR</th>
+      <th style="padding:8px 6px;text-align:left;color:var(--t3)">ENTRY T</th>
+      <th style="padding:8px 6px;text-align:left;color:var(--t3)">EXIT T</th>
+      <th style="padding:8px 6px;text-align:left;color:var(--t3)">ENTRY</th>
+      <th style="padding:8px 6px;text-align:left;color:var(--t3)">SL</th>
+      <th style="padding:8px 6px;text-align:left;color:var(--t3)">T1</th>
+      <th style="padding:8px 6px;text-align:left;color:var(--t3)">EXIT</th>
+      <th style="padding:8px 6px;text-align:left;color:var(--t3)">CONF</th>
+      <th style="padding:8px 6px;text-align:left;color:var(--t3)">R:R</th>
+      <th style="padding:8px 6px;text-align:left;color:var(--t3)">PnL</th>
+      <th style="padding:8px 6px;text-align:left;color:var(--t3)">SCORE</th>
+      <th style="padding:8px 6px;text-align:left;color:var(--t3)">RESULT</th>
+    </tr></thead>
+    <tbody>
+    ${trades.map(t=>{
+      const isB=t.signal==='BUY';
+      const oc=t.outcome;
+      const pnlC=t.pnl_pct>=0?'var(--green)':'var(--red)';
+      const sc=t.quality_score||0;
+      const scC=sc>=6?'var(--green)':sc>=5?'var(--yellow)':'var(--t2)';
+      return `<tr style="border-bottom:1px solid var(--border)">
+        <td style="padding:8px;font-weight:700">${t.symbol}</td>
+        <td style="padding:8px 6px"><span class="tag ${isB?'tag-buy':'tag-short'}">${t.signal}</span></td>
+        <td style="padding:8px 6px;color:var(--t3);font-family:var(--mono)">${(t.entry_time||'').slice(11,16)}</td>
+        <td style="padding:8px 6px;color:var(--t3);font-family:var(--mono)">${(t.exit_time||'').slice(11,16)}${t.eod_close?' <span style="font-size:9px">EOD</span>':''}</td>
+        <td style="padding:8px 6px;color:var(--blue);font-family:var(--mono)">${t.entry}</td>
+        <td style="padding:8px 6px" class="dn mono">${t.sl}</td>
+        <td style="padding:8px 6px" class="up mono">${t.t1}</td>
+        <td style="padding:8px 6px;font-family:var(--mono)">${t.exit_price}</td>
+        <td style="padding:8px 6px;color:var(--yellow)">${t.confidence}%</td>
+        <td style="padding:8px 6px;color:var(--purple)">${t.rr}</td>
+        <td style="padding:8px 6px;font-weight:700;color:${pnlC}">${t.pnl_pct>=0?'+':''}${t.pnl_pct}%</td>
+        <td style="padding:8px 6px;font-weight:700;color:${scC}">${sc}/6</td>
+        <td style="padding:8px 6px"><span class="${oc==='WIN'?'ow':'ol'}">${oc}</span></td>
+      </tr>`;
+    }).join('')}
+    </tbody>
+  </table></div>
+  <div class="disc">Quality Backtest: regime approximated (no historical Nifty replay). Pattern + volume + R:R edge is real. Always test 5+ dates before risking real money.</div>`;
+}
+
+
+</script>
+</body>
+</html>

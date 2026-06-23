@@ -1,0 +1,3218 @@
+{
+  "date": "2026-06-22",
+  "trades": [
+    {
+      "time": "2026-06-22T13:37:46.988025",
+      "time_display": "13:37:46",
+      "candle_time": "2026-06-22 13:35:00",
+      "symbol": "LT",
+      "signal": "BUY",
+      "confidence": 91,
+      "rr": 2.0,
+      "tier": "CONFIRMED",
+      "entry": 4203.3,
+      "sl": 4190.69,
+      "t1": 4228.52,
+      "t2": 4247.44,
+      "profit_pct": 0.6,
+      "risk_pct": 0.3,
+      "primary_reason": "PRIMARY: Morning Star \u2b50 (Tier 1 \u2014 TIER 1 \u2014 POWERFUL 3-candle bottom reversal. Red(4201.8) \u2192 Star(4202.0) \u2192 Green(4...) | Buy confirmed. Entry at open of next candle.",
+      "vol_ratio": 0.34,
+      "last_price": 4203.3,
+      "quality_score": 5,
+      "hard_stops": [
+        {
+          "name": "\u23f0 Time 10:30 AM\u2013before 3:00 PM",
+          "pass": true,
+          "reason": "13:37 \u2014 \u2705 within 10:30 AM\u20133:00 PM window"
+        },
+        {
+          "name": "\ud83c\udf0a Nifty NOT choppy",
+          "pass": true,
+          "reason": "Market: UNKNOWN \u2014 \u2705 OK to trade"
+        },
+        {
+          "name": "\ud83c\udf0a Aligned with Nifty tide",
+          "pass": true,
+          "reason": "\u2705 Signal aligned with Nifty tide"
+        },
+        {
+          "name": "\ud83d\udcca Tier not UNSTABLE",
+          "pass": true,
+          "reason": "Tier: CONFIRMED \u2014 \u2705 stable enough"
+        },
+        {
+          "name": "\u2696\ufe0f R:R \u2265 1.5",
+          "pass": true,
+          "reason": "R:R = 2.00 \u2014 \u2705"
+        }
+      ],
+      "quality_checks": [
+        {
+          "name": "\ud83d\udcaf Confidence \u2265 70%",
+          "pass": true,
+          "reason": "Conf = 91% \u2014 \u2705"
+        },
+        {
+          "name": "\ud83d\udcc8 Stock TRENDING (ADX \u2265 25)",
+          "pass": true,
+          "reason": "ADX = 35 \u2014 \u2705 Trending"
+        },
+        {
+          "name": "\ud83d\udce6 Volume \u2265 1.5\u00d7",
+          "pass": false,
+          "reason": "Vol = 0.34\u00d7 \u2014 \u274c Low volume (no conviction)"
+        },
+        {
+          "name": "\u2b50 Tier 1 pattern",
+          "pass": true,
+          "reason": "\u2705 Has Tier 1 pattern"
+        },
+        {
+          "name": "\ud83c\udfc6 Tier proven (not NEW/UNSTABLE)",
+          "pass": true,
+          "reason": "Tier: CONFIRMED \u2014 \u2705 proven"
+        },
+        {
+          "name": "\ud83d\udd2e Supertrend aligned",
+          "pass": true,
+          "reason": "\u2705 BUY with BULL supertrend"
+        }
+      ],
+      "traded": false,
+      "trade_outcome": null,
+      "trade_note": "",
+      "still_valid": false,
+      "stale_reasons": [
+        "Tide flipped DOWN \u2014 BUY now fights tide",
+        "After 3:00 PM"
+      ]
+    },
+    {
+      "time": "2026-06-22T13:37:51.872100",
+      "time_display": "13:37:51",
+      "candle_time": "2026-06-22 13:35:00",
+      "symbol": "ADANIGREEN",
+      "signal": "BUY",
+      "confidence": 93,
+      "rr": 1.67,
+      "tier": "CONFIRMED",
+      "entry": 1529.3,
+      "sl": 1523.79,
+      "t1": 1538.48,
+      "t2": 1545.37,
+      "profit_pct": 0.6,
+      "risk_pct": 0.36,
+      "primary_reason": "PRIMARY: Inverse Head & Shoulders \ud83d\udcca (Tier 1 \u2014 TIER 1 \u2014 Powerful bottom reversal. Three troughs: L.Sh(1520.4) > Head(1516.3) < ...) | Buy on neckline breakout above 1527.3",
+      "vol_ratio": 0.33,
+      "last_price": 1529.3,
+      "quality_score": 5,
+      "hard_stops": [
+        {
+          "name": "\u23f0 Time 10:30 AM\u2013before 3:00 PM",
+          "pass": true,
+          "reason": "13:37 \u2014 \u2705 within 10:30 AM\u20133:00 PM window"
+        },
+        {
+          "name": "\ud83c\udf0a Nifty NOT choppy",
+          "pass": true,
+          "reason": "Market: UNKNOWN \u2014 \u2705 OK to trade"
+        },
+        {
+          "name": "\ud83c\udf0a Aligned with Nifty tide",
+          "pass": true,
+          "reason": "\u2705 Signal aligned with Nifty tide"
+        },
+        {
+          "name": "\ud83d\udcca Tier not UNSTABLE",
+          "pass": true,
+          "reason": "Tier: CONFIRMED \u2014 \u2705 stable enough"
+        },
+        {
+          "name": "\u2696\ufe0f R:R \u2265 1.5",
+          "pass": true,
+          "reason": "R:R = 1.67 \u2014 \u2705"
+        }
+      ],
+      "quality_checks": [
+        {
+          "name": "\ud83d\udcaf Confidence \u2265 70%",
+          "pass": true,
+          "reason": "Conf = 93% \u2014 \u2705"
+        },
+        {
+          "name": "\ud83d\udcc8 Stock TRENDING (ADX \u2265 25)",
+          "pass": true,
+          "reason": "ADX = 29 \u2014 \u2705 Trending"
+        },
+        {
+          "name": "\ud83d\udce6 Volume \u2265 1.5\u00d7",
+          "pass": false,
+          "reason": "Vol = 0.33\u00d7 \u2014 \u274c Low volume (no conviction)"
+        },
+        {
+          "name": "\u2b50 Tier 1 pattern",
+          "pass": true,
+          "reason": "\u2705 Has Tier 1 pattern"
+        },
+        {
+          "name": "\ud83c\udfc6 Tier proven (not NEW/UNSTABLE)",
+          "pass": true,
+          "reason": "Tier: CONFIRMED \u2014 \u2705 proven"
+        },
+        {
+          "name": "\ud83d\udd2e Supertrend aligned",
+          "pass": true,
+          "reason": "\u2705 BUY with BULL supertrend"
+        }
+      ],
+      "traded": false,
+      "trade_outcome": null,
+      "trade_note": "",
+      "still_valid": false,
+      "stale_reasons": [
+        "Tide flipped DOWN \u2014 BUY now fights tide",
+        "After 3:00 PM"
+      ]
+    },
+    {
+      "time": "2026-06-22T13:37:55.177920",
+      "time_display": "13:37:55",
+      "candle_time": "2026-06-22 13:35:00",
+      "symbol": "JUBLFOOD",
+      "signal": "BUY",
+      "confidence": 99,
+      "rr": 1.66,
+      "tier": "CONFIRMED",
+      "entry": 434.2,
+      "sl": 432.47,
+      "t1": 437.08,
+      "t2": 439.24,
+      "profit_pct": 0.66,
+      "risk_pct": 0.4,
+      "primary_reason": "PRIMARY: Inverse Head & Shoulders \ud83d\udcca (Tier 1 \u2014 TIER 1 \u2014 Powerful bottom reversal. Three troughs: L.Sh(425.4) > Head(425.1) < R....) | Buy on neckline breakout above 429.6",
+      "vol_ratio": 0.46,
+      "last_price": 434.2,
+      "quality_score": 5,
+      "hard_stops": [
+        {
+          "name": "\u23f0 Time 10:30 AM\u2013before 3:00 PM",
+          "pass": true,
+          "reason": "13:37 \u2014 \u2705 within 10:30 AM\u20133:00 PM window"
+        },
+        {
+          "name": "\ud83c\udf0a Nifty NOT choppy",
+          "pass": true,
+          "reason": "Market: UNKNOWN \u2014 \u2705 OK to trade"
+        },
+        {
+          "name": "\ud83c\udf0a Aligned with Nifty tide",
+          "pass": true,
+          "reason": "\u2705 Signal aligned with Nifty tide"
+        },
+        {
+          "name": "\ud83d\udcca Tier not UNSTABLE",
+          "pass": true,
+          "reason": "Tier: CONFIRMED \u2014 \u2705 stable enough"
+        },
+        {
+          "name": "\u2696\ufe0f R:R \u2265 1.5",
+          "pass": true,
+          "reason": "R:R = 1.66 \u2014 \u2705"
+        }
+      ],
+      "quality_checks": [
+        {
+          "name": "\ud83d\udcaf Confidence \u2265 70%",
+          "pass": true,
+          "reason": "Conf = 99% \u2014 \u2705"
+        },
+        {
+          "name": "\ud83d\udcc8 Stock TRENDING (ADX \u2265 25)",
+          "pass": true,
+          "reason": "ADX = 39 \u2014 \u2705 Trending"
+        },
+        {
+          "name": "\ud83d\udce6 Volume \u2265 1.5\u00d7",
+          "pass": false,
+          "reason": "Vol = 0.46\u00d7 \u2014 \u274c Low volume (no conviction)"
+        },
+        {
+          "name": "\u2b50 Tier 1 pattern",
+          "pass": true,
+          "reason": "\u2705 Has Tier 1 pattern"
+        },
+        {
+          "name": "\ud83c\udfc6 Tier proven (not NEW/UNSTABLE)",
+          "pass": true,
+          "reason": "Tier: CONFIRMED \u2014 \u2705 proven"
+        },
+        {
+          "name": "\ud83d\udd2e Supertrend aligned",
+          "pass": true,
+          "reason": "\u2705 BUY with BULL supertrend"
+        }
+      ],
+      "traded": false,
+      "trade_outcome": null,
+      "trade_note": "",
+      "still_valid": false,
+      "stale_reasons": [
+        "Tide flipped DOWN \u2014 BUY now fights tide",
+        "After 3:00 PM"
+      ]
+    },
+    {
+      "time": "2026-06-22T13:42:48.945142",
+      "time_display": "13:42:48",
+      "candle_time": "2026-06-22 13:40:00",
+      "symbol": "ULTRACEMCO",
+      "signal": "SHORT",
+      "confidence": 98,
+      "rr": 1.67,
+      "tier": "INSTANT",
+      "entry": 11367.0,
+      "sl": 11407.92,
+      "t1": 11298.8,
+      "t2": 11349.41,
+      "profit_pct": 0.6,
+      "risk_pct": 0.36,
+      "primary_reason": "PRIMARY: Bearish Engulfing \ud83d\udd34 (Tier 1 \u2014 TIER 1 \u2014 Red body FULLY engulfs previous green. After uptrend = STRONGEST setup....) | Short below engulfing low.",
+      "vol_ratio": 2.69,
+      "last_price": 11367.0,
+      "quality_score": 6,
+      "hard_stops": [
+        {
+          "name": "\u23f0 Time 10:30 AM\u2013before 3:00 PM",
+          "pass": true,
+          "reason": "13:42 \u2014 \u2705 within 10:30 AM\u20133:00 PM window"
+        },
+        {
+          "name": "\ud83c\udf0a Nifty NOT choppy",
+          "pass": true,
+          "reason": "Market: UNKNOWN \u2014 \u2705 OK to trade"
+        },
+        {
+          "name": "\ud83c\udf0a Aligned with Nifty tide",
+          "pass": true,
+          "reason": "\u2705 Signal aligned with Nifty tide"
+        },
+        {
+          "name": "\ud83d\udcca Tier not UNSTABLE",
+          "pass": true,
+          "reason": "Tier: INSTANT \u2014 \u2705 stable enough"
+        },
+        {
+          "name": "\u2696\ufe0f R:R \u2265 1.5",
+          "pass": true,
+          "reason": "R:R = 1.67 \u2014 \u2705"
+        }
+      ],
+      "quality_checks": [
+        {
+          "name": "\ud83d\udcaf Confidence \u2265 70%",
+          "pass": true,
+          "reason": "Conf = 98% \u2014 \u2705"
+        },
+        {
+          "name": "\ud83d\udcc8 Stock TRENDING (ADX \u2265 25)",
+          "pass": true,
+          "reason": "ADX = 30 \u2014 \u2705 Trending"
+        },
+        {
+          "name": "\ud83d\udce6 Volume \u2265 1.5\u00d7",
+          "pass": true,
+          "reason": "Vol = 2.69\u00d7 \u2014 \u2705 Good conviction"
+        },
+        {
+          "name": "\u2b50 Tier 1 pattern",
+          "pass": true,
+          "reason": "\u2705 Has Tier 1 pattern"
+        },
+        {
+          "name": "\ud83c\udfc6 Tier proven (not NEW/UNSTABLE)",
+          "pass": true,
+          "reason": "Tier: INSTANT \u2014 \u2705 proven"
+        },
+        {
+          "name": "\ud83d\udd2e Supertrend aligned",
+          "pass": true,
+          "reason": "\u2705 SHORT with BEAR supertrend"
+        }
+      ],
+      "traded": false,
+      "trade_outcome": null,
+      "trade_note": "",
+      "still_valid": false,
+      "stale_reasons": [
+        "After 3:00 PM"
+      ]
+    },
+    {
+      "time": "2026-06-22T13:42:52.054420",
+      "time_display": "13:42:52",
+      "candle_time": "2026-06-22 13:40:00",
+      "symbol": "BPCL",
+      "signal": "SHORT",
+      "confidence": 76,
+      "rr": 2.0,
+      "tier": "CONFIRMED",
+      "entry": 307.1,
+      "sl": 308.02,
+      "t1": 305.26,
+      "t2": 303.88,
+      "profit_pct": 0.6,
+      "risk_pct": 0.3,
+      "primary_reason": "PRIMARY: Inverse Head & Shoulders \ud83d\udcca (Tier 1 \u2014 TIER 1 \u2014 Powerful bottom reversal. Three troughs: L.Sh(308.4) > Head(307.1) < R....) | Buy on neckline breakout above 308.6",
+      "vol_ratio": 0.29,
+      "last_price": 307.1,
+      "quality_score": 5,
+      "hard_stops": [
+        {
+          "name": "\u23f0 Time 10:30 AM\u2013before 3:00 PM",
+          "pass": true,
+          "reason": "13:42 \u2014 \u2705 within 10:30 AM\u20133:00 PM window"
+        },
+        {
+          "name": "\ud83c\udf0a Nifty NOT choppy",
+          "pass": true,
+          "reason": "Market: UNKNOWN \u2014 \u2705 OK to trade"
+        },
+        {
+          "name": "\ud83c\udf0a Aligned with Nifty tide",
+          "pass": true,
+          "reason": "\u2705 Signal aligned with Nifty tide"
+        },
+        {
+          "name": "\ud83d\udcca Tier not UNSTABLE",
+          "pass": true,
+          "reason": "Tier: CONFIRMED \u2014 \u2705 stable enough"
+        },
+        {
+          "name": "\u2696\ufe0f R:R \u2265 1.5",
+          "pass": true,
+          "reason": "R:R = 2.00 \u2014 \u2705"
+        }
+      ],
+      "quality_checks": [
+        {
+          "name": "\ud83d\udcaf Confidence \u2265 70%",
+          "pass": true,
+          "reason": "Conf = 76% \u2014 \u2705"
+        },
+        {
+          "name": "\ud83d\udcc8 Stock TRENDING (ADX \u2265 25)",
+          "pass": true,
+          "reason": "ADX = 28 \u2014 \u2705 Trending"
+        },
+        {
+          "name": "\ud83d\udce6 Volume \u2265 1.5\u00d7",
+          "pass": false,
+          "reason": "Vol = 0.29\u00d7 \u2014 \u274c Low volume (no conviction)"
+        },
+        {
+          "name": "\u2b50 Tier 1 pattern",
+          "pass": true,
+          "reason": "\u2705 Has Tier 1 pattern"
+        },
+        {
+          "name": "\ud83c\udfc6 Tier proven (not NEW/UNSTABLE)",
+          "pass": true,
+          "reason": "Tier: CONFIRMED \u2014 \u2705 proven"
+        },
+        {
+          "name": "\ud83d\udd2e Supertrend aligned",
+          "pass": true,
+          "reason": "\u2705 SHORT with BEAR supertrend"
+        }
+      ],
+      "traded": false,
+      "trade_outcome": null,
+      "trade_note": "",
+      "still_valid": false,
+      "stale_reasons": [
+        "After 3:00 PM"
+      ]
+    },
+    {
+      "time": "2026-06-22T13:42:52.278478",
+      "time_display": "13:42:52",
+      "candle_time": "2026-06-22 13:40:00",
+      "symbol": "HINDALCO",
+      "signal": "SHORT",
+      "confidence": 98,
+      "rr": 1.67,
+      "tier": "INSTANT",
+      "entry": 1005.0,
+      "sl": 1008.62,
+      "t1": 998.96,
+      "t2": 994.43,
+      "profit_pct": 0.6,
+      "risk_pct": 0.36,
+      "primary_reason": "PRIMARY: Three Black Crows \ud83d\udc26 (Tier 1 \u2014 TIER 1 \u2014 Three consecutive strong bearish candles, each closing lower. Sustained...) | Short on next open or bounce to EMA9.",
+      "vol_ratio": 5.94,
+      "last_price": 1005.0,
+      "quality_score": 6,
+      "hard_stops": [
+        {
+          "name": "\u23f0 Time 10:30 AM\u2013before 3:00 PM",
+          "pass": true,
+          "reason": "13:42 \u2014 \u2705 within 10:30 AM\u20133:00 PM window"
+        },
+        {
+          "name": "\ud83c\udf0a Nifty NOT choppy",
+          "pass": true,
+          "reason": "Market: UNKNOWN \u2014 \u2705 OK to trade"
+        },
+        {
+          "name": "\ud83c\udf0a Aligned with Nifty tide",
+          "pass": true,
+          "reason": "\u2705 Signal aligned with Nifty tide"
+        },
+        {
+          "name": "\ud83d\udcca Tier not UNSTABLE",
+          "pass": true,
+          "reason": "Tier: INSTANT \u2014 \u2705 stable enough"
+        },
+        {
+          "name": "\u2696\ufe0f R:R \u2265 1.5",
+          "pass": true,
+          "reason": "R:R = 1.67 \u2014 \u2705"
+        }
+      ],
+      "quality_checks": [
+        {
+          "name": "\ud83d\udcaf Confidence \u2265 70%",
+          "pass": true,
+          "reason": "Conf = 98% \u2014 \u2705"
+        },
+        {
+          "name": "\ud83d\udcc8 Stock TRENDING (ADX \u2265 25)",
+          "pass": true,
+          "reason": "ADX = 28 \u2014 \u2705 Trending"
+        },
+        {
+          "name": "\ud83d\udce6 Volume \u2265 1.5\u00d7",
+          "pass": true,
+          "reason": "Vol = 5.94\u00d7 \u2014 \u2705 Good conviction"
+        },
+        {
+          "name": "\u2b50 Tier 1 pattern",
+          "pass": true,
+          "reason": "\u2705 Has Tier 1 pattern"
+        },
+        {
+          "name": "\ud83c\udfc6 Tier proven (not NEW/UNSTABLE)",
+          "pass": true,
+          "reason": "Tier: INSTANT \u2014 \u2705 proven"
+        },
+        {
+          "name": "\ud83d\udd2e Supertrend aligned",
+          "pass": true,
+          "reason": "\u2705 SHORT with BEAR supertrend"
+        }
+      ],
+      "traded": false,
+      "trade_outcome": null,
+      "trade_note": "",
+      "still_valid": false,
+      "stale_reasons": [
+        "After 3:00 PM"
+      ]
+    },
+    {
+      "time": "2026-06-22T13:42:53.331945",
+      "time_display": "13:42:53",
+      "candle_time": "2026-06-22 13:40:00",
+      "symbol": "LTIM",
+      "signal": "SHORT",
+      "confidence": 98,
+      "rr": 2.0,
+      "tier": "STABLE",
+      "entry": 3818.3,
+      "sl": 3829.75,
+      "t1": 3795.4,
+      "t2": 3778.23,
+      "profit_pct": 0.6,
+      "risk_pct": 0.3,
+      "primary_reason": "PRIMARY: Bearish Engulfing \ud83d\udd34 (Tier 1 \u2014 TIER 1 \u2014 Red body FULLY engulfs previous green. In downtrend = continuation. Bea...) | Short below engulfing low.",
+      "vol_ratio": 0.31,
+      "last_price": 3818.3,
+      "quality_score": 5,
+      "hard_stops": [
+        {
+          "name": "\u23f0 Time 10:30 AM\u2013before 3:00 PM",
+          "pass": true,
+          "reason": "13:42 \u2014 \u2705 within 10:30 AM\u20133:00 PM window"
+        },
+        {
+          "name": "\ud83c\udf0a Nifty NOT choppy",
+          "pass": true,
+          "reason": "Market: UNKNOWN \u2014 \u2705 OK to trade"
+        },
+        {
+          "name": "\ud83c\udf0a Aligned with Nifty tide",
+          "pass": true,
+          "reason": "\u2705 Signal aligned with Nifty tide"
+        },
+        {
+          "name": "\ud83d\udcca Tier not UNSTABLE",
+          "pass": true,
+          "reason": "Tier: STABLE \u2014 \u2705 stable enough"
+        },
+        {
+          "name": "\u2696\ufe0f R:R \u2265 1.5",
+          "pass": true,
+          "reason": "R:R = 2.00 \u2014 \u2705"
+        }
+      ],
+      "quality_checks": [
+        {
+          "name": "\ud83d\udcaf Confidence \u2265 70%",
+          "pass": true,
+          "reason": "Conf = 98% \u2014 \u2705"
+        },
+        {
+          "name": "\ud83d\udcc8 Stock TRENDING (ADX \u2265 25)",
+          "pass": true,
+          "reason": "ADX = 31 \u2014 \u2705 Trending"
+        },
+        {
+          "name": "\ud83d\udce6 Volume \u2265 1.5\u00d7",
+          "pass": false,
+          "reason": "Vol = 0.31\u00d7 \u2014 \u274c Low volume (no conviction)"
+        },
+        {
+          "name": "\u2b50 Tier 1 pattern",
+          "pass": true,
+          "reason": "\u2705 Has Tier 1 pattern"
+        },
+        {
+          "name": "\ud83c\udfc6 Tier proven (not NEW/UNSTABLE)",
+          "pass": true,
+          "reason": "Tier: STABLE \u2014 \u2705 proven"
+        },
+        {
+          "name": "\ud83d\udd2e Supertrend aligned",
+          "pass": true,
+          "reason": "\u2705 SHORT with BEAR supertrend"
+        }
+      ],
+      "traded": false,
+      "trade_outcome": null,
+      "trade_note": "",
+      "still_valid": false,
+      "stale_reasons": [
+        "After 3:00 PM"
+      ]
+    },
+    {
+      "time": "2026-06-22T13:42:54.996695",
+      "time_display": "13:42:54",
+      "candle_time": "2026-06-22 13:40:00",
+      "symbol": "COLPAL",
+      "signal": "SHORT",
+      "confidence": 83,
+      "rr": 2.0,
+      "tier": "STABLE",
+      "entry": 1993.0,
+      "sl": 1998.98,
+      "t1": 1981.04,
+      "t2": 1993.27,
+      "profit_pct": 0.6,
+      "risk_pct": 0.3,
+      "primary_reason": "PRIMARY: Evening Star \u2b50 (Tier 1 \u2014 TIER 1 \u2014 POWERFUL 3-candle top reversal. Green(1994.3) \u2192 Star(1993.3) \u2192 Red(1993...) | Short at open of next candle.",
+      "vol_ratio": 0.39,
+      "last_price": 1993.0,
+      "quality_score": 5,
+      "hard_stops": [
+        {
+          "name": "\u23f0 Time 10:30 AM\u2013before 3:00 PM",
+          "pass": true,
+          "reason": "13:42 \u2014 \u2705 within 10:30 AM\u20133:00 PM window"
+        },
+        {
+          "name": "\ud83c\udf0a Nifty NOT choppy",
+          "pass": true,
+          "reason": "Market: UNKNOWN \u2014 \u2705 OK to trade"
+        },
+        {
+          "name": "\ud83c\udf0a Aligned with Nifty tide",
+          "pass": true,
+          "reason": "\u2705 Signal aligned with Nifty tide"
+        },
+        {
+          "name": "\ud83d\udcca Tier not UNSTABLE",
+          "pass": true,
+          "reason": "Tier: STABLE \u2014 \u2705 stable enough"
+        },
+        {
+          "name": "\u2696\ufe0f R:R \u2265 1.5",
+          "pass": true,
+          "reason": "R:R = 2.00 \u2014 \u2705"
+        }
+      ],
+      "quality_checks": [
+        {
+          "name": "\ud83d\udcaf Confidence \u2265 70%",
+          "pass": true,
+          "reason": "Conf = 83% \u2014 \u2705"
+        },
+        {
+          "name": "\ud83d\udcc8 Stock TRENDING (ADX \u2265 25)",
+          "pass": true,
+          "reason": "ADX = 29 \u2014 \u2705 Trending"
+        },
+        {
+          "name": "\ud83d\udce6 Volume \u2265 1.5\u00d7",
+          "pass": false,
+          "reason": "Vol = 0.39\u00d7 \u2014 \u274c Low volume (no conviction)"
+        },
+        {
+          "name": "\u2b50 Tier 1 pattern",
+          "pass": true,
+          "reason": "\u2705 Has Tier 1 pattern"
+        },
+        {
+          "name": "\ud83c\udfc6 Tier proven (not NEW/UNSTABLE)",
+          "pass": true,
+          "reason": "Tier: STABLE \u2014 \u2705 proven"
+        },
+        {
+          "name": "\ud83d\udd2e Supertrend aligned",
+          "pass": true,
+          "reason": "\u2705 SHORT with BEAR supertrend"
+        }
+      ],
+      "traded": false,
+      "trade_outcome": null,
+      "trade_note": "",
+      "still_valid": false,
+      "stale_reasons": [
+        "After 3:00 PM"
+      ]
+    },
+    {
+      "time": "2026-06-22T13:42:55.267657",
+      "time_display": "13:42:55",
+      "candle_time": "2026-06-22 13:40:00",
+      "symbol": "DABUR",
+      "signal": "SHORT",
+      "confidence": 74,
+      "rr": 2.0,
+      "tier": "STABLE",
+      "entry": 422.75,
+      "sl": 424.02,
+      "t1": 420.21,
+      "t2": 418.31,
+      "profit_pct": 0.6,
+      "risk_pct": 0.3,
+      "primary_reason": "PRIMARY: Evening Star \u2b50 (Tier 1 \u2014 TIER 1 \u2014 POWERFUL 3-candle top reversal. Green(422.9) \u2192 Star(422.9) \u2192 Red(422.8)...) | Short at open of next candle.",
+      "vol_ratio": 0.09,
+      "last_price": 422.75,
+      "quality_score": 5,
+      "hard_stops": [
+        {
+          "name": "\u23f0 Time 10:30 AM\u2013before 3:00 PM",
+          "pass": true,
+          "reason": "13:42 \u2014 \u2705 within 10:30 AM\u20133:00 PM window"
+        },
+        {
+          "name": "\ud83c\udf0a Nifty NOT choppy",
+          "pass": true,
+          "reason": "Market: UNKNOWN \u2014 \u2705 OK to trade"
+        },
+        {
+          "name": "\ud83c\udf0a Aligned with Nifty tide",
+          "pass": true,
+          "reason": "\u2705 Signal aligned with Nifty tide"
+        },
+        {
+          "name": "\ud83d\udcca Tier not UNSTABLE",
+          "pass": true,
+          "reason": "Tier: STABLE \u2014 \u2705 stable enough"
+        },
+        {
+          "name": "\u2696\ufe0f R:R \u2265 1.5",
+          "pass": true,
+          "reason": "R:R = 2.00 \u2014 \u2705"
+        }
+      ],
+      "quality_checks": [
+        {
+          "name": "\ud83d\udcaf Confidence \u2265 70%",
+          "pass": true,
+          "reason": "Conf = 74% \u2014 \u2705"
+        },
+        {
+          "name": "\ud83d\udcc8 Stock TRENDING (ADX \u2265 25)",
+          "pass": true,
+          "reason": "ADX = 44 \u2014 \u2705 Trending"
+        },
+        {
+          "name": "\ud83d\udce6 Volume \u2265 1.5\u00d7",
+          "pass": false,
+          "reason": "Vol = 0.09\u00d7 \u2014 \u274c Low volume (no conviction)"
+        },
+        {
+          "name": "\u2b50 Tier 1 pattern",
+          "pass": true,
+          "reason": "\u2705 Has Tier 1 pattern"
+        },
+        {
+          "name": "\ud83c\udfc6 Tier proven (not NEW/UNSTABLE)",
+          "pass": true,
+          "reason": "Tier: STABLE \u2014 \u2705 proven"
+        },
+        {
+          "name": "\ud83d\udd2e Supertrend aligned",
+          "pass": true,
+          "reason": "\u2705 SHORT with BEAR supertrend"
+        }
+      ],
+      "traded": false,
+      "trade_outcome": null,
+      "trade_note": "",
+      "still_valid": false,
+      "stale_reasons": [
+        "After 3:00 PM"
+      ]
+    },
+    {
+      "time": "2026-06-22T13:53:06.349661",
+      "time_display": "13:53:06",
+      "candle_time": "2026-06-22 13:50:00",
+      "symbol": "LT",
+      "signal": "BUY",
+      "confidence": 93,
+      "rr": 1.94,
+      "tier": "CONFIRMED",
+      "entry": 4207.4,
+      "sl": 4194.38,
+      "t1": 4232.64,
+      "t2": 4251.57,
+      "profit_pct": 0.6,
+      "risk_pct": 0.31,
+      "primary_reason": "PRIMARY: Inverse Head & Shoulders \ud83d\udcca (Tier 1 \u2014 TIER 1 \u2014 Powerful bottom reversal. Three troughs: L.Sh(4201.6) > Head(4191.5) < ...) | Buy on neckline breakout above 4203.4",
+      "vol_ratio": 0.54,
+      "last_price": 4207.4,
+      "quality_score": 5,
+      "hard_stops": [
+        {
+          "name": "\u23f0 Time 10:30 AM\u2013before 3:00 PM",
+          "pass": true,
+          "reason": "13:53 \u2014 \u2705 within 10:30 AM\u20133:00 PM window"
+        },
+        {
+          "name": "\ud83c\udf0a Nifty NOT choppy",
+          "pass": true,
+          "reason": "Market: WEAK \u2014 \u2705 OK to trade"
+        },
+        {
+          "name": "\ud83c\udf0a Aligned with Nifty tide",
+          "pass": true,
+          "reason": "\u2705 Signal aligned with Nifty tide"
+        },
+        {
+          "name": "\ud83d\udcca Tier not UNSTABLE",
+          "pass": true,
+          "reason": "Tier: CONFIRMED \u2014 \u2705 stable enough"
+        },
+        {
+          "name": "\u2696\ufe0f R:R \u2265 1.5",
+          "pass": true,
+          "reason": "R:R = 1.94 \u2014 \u2705"
+        }
+      ],
+      "quality_checks": [
+        {
+          "name": "\ud83d\udcaf Confidence \u2265 70%",
+          "pass": true,
+          "reason": "Conf = 93% \u2014 \u2705"
+        },
+        {
+          "name": "\ud83d\udcc8 Stock TRENDING (ADX \u2265 25)",
+          "pass": true,
+          "reason": "ADX = 32 \u2014 \u2705 Trending"
+        },
+        {
+          "name": "\ud83d\udce6 Volume \u2265 1.5\u00d7",
+          "pass": false,
+          "reason": "Vol = 0.54\u00d7 \u2014 \u274c Low volume (no conviction)"
+        },
+        {
+          "name": "\u2b50 Tier 1 pattern",
+          "pass": true,
+          "reason": "\u2705 Has Tier 1 pattern"
+        },
+        {
+          "name": "\ud83c\udfc6 Tier proven (not NEW/UNSTABLE)",
+          "pass": true,
+          "reason": "Tier: CONFIRMED \u2014 \u2705 proven"
+        },
+        {
+          "name": "\ud83d\udd2e Supertrend aligned",
+          "pass": true,
+          "reason": "\u2705 BUY with BULL supertrend"
+        }
+      ],
+      "traded": false,
+      "trade_outcome": null,
+      "trade_note": "",
+      "still_valid": false,
+      "stale_reasons": [
+        "Tide flipped DOWN \u2014 BUY now fights tide",
+        "After 3:00 PM"
+      ]
+    },
+    {
+      "time": "2026-06-22T13:53:06.395139",
+      "time_display": "13:53:06",
+      "candle_time": "2026-06-22 13:50:00",
+      "symbol": "JUBLFOOD",
+      "signal": "BUY",
+      "confidence": 99,
+      "rr": 1.8,
+      "tier": "STABLE",
+      "entry": 434.8,
+      "sl": 433.22,
+      "t1": 437.64,
+      "t2": 439.77,
+      "profit_pct": 0.65,
+      "risk_pct": 0.36,
+      "primary_reason": "PRIMARY: Inverse Head & Shoulders \ud83d\udcca (Tier 1 \u2014 TIER 1 \u2014 Powerful bottom reversal. Three troughs: L.Sh(425.4) > Head(425.1) < R....) | Buy on neckline breakout above 429.6",
+      "vol_ratio": 0.41,
+      "last_price": 434.8,
+      "quality_score": 5,
+      "hard_stops": [
+        {
+          "name": "\u23f0 Time 10:30 AM\u2013before 3:00 PM",
+          "pass": true,
+          "reason": "13:53 \u2014 \u2705 within 10:30 AM\u20133:00 PM window"
+        },
+        {
+          "name": "\ud83c\udf0a Nifty NOT choppy",
+          "pass": true,
+          "reason": "Market: WEAK \u2014 \u2705 OK to trade"
+        },
+        {
+          "name": "\ud83c\udf0a Aligned with Nifty tide",
+          "pass": true,
+          "reason": "\u2705 Signal aligned with Nifty tide"
+        },
+        {
+          "name": "\ud83d\udcca Tier not UNSTABLE",
+          "pass": true,
+          "reason": "Tier: STABLE \u2014 \u2705 stable enough"
+        },
+        {
+          "name": "\u2696\ufe0f R:R \u2265 1.5",
+          "pass": true,
+          "reason": "R:R = 1.80 \u2014 \u2705"
+        }
+      ],
+      "quality_checks": [
+        {
+          "name": "\ud83d\udcaf Confidence \u2265 70%",
+          "pass": true,
+          "reason": "Conf = 99% \u2014 \u2705"
+        },
+        {
+          "name": "\ud83d\udcc8 Stock TRENDING (ADX \u2265 25)",
+          "pass": true,
+          "reason": "ADX = 44 \u2014 \u2705 Trending"
+        },
+        {
+          "name": "\ud83d\udce6 Volume \u2265 1.5\u00d7",
+          "pass": false,
+          "reason": "Vol = 0.41\u00d7 \u2014 \u274c Low volume (no conviction)"
+        },
+        {
+          "name": "\u2b50 Tier 1 pattern",
+          "pass": true,
+          "reason": "\u2705 Has Tier 1 pattern"
+        },
+        {
+          "name": "\ud83c\udfc6 Tier proven (not NEW/UNSTABLE)",
+          "pass": true,
+          "reason": "Tier: STABLE \u2014 \u2705 proven"
+        },
+        {
+          "name": "\ud83d\udd2e Supertrend aligned",
+          "pass": true,
+          "reason": "\u2705 BUY with BULL supertrend"
+        }
+      ],
+      "traded": false,
+      "trade_outcome": null,
+      "trade_note": "",
+      "still_valid": false,
+      "stale_reasons": [
+        "Tide flipped DOWN \u2014 BUY now fights tide",
+        "After 3:00 PM"
+      ]
+    },
+    {
+      "time": "2026-06-22T13:53:06.402664",
+      "time_display": "13:53:06",
+      "candle_time": "2026-06-22 13:50:00",
+      "symbol": "ADANIGREEN",
+      "signal": "BUY",
+      "confidence": 93,
+      "rr": 2.0,
+      "tier": "STABLE",
+      "entry": 1528.4,
+      "sl": 1523.81,
+      "t1": 1537.58,
+      "t2": 1528.14,
+      "profit_pct": 0.6,
+      "risk_pct": 0.3,
+      "primary_reason": "PRIMARY: Inverse Head & Shoulders \ud83d\udcca (Tier 1 \u2014 TIER 1 \u2014 Powerful bottom reversal. Three troughs: L.Sh(1520.4) > Head(1516.3) < ...) | Buy on neckline breakout above 1527.3",
+      "vol_ratio": 0.23,
+      "last_price": 1528.4,
+      "quality_score": 5,
+      "hard_stops": [
+        {
+          "name": "\u23f0 Time 10:30 AM\u2013before 3:00 PM",
+          "pass": true,
+          "reason": "13:53 \u2014 \u2705 within 10:30 AM\u20133:00 PM window"
+        },
+        {
+          "name": "\ud83c\udf0a Nifty NOT choppy",
+          "pass": true,
+          "reason": "Market: WEAK \u2014 \u2705 OK to trade"
+        },
+        {
+          "name": "\ud83c\udf0a Aligned with Nifty tide",
+          "pass": true,
+          "reason": "\u2705 Signal aligned with Nifty tide"
+        },
+        {
+          "name": "\ud83d\udcca Tier not UNSTABLE",
+          "pass": true,
+          "reason": "Tier: STABLE \u2014 \u2705 stable enough"
+        },
+        {
+          "name": "\u2696\ufe0f R:R \u2265 1.5",
+          "pass": true,
+          "reason": "R:R = 2.00 \u2014 \u2705"
+        }
+      ],
+      "quality_checks": [
+        {
+          "name": "\ud83d\udcaf Confidence \u2265 70%",
+          "pass": true,
+          "reason": "Conf = 93% \u2014 \u2705"
+        },
+        {
+          "name": "\ud83d\udcc8 Stock TRENDING (ADX \u2265 25)",
+          "pass": true,
+          "reason": "ADX = 31 \u2014 \u2705 Trending"
+        },
+        {
+          "name": "\ud83d\udce6 Volume \u2265 1.5\u00d7",
+          "pass": false,
+          "reason": "Vol = 0.23\u00d7 \u2014 \u274c Low volume (no conviction)"
+        },
+        {
+          "name": "\u2b50 Tier 1 pattern",
+          "pass": true,
+          "reason": "\u2705 Has Tier 1 pattern"
+        },
+        {
+          "name": "\ud83c\udfc6 Tier proven (not NEW/UNSTABLE)",
+          "pass": true,
+          "reason": "Tier: STABLE \u2014 \u2705 proven"
+        },
+        {
+          "name": "\ud83d\udd2e Supertrend aligned",
+          "pass": true,
+          "reason": "\u2705 BUY with BULL supertrend"
+        }
+      ],
+      "traded": false,
+      "trade_outcome": null,
+      "trade_note": "",
+      "still_valid": false,
+      "stale_reasons": [
+        "Tide flipped DOWN \u2014 BUY now fights tide",
+        "After 3:00 PM"
+      ]
+    },
+    {
+      "time": "2026-06-22T13:53:42.714264",
+      "time_display": "13:53:42",
+      "candle_time": "2026-06-22 13:50:00",
+      "symbol": "BANKBARODA",
+      "signal": "BUY",
+      "confidence": 85,
+      "rr": 1.67,
+      "tier": "INSTANT",
+      "entry": 285.1,
+      "sl": 284.07,
+      "t1": 286.82,
+      "t2": 288.11,
+      "profit_pct": 0.6,
+      "risk_pct": 0.36,
+      "primary_reason": "PRIMARY: Inverse Head & Shoulders \ud83d\udcca (Tier 1 \u2014 TIER 1 \u2014 Powerful bottom reversal. Three troughs: L.Sh(284.1) > Head(283.6) < R....) | Buy on neckline breakout above 284.4",
+      "vol_ratio": 2.46,
+      "last_price": 285.1,
+      "quality_score": 5,
+      "hard_stops": [
+        {
+          "name": "\u23f0 Time 10:30 AM\u2013before 3:00 PM",
+          "pass": true,
+          "reason": "13:53 \u2014 \u2705 within 10:30 AM\u20133:00 PM window"
+        },
+        {
+          "name": "\ud83c\udf0a Nifty NOT choppy",
+          "pass": true,
+          "reason": "Market: UNKNOWN \u2014 \u2705 OK to trade"
+        },
+        {
+          "name": "\ud83c\udf0a Aligned with Nifty tide",
+          "pass": true,
+          "reason": "\u2705 Signal aligned with Nifty tide"
+        },
+        {
+          "name": "\ud83d\udcca Tier not UNSTABLE",
+          "pass": true,
+          "reason": "Tier: INSTANT \u2014 \u2705 stable enough"
+        },
+        {
+          "name": "\u2696\ufe0f R:R \u2265 1.5",
+          "pass": true,
+          "reason": "R:R = 1.67 \u2014 \u2705"
+        }
+      ],
+      "quality_checks": [
+        {
+          "name": "\ud83d\udcaf Confidence \u2265 70%",
+          "pass": true,
+          "reason": "Conf = 85% \u2014 \u2705"
+        },
+        {
+          "name": "\ud83d\udcc8 Stock TRENDING (ADX \u2265 25)",
+          "pass": false,
+          "reason": "ADX = 16 \u2014 \u274c Choppy/weak trend"
+        },
+        {
+          "name": "\ud83d\udce6 Volume \u2265 1.5\u00d7",
+          "pass": true,
+          "reason": "Vol = 2.46\u00d7 \u2014 \u2705 Good conviction"
+        },
+        {
+          "name": "\u2b50 Tier 1 pattern",
+          "pass": true,
+          "reason": "\u2705 Has Tier 1 pattern"
+        },
+        {
+          "name": "\ud83c\udfc6 Tier proven (not NEW/UNSTABLE)",
+          "pass": true,
+          "reason": "Tier: INSTANT \u2014 \u2705 proven"
+        },
+        {
+          "name": "\ud83d\udd2e Supertrend aligned",
+          "pass": true,
+          "reason": "\u2705 BUY with BULL supertrend"
+        }
+      ],
+      "traded": false,
+      "trade_outcome": null,
+      "trade_note": "",
+      "still_valid": false,
+      "stale_reasons": [
+        "Tide flipped DOWN \u2014 BUY now fights tide",
+        "After 3:00 PM"
+      ]
+    },
+    {
+      "time": "2026-06-22T13:58:14.495428",
+      "time_display": "13:58:14",
+      "candle_time": "2026-06-22 13:55:00",
+      "symbol": "HDFCBANK",
+      "signal": "BUY",
+      "confidence": 93,
+      "rr": 1.67,
+      "tier": "INSTANT",
+      "entry": 789.0,
+      "sl": 786.16,
+      "t1": 793.74,
+      "t2": 789.15,
+      "profit_pct": 0.6,
+      "risk_pct": 0.36,
+      "primary_reason": "PRIMARY: Inverse Head & Shoulders \ud83d\udcca (Tier 1 \u2014 TIER 1 \u2014 Powerful bottom reversal. Three troughs: L.Sh(784.9) > Head(784.9) < R....) | Buy on neckline breakout above 785.6",
+      "vol_ratio": 3.9,
+      "last_price": 789.0,
+      "quality_score": 5,
+      "hard_stops": [
+        {
+          "name": "\u23f0 Time 10:30 AM\u2013before 3:00 PM",
+          "pass": true,
+          "reason": "13:58 \u2014 \u2705 within 10:30 AM\u20133:00 PM window"
+        },
+        {
+          "name": "\ud83c\udf0a Nifty NOT choppy",
+          "pass": true,
+          "reason": "Market: UNKNOWN \u2014 \u2705 OK to trade"
+        },
+        {
+          "name": "\ud83c\udf0a Aligned with Nifty tide",
+          "pass": true,
+          "reason": "\u2705 Signal aligned with Nifty tide"
+        },
+        {
+          "name": "\ud83d\udcca Tier not UNSTABLE",
+          "pass": true,
+          "reason": "Tier: INSTANT \u2014 \u2705 stable enough"
+        },
+        {
+          "name": "\u2696\ufe0f R:R \u2265 1.5",
+          "pass": true,
+          "reason": "R:R = 1.67 \u2014 \u2705"
+        }
+      ],
+      "quality_checks": [
+        {
+          "name": "\ud83d\udcaf Confidence \u2265 70%",
+          "pass": true,
+          "reason": "Conf = 93% \u2014 \u2705"
+        },
+        {
+          "name": "\ud83d\udcc8 Stock TRENDING (ADX \u2265 25)",
+          "pass": false,
+          "reason": "ADX = 20 \u2014 \u274c Choppy/weak trend"
+        },
+        {
+          "name": "\ud83d\udce6 Volume \u2265 1.5\u00d7",
+          "pass": true,
+          "reason": "Vol = 3.90\u00d7 \u2014 \u2705 Good conviction"
+        },
+        {
+          "name": "\u2b50 Tier 1 pattern",
+          "pass": true,
+          "reason": "\u2705 Has Tier 1 pattern"
+        },
+        {
+          "name": "\ud83c\udfc6 Tier proven (not NEW/UNSTABLE)",
+          "pass": true,
+          "reason": "Tier: INSTANT \u2014 \u2705 proven"
+        },
+        {
+          "name": "\ud83d\udd2e Supertrend aligned",
+          "pass": true,
+          "reason": "\u2705 BUY with BULL supertrend"
+        }
+      ],
+      "traded": false,
+      "trade_outcome": null,
+      "trade_note": "",
+      "still_valid": false,
+      "stale_reasons": [
+        "Tide flipped DOWN \u2014 BUY now fights tide",
+        "After 3:00 PM"
+      ]
+    },
+    {
+      "time": "2026-06-22T13:58:14.626299",
+      "time_display": "13:58:14",
+      "candle_time": "2026-06-22 13:55:00",
+      "symbol": "INFY",
+      "signal": "BUY",
+      "confidence": 85,
+      "rr": 1.67,
+      "tier": "INSTANT",
+      "entry": 1069.8,
+      "sl": 1065.95,
+      "t1": 1076.22,
+      "t2": 1081.03,
+      "profit_pct": 0.6,
+      "risk_pct": 0.36,
+      "primary_reason": "PRIMARY: Inverse Head & Shoulders \ud83d\udcca (Tier 1 \u2014 TIER 1 \u2014 Powerful bottom reversal. Three troughs: L.Sh(1067.5) > Head(1065.7) < ...) | Buy on neckline breakout above 1068.3",
+      "vol_ratio": 3.9,
+      "last_price": 1069.8,
+      "quality_score": 5,
+      "hard_stops": [
+        {
+          "name": "\u23f0 Time 10:30 AM\u2013before 3:00 PM",
+          "pass": true,
+          "reason": "13:58 \u2014 \u2705 within 10:30 AM\u20133:00 PM window"
+        },
+        {
+          "name": "\ud83c\udf0a Nifty NOT choppy",
+          "pass": true,
+          "reason": "Market: UNKNOWN \u2014 \u2705 OK to trade"
+        },
+        {
+          "name": "\ud83c\udf0a Aligned with Nifty tide",
+          "pass": true,
+          "reason": "\u2705 Signal aligned with Nifty tide"
+        },
+        {
+          "name": "\ud83d\udcca Tier not UNSTABLE",
+          "pass": true,
+          "reason": "Tier: INSTANT \u2014 \u2705 stable enough"
+        },
+        {
+          "name": "\u2696\ufe0f R:R \u2265 1.5",
+          "pass": true,
+          "reason": "R:R = 1.67 \u2014 \u2705"
+        }
+      ],
+      "quality_checks": [
+        {
+          "name": "\ud83d\udcaf Confidence \u2265 70%",
+          "pass": true,
+          "reason": "Conf = 85% \u2014 \u2705"
+        },
+        {
+          "name": "\ud83d\udcc8 Stock TRENDING (ADX \u2265 25)",
+          "pass": false,
+          "reason": "ADX = 15 \u2014 \u274c Choppy/weak trend"
+        },
+        {
+          "name": "\ud83d\udce6 Volume \u2265 1.5\u00d7",
+          "pass": true,
+          "reason": "Vol = 3.90\u00d7 \u2014 \u2705 Good conviction"
+        },
+        {
+          "name": "\u2b50 Tier 1 pattern",
+          "pass": true,
+          "reason": "\u2705 Has Tier 1 pattern"
+        },
+        {
+          "name": "\ud83c\udfc6 Tier proven (not NEW/UNSTABLE)",
+          "pass": true,
+          "reason": "Tier: INSTANT \u2014 \u2705 proven"
+        },
+        {
+          "name": "\ud83d\udd2e Supertrend aligned",
+          "pass": true,
+          "reason": "\u2705 BUY with BULL supertrend"
+        }
+      ],
+      "traded": false,
+      "trade_outcome": null,
+      "trade_note": "",
+      "still_valid": false,
+      "stale_reasons": [
+        "Tide flipped DOWN \u2014 BUY now fights tide",
+        "After 3:00 PM"
+      ]
+    },
+    {
+      "time": "2026-06-22T13:58:53.327361",
+      "time_display": "13:58:53",
+      "candle_time": "2026-06-22 13:55:00",
+      "symbol": "BIOCON",
+      "signal": "BUY",
+      "confidence": 98,
+      "rr": 1.67,
+      "tier": "INSTANT",
+      "entry": 422.8,
+      "sl": 421.28,
+      "t1": 425.34,
+      "t2": 427.25,
+      "profit_pct": 0.6,
+      "risk_pct": 0.36,
+      "primary_reason": "PRIMARY: Bullish Engulfing \ud83d\udfe2 (Tier 1 \u2014 TIER 1 \u2014 Green body FULLY engulfs previous red. In uptrend = continuation, weake...) | Buy above engulfing high. Confirm next candle.",
+      "vol_ratio": 4.47,
+      "last_price": 422.8,
+      "quality_score": 6,
+      "hard_stops": [
+        {
+          "name": "\u23f0 Time 10:30 AM\u2013before 3:00 PM",
+          "pass": true,
+          "reason": "13:58 \u2014 \u2705 within 10:30 AM\u20133:00 PM window"
+        },
+        {
+          "name": "\ud83c\udf0a Nifty NOT choppy",
+          "pass": true,
+          "reason": "Market: UNKNOWN \u2014 \u2705 OK to trade"
+        },
+        {
+          "name": "\ud83c\udf0a Aligned with Nifty tide",
+          "pass": true,
+          "reason": "\u2705 Signal aligned with Nifty tide"
+        },
+        {
+          "name": "\ud83d\udcca Tier not UNSTABLE",
+          "pass": true,
+          "reason": "Tier: INSTANT \u2014 \u2705 stable enough"
+        },
+        {
+          "name": "\u2696\ufe0f R:R \u2265 1.5",
+          "pass": true,
+          "reason": "R:R = 1.67 \u2014 \u2705"
+        }
+      ],
+      "quality_checks": [
+        {
+          "name": "\ud83d\udcaf Confidence \u2265 70%",
+          "pass": true,
+          "reason": "Conf = 98% \u2014 \u2705"
+        },
+        {
+          "name": "\ud83d\udcc8 Stock TRENDING (ADX \u2265 25)",
+          "pass": true,
+          "reason": "ADX = 35 \u2014 \u2705 Trending"
+        },
+        {
+          "name": "\ud83d\udce6 Volume \u2265 1.5\u00d7",
+          "pass": true,
+          "reason": "Vol = 4.47\u00d7 \u2014 \u2705 Good conviction"
+        },
+        {
+          "name": "\u2b50 Tier 1 pattern",
+          "pass": true,
+          "reason": "\u2705 Has Tier 1 pattern"
+        },
+        {
+          "name": "\ud83c\udfc6 Tier proven (not NEW/UNSTABLE)",
+          "pass": true,
+          "reason": "Tier: INSTANT \u2014 \u2705 proven"
+        },
+        {
+          "name": "\ud83d\udd2e Supertrend aligned",
+          "pass": true,
+          "reason": "\u2705 BUY with BULL supertrend"
+        }
+      ],
+      "traded": false,
+      "trade_outcome": null,
+      "trade_note": "",
+      "still_valid": false,
+      "stale_reasons": [
+        "Tide flipped DOWN \u2014 BUY now fights tide",
+        "After 3:00 PM"
+      ]
+    },
+    {
+      "time": "2026-06-22T14:03:07.992243",
+      "time_display": "14:03:07",
+      "candle_time": "2026-06-22 14:00:00",
+      "symbol": "LT",
+      "signal": "BUY",
+      "confidence": 93,
+      "rr": 2.0,
+      "tier": "STABLE",
+      "entry": 4206.7,
+      "sl": 4194.08,
+      "t1": 4231.94,
+      "t2": 4250.87,
+      "profit_pct": 0.6,
+      "risk_pct": 0.3,
+      "primary_reason": "PRIMARY: Inverse Head & Shoulders \ud83d\udcca (Tier 1 \u2014 TIER 1 \u2014 Powerful bottom reversal. Three troughs: L.Sh(4201.6) > Head(4191.5) < ...) | Buy on neckline breakout above 4203.4",
+      "vol_ratio": 0.41,
+      "last_price": 4206.7,
+      "quality_score": 5,
+      "hard_stops": [
+        {
+          "name": "\u23f0 Time 10:30 AM\u2013before 3:00 PM",
+          "pass": true,
+          "reason": "14:03 \u2014 \u2705 within 10:30 AM\u20133:00 PM window"
+        },
+        {
+          "name": "\ud83c\udf0a Nifty NOT choppy",
+          "pass": true,
+          "reason": "Market: UNKNOWN \u2014 \u2705 OK to trade"
+        },
+        {
+          "name": "\ud83c\udf0a Aligned with Nifty tide",
+          "pass": true,
+          "reason": "\u2705 Signal aligned with Nifty tide"
+        },
+        {
+          "name": "\ud83d\udcca Tier not UNSTABLE",
+          "pass": true,
+          "reason": "Tier: STABLE \u2014 \u2705 stable enough"
+        },
+        {
+          "name": "\u2696\ufe0f R:R \u2265 1.5",
+          "pass": true,
+          "reason": "R:R = 2.00 \u2014 \u2705"
+        }
+      ],
+      "quality_checks": [
+        {
+          "name": "\ud83d\udcaf Confidence \u2265 70%",
+          "pass": true,
+          "reason": "Conf = 93% \u2014 \u2705"
+        },
+        {
+          "name": "\ud83d\udcc8 Stock TRENDING (ADX \u2265 25)",
+          "pass": true,
+          "reason": "ADX = 28 \u2014 \u2705 Trending"
+        },
+        {
+          "name": "\ud83d\udce6 Volume \u2265 1.5\u00d7",
+          "pass": false,
+          "reason": "Vol = 0.41\u00d7 \u2014 \u274c Low volume (no conviction)"
+        },
+        {
+          "name": "\u2b50 Tier 1 pattern",
+          "pass": true,
+          "reason": "\u2705 Has Tier 1 pattern"
+        },
+        {
+          "name": "\ud83c\udfc6 Tier proven (not NEW/UNSTABLE)",
+          "pass": true,
+          "reason": "Tier: STABLE \u2014 \u2705 proven"
+        },
+        {
+          "name": "\ud83d\udd2e Supertrend aligned",
+          "pass": true,
+          "reason": "\u2705 BUY with BULL supertrend"
+        }
+      ],
+      "traded": false,
+      "trade_outcome": null,
+      "trade_note": "",
+      "still_valid": false,
+      "stale_reasons": [
+        "Tide flipped DOWN \u2014 BUY now fights tide",
+        "After 3:00 PM"
+      ]
+    },
+    {
+      "time": "2026-06-22T14:03:18.050151",
+      "time_display": "14:03:18",
+      "candle_time": "2026-06-22 14:00:00",
+      "symbol": "ADANIGREEN",
+      "signal": "BUY",
+      "confidence": 93,
+      "rr": 2.0,
+      "tier": "STABLE",
+      "entry": 1529.3,
+      "sl": 1524.71,
+      "t1": 1538.48,
+      "t2": 1545.37,
+      "profit_pct": 0.6,
+      "risk_pct": 0.3,
+      "primary_reason": "PRIMARY: Inverse Head & Shoulders \ud83d\udcca (Tier 1 \u2014 TIER 1 \u2014 Powerful bottom reversal. Three troughs: L.Sh(1520.4) > Head(1516.3) < ...) | Buy on neckline breakout above 1527.3",
+      "vol_ratio": 0.37,
+      "last_price": 1529.3,
+      "quality_score": 5,
+      "hard_stops": [
+        {
+          "name": "\u23f0 Time 10:30 AM\u2013before 3:00 PM",
+          "pass": true,
+          "reason": "14:03 \u2014 \u2705 within 10:30 AM\u20133:00 PM window"
+        },
+        {
+          "name": "\ud83c\udf0a Nifty NOT choppy",
+          "pass": true,
+          "reason": "Market: WEAK \u2014 \u2705 OK to trade"
+        },
+        {
+          "name": "\ud83c\udf0a Aligned with Nifty tide",
+          "pass": true,
+          "reason": "\u2705 Signal aligned with Nifty tide"
+        },
+        {
+          "name": "\ud83d\udcca Tier not UNSTABLE",
+          "pass": true,
+          "reason": "Tier: STABLE \u2014 \u2705 stable enough"
+        },
+        {
+          "name": "\u2696\ufe0f R:R \u2265 1.5",
+          "pass": true,
+          "reason": "R:R = 2.00 \u2014 \u2705"
+        }
+      ],
+      "quality_checks": [
+        {
+          "name": "\ud83d\udcaf Confidence \u2265 70%",
+          "pass": true,
+          "reason": "Conf = 93% \u2014 \u2705"
+        },
+        {
+          "name": "\ud83d\udcc8 Stock TRENDING (ADX \u2265 25)",
+          "pass": true,
+          "reason": "ADX = 32 \u2014 \u2705 Trending"
+        },
+        {
+          "name": "\ud83d\udce6 Volume \u2265 1.5\u00d7",
+          "pass": false,
+          "reason": "Vol = 0.37\u00d7 \u2014 \u274c Low volume (no conviction)"
+        },
+        {
+          "name": "\u2b50 Tier 1 pattern",
+          "pass": true,
+          "reason": "\u2705 Has Tier 1 pattern"
+        },
+        {
+          "name": "\ud83c\udfc6 Tier proven (not NEW/UNSTABLE)",
+          "pass": true,
+          "reason": "Tier: STABLE \u2014 \u2705 proven"
+        },
+        {
+          "name": "\ud83d\udd2e Supertrend aligned",
+          "pass": true,
+          "reason": "\u2705 BUY with BULL supertrend"
+        }
+      ],
+      "traded": false,
+      "trade_outcome": null,
+      "trade_note": "",
+      "still_valid": false,
+      "stale_reasons": [
+        "Tide flipped DOWN \u2014 BUY now fights tide",
+        "After 3:00 PM"
+      ]
+    },
+    {
+      "time": "2026-06-22T14:03:22.944066",
+      "time_display": "14:03:22",
+      "candle_time": "2026-06-22 14:00:00",
+      "symbol": "JUBLFOOD",
+      "signal": "BUY",
+      "confidence": 99,
+      "rr": 2.0,
+      "tier": "STABLE",
+      "entry": 434.7,
+      "sl": 433.4,
+      "t1": 437.3,
+      "t2": 439.25,
+      "profit_pct": 0.6,
+      "risk_pct": 0.3,
+      "primary_reason": "PRIMARY: Inverse Head & Shoulders \ud83d\udcca (Tier 1 \u2014 TIER 1 \u2014 Powerful bottom reversal. Three troughs: L.Sh(425.4) > Head(425.1) < R....) | Buy on neckline breakout above 429.6",
+      "vol_ratio": 0.31,
+      "last_price": 434.7,
+      "quality_score": 5,
+      "hard_stops": [
+        {
+          "name": "\u23f0 Time 10:30 AM\u2013before 3:00 PM",
+          "pass": true,
+          "reason": "14:03 \u2014 \u2705 within 10:30 AM\u20133:00 PM window"
+        },
+        {
+          "name": "\ud83c\udf0a Nifty NOT choppy",
+          "pass": true,
+          "reason": "Market: WEAK \u2014 \u2705 OK to trade"
+        },
+        {
+          "name": "\ud83c\udf0a Aligned with Nifty tide",
+          "pass": true,
+          "reason": "\u2705 Signal aligned with Nifty tide"
+        },
+        {
+          "name": "\ud83d\udcca Tier not UNSTABLE",
+          "pass": true,
+          "reason": "Tier: STABLE \u2014 \u2705 stable enough"
+        },
+        {
+          "name": "\u2696\ufe0f R:R \u2265 1.5",
+          "pass": true,
+          "reason": "R:R = 2.00 \u2014 \u2705"
+        }
+      ],
+      "quality_checks": [
+        {
+          "name": "\ud83d\udcaf Confidence \u2265 70%",
+          "pass": true,
+          "reason": "Conf = 99% \u2014 \u2705"
+        },
+        {
+          "name": "\ud83d\udcc8 Stock TRENDING (ADX \u2265 25)",
+          "pass": true,
+          "reason": "ADX = 46 \u2014 \u2705 Trending"
+        },
+        {
+          "name": "\ud83d\udce6 Volume \u2265 1.5\u00d7",
+          "pass": false,
+          "reason": "Vol = 0.31\u00d7 \u2014 \u274c Low volume (no conviction)"
+        },
+        {
+          "name": "\u2b50 Tier 1 pattern",
+          "pass": true,
+          "reason": "\u2705 Has Tier 1 pattern"
+        },
+        {
+          "name": "\ud83c\udfc6 Tier proven (not NEW/UNSTABLE)",
+          "pass": true,
+          "reason": "Tier: STABLE \u2014 \u2705 proven"
+        },
+        {
+          "name": "\ud83d\udd2e Supertrend aligned",
+          "pass": true,
+          "reason": "\u2705 BUY with BULL supertrend"
+        }
+      ],
+      "traded": false,
+      "trade_outcome": null,
+      "trade_note": "",
+      "still_valid": false,
+      "stale_reasons": [
+        "Tide flipped DOWN \u2014 BUY now fights tide",
+        "After 3:00 PM"
+      ]
+    },
+    {
+      "time": "2026-06-22T14:03:32.758592",
+      "time_display": "14:03:32",
+      "candle_time": "2026-06-22 14:00:00",
+      "symbol": "AUROPHARMA",
+      "signal": "BUY",
+      "confidence": 83,
+      "rr": 1.67,
+      "tier": "INSTANT",
+      "entry": 1483.8,
+      "sl": 1478.46,
+      "t1": 1492.7,
+      "t2": 1499.38,
+      "profit_pct": 0.6,
+      "risk_pct": 0.36,
+      "primary_reason": "PRIMARY: Bullish Engulfing \ud83d\udfe2 (Tier 1 \u2014 TIER 1 \u2014 Green body FULLY engulfs previous red. After downtrend = STRONGEST setu...) | Buy above engulfing high. Confirm next candle.",
+      "vol_ratio": 2.07,
+      "last_price": 1483.8,
+      "quality_score": 5,
+      "hard_stops": [
+        {
+          "name": "\u23f0 Time 10:30 AM\u2013before 3:00 PM",
+          "pass": true,
+          "reason": "14:03 \u2014 \u2705 within 10:30 AM\u20133:00 PM window"
+        },
+        {
+          "name": "\ud83c\udf0a Nifty NOT choppy",
+          "pass": true,
+          "reason": "Market: UNKNOWN \u2014 \u2705 OK to trade"
+        },
+        {
+          "name": "\ud83c\udf0a Aligned with Nifty tide",
+          "pass": true,
+          "reason": "\u2705 Signal aligned with Nifty tide"
+        },
+        {
+          "name": "\ud83d\udcca Tier not UNSTABLE",
+          "pass": true,
+          "reason": "Tier: INSTANT \u2014 \u2705 stable enough"
+        },
+        {
+          "name": "\u2696\ufe0f R:R \u2265 1.5",
+          "pass": true,
+          "reason": "R:R = 1.67 \u2014 \u2705"
+        }
+      ],
+      "quality_checks": [
+        {
+          "name": "\ud83d\udcaf Confidence \u2265 70%",
+          "pass": true,
+          "reason": "Conf = 83% \u2014 \u2705"
+        },
+        {
+          "name": "\ud83d\udcc8 Stock TRENDING (ADX \u2265 25)",
+          "pass": false,
+          "reason": "ADX = 13 \u2014 \u274c Choppy/weak trend"
+        },
+        {
+          "name": "\ud83d\udce6 Volume \u2265 1.5\u00d7",
+          "pass": true,
+          "reason": "Vol = 2.07\u00d7 \u2014 \u2705 Good conviction"
+        },
+        {
+          "name": "\u2b50 Tier 1 pattern",
+          "pass": true,
+          "reason": "\u2705 Has Tier 1 pattern"
+        },
+        {
+          "name": "\ud83c\udfc6 Tier proven (not NEW/UNSTABLE)",
+          "pass": true,
+          "reason": "Tier: INSTANT \u2014 \u2705 proven"
+        },
+        {
+          "name": "\ud83d\udd2e Supertrend aligned",
+          "pass": true,
+          "reason": "\u2705 BUY with BULL supertrend"
+        }
+      ],
+      "traded": false,
+      "trade_outcome": null,
+      "trade_note": "",
+      "still_valid": false,
+      "stale_reasons": [
+        "Tide flipped DOWN \u2014 BUY now fights tide",
+        "After 3:00 PM"
+      ]
+    },
+    {
+      "time": "2026-06-22T14:08:48.916371",
+      "time_display": "14:08:48",
+      "candle_time": "2026-06-22 14:05:00",
+      "symbol": "GODREJCP",
+      "signal": "BUY",
+      "confidence": 85,
+      "rr": 2.0,
+      "tier": "INSTANT",
+      "entry": 1013.9,
+      "sl": 1010.86,
+      "t1": 1019.98,
+      "t2": 1024.54,
+      "profit_pct": 0.6,
+      "risk_pct": 0.3,
+      "primary_reason": "PRIMARY: Inverse Head & Shoulders \ud83d\udcca (Tier 1 \u2014 TIER 1 \u2014 Powerful bottom reversal. Three troughs: L.Sh(1008.4) > Head(1006.6) < ...) | Buy on neckline breakout above 1011.7",
+      "vol_ratio": 1.68,
+      "last_price": 1013.9,
+      "quality_score": 5,
+      "hard_stops": [
+        {
+          "name": "\u23f0 Time 10:30 AM\u2013before 3:00 PM",
+          "pass": true,
+          "reason": "14:08 \u2014 \u2705 within 10:30 AM\u20133:00 PM window"
+        },
+        {
+          "name": "\ud83c\udf0a Nifty NOT choppy",
+          "pass": true,
+          "reason": "Market: UNKNOWN \u2014 \u2705 OK to trade"
+        },
+        {
+          "name": "\ud83c\udf0a Aligned with Nifty tide",
+          "pass": true,
+          "reason": "\u2705 Signal aligned with Nifty tide"
+        },
+        {
+          "name": "\ud83d\udcca Tier not UNSTABLE",
+          "pass": true,
+          "reason": "Tier: INSTANT \u2014 \u2705 stable enough"
+        },
+        {
+          "name": "\u2696\ufe0f R:R \u2265 1.5",
+          "pass": true,
+          "reason": "R:R = 2.00 \u2014 \u2705"
+        }
+      ],
+      "quality_checks": [
+        {
+          "name": "\ud83d\udcaf Confidence \u2265 70%",
+          "pass": true,
+          "reason": "Conf = 85% \u2014 \u2705"
+        },
+        {
+          "name": "\ud83d\udcc8 Stock TRENDING (ADX \u2265 25)",
+          "pass": true,
+          "reason": "ADX = 28 \u2014 \u2705 Trending"
+        },
+        {
+          "name": "\ud83d\udce6 Volume \u2265 1.5\u00d7",
+          "pass": true,
+          "reason": "Vol = 1.68\u00d7 \u2014 \u2705 Good conviction"
+        },
+        {
+          "name": "\u2b50 Tier 1 pattern",
+          "pass": true,
+          "reason": "\u2705 Has Tier 1 pattern"
+        },
+        {
+          "name": "\ud83c\udfc6 Tier proven (not NEW/UNSTABLE)",
+          "pass": true,
+          "reason": "Tier: INSTANT \u2014 \u2705 proven"
+        },
+        {
+          "name": "\ud83d\udd2e Supertrend aligned",
+          "pass": false,
+          "reason": "\u274c Signal BUY but supertrend is NEUTRAL"
+        }
+      ],
+      "traded": false,
+      "trade_outcome": null,
+      "trade_note": "",
+      "still_valid": false,
+      "stale_reasons": [
+        "Tide flipped DOWN \u2014 BUY now fights tide",
+        "After 3:00 PM"
+      ]
+    },
+    {
+      "time": "2026-06-22T14:13:03.422671",
+      "time_display": "14:13:03",
+      "candle_time": "2026-06-22 14:10:00",
+      "symbol": "HDFCBANK",
+      "signal": "BUY",
+      "confidence": 99,
+      "rr": 2.0,
+      "tier": "STABLE",
+      "entry": 787.65,
+      "sl": 785.29,
+      "t1": 792.37,
+      "t2": 789.05,
+      "profit_pct": 0.6,
+      "risk_pct": 0.3,
+      "primary_reason": "PRIMARY: Inverse Head & Shoulders \ud83d\udcca (Tier 1 \u2014 TIER 1 \u2014 Powerful bottom reversal. Three troughs: L.Sh(784.9) > Head(784.9) < R....) | Buy on neckline breakout above 785.6",
+      "vol_ratio": 0.22,
+      "last_price": 787.65,
+      "quality_score": 5,
+      "hard_stops": [
+        {
+          "name": "\u23f0 Time 10:30 AM\u2013before 3:00 PM",
+          "pass": true,
+          "reason": "14:13 \u2014 \u2705 within 10:30 AM\u20133:00 PM window"
+        },
+        {
+          "name": "\ud83c\udf0a Nifty NOT choppy",
+          "pass": true,
+          "reason": "Market: UNKNOWN \u2014 \u2705 OK to trade"
+        },
+        {
+          "name": "\ud83c\udf0a Aligned with Nifty tide",
+          "pass": true,
+          "reason": "\u2705 Signal aligned with Nifty tide"
+        },
+        {
+          "name": "\ud83d\udcca Tier not UNSTABLE",
+          "pass": true,
+          "reason": "Tier: STABLE \u2014 \u2705 stable enough"
+        },
+        {
+          "name": "\u2696\ufe0f R:R \u2265 1.5",
+          "pass": true,
+          "reason": "R:R = 2.00 \u2014 \u2705"
+        }
+      ],
+      "quality_checks": [
+        {
+          "name": "\ud83d\udcaf Confidence \u2265 70%",
+          "pass": true,
+          "reason": "Conf = 99% \u2014 \u2705"
+        },
+        {
+          "name": "\ud83d\udcc8 Stock TRENDING (ADX \u2265 25)",
+          "pass": true,
+          "reason": "ADX = 25 \u2014 \u2705 Trending"
+        },
+        {
+          "name": "\ud83d\udce6 Volume \u2265 1.5\u00d7",
+          "pass": false,
+          "reason": "Vol = 0.22\u00d7 \u2014 \u274c Low volume (no conviction)"
+        },
+        {
+          "name": "\u2b50 Tier 1 pattern",
+          "pass": true,
+          "reason": "\u2705 Has Tier 1 pattern"
+        },
+        {
+          "name": "\ud83c\udfc6 Tier proven (not NEW/UNSTABLE)",
+          "pass": true,
+          "reason": "Tier: STABLE \u2014 \u2705 proven"
+        },
+        {
+          "name": "\ud83d\udd2e Supertrend aligned",
+          "pass": true,
+          "reason": "\u2705 BUY with BULL supertrend"
+        }
+      ],
+      "traded": false,
+      "trade_outcome": null,
+      "trade_note": "",
+      "still_valid": false,
+      "stale_reasons": [
+        "Tide flipped DOWN \u2014 BUY now fights tide",
+        "After 3:00 PM"
+      ]
+    },
+    {
+      "time": "2026-06-22T14:13:10.119747",
+      "time_display": "14:13:10",
+      "candle_time": "2026-06-22 14:10:00",
+      "symbol": "LT",
+      "signal": "BUY",
+      "confidence": 93,
+      "rr": 2.0,
+      "tier": "STABLE",
+      "entry": 4203.7,
+      "sl": 4191.09,
+      "t1": 4228.92,
+      "t2": 4207.52,
+      "profit_pct": 0.6,
+      "risk_pct": 0.3,
+      "primary_reason": "PRIMARY: Inverse Head & Shoulders \ud83d\udcca (Tier 1 \u2014 TIER 1 \u2014 Powerful bottom reversal. Three troughs: L.Sh(4201.6) > Head(4191.5) < ...) | Buy on neckline breakout above 4203.4",
+      "vol_ratio": 0.34,
+      "last_price": 4203.7,
+      "quality_score": 5,
+      "hard_stops": [
+        {
+          "name": "\u23f0 Time 10:30 AM\u2013before 3:00 PM",
+          "pass": true,
+          "reason": "14:13 \u2014 \u2705 within 10:30 AM\u20133:00 PM window"
+        },
+        {
+          "name": "\ud83c\udf0a Nifty NOT choppy",
+          "pass": true,
+          "reason": "Market: UNKNOWN \u2014 \u2705 OK to trade"
+        },
+        {
+          "name": "\ud83c\udf0a Aligned with Nifty tide",
+          "pass": true,
+          "reason": "\u2705 Signal aligned with Nifty tide"
+        },
+        {
+          "name": "\ud83d\udcca Tier not UNSTABLE",
+          "pass": true,
+          "reason": "Tier: STABLE \u2014 \u2705 stable enough"
+        },
+        {
+          "name": "\u2696\ufe0f R:R \u2265 1.5",
+          "pass": true,
+          "reason": "R:R = 2.00 \u2014 \u2705"
+        }
+      ],
+      "quality_checks": [
+        {
+          "name": "\ud83d\udcaf Confidence \u2265 70%",
+          "pass": true,
+          "reason": "Conf = 93% \u2014 \u2705"
+        },
+        {
+          "name": "\ud83d\udcc8 Stock TRENDING (ADX \u2265 25)",
+          "pass": true,
+          "reason": "ADX = 27 \u2014 \u2705 Trending"
+        },
+        {
+          "name": "\ud83d\udce6 Volume \u2265 1.5\u00d7",
+          "pass": false,
+          "reason": "Vol = 0.34\u00d7 \u2014 \u274c Low volume (no conviction)"
+        },
+        {
+          "name": "\u2b50 Tier 1 pattern",
+          "pass": true,
+          "reason": "\u2705 Has Tier 1 pattern"
+        },
+        {
+          "name": "\ud83c\udfc6 Tier proven (not NEW/UNSTABLE)",
+          "pass": true,
+          "reason": "Tier: STABLE \u2014 \u2705 proven"
+        },
+        {
+          "name": "\ud83d\udd2e Supertrend aligned",
+          "pass": true,
+          "reason": "\u2705 BUY with BULL supertrend"
+        }
+      ],
+      "traded": false,
+      "trade_outcome": null,
+      "trade_note": "",
+      "still_valid": false,
+      "stale_reasons": [
+        "Tide flipped DOWN \u2014 BUY now fights tide",
+        "After 3:00 PM"
+      ]
+    },
+    {
+      "time": "2026-06-22T14:13:20.168982",
+      "time_display": "14:13:20",
+      "candle_time": "2026-06-22 14:10:00",
+      "symbol": "DIVISLAB",
+      "signal": "BUY",
+      "confidence": 98,
+      "rr": 2.0,
+      "tier": "STABLE",
+      "entry": 6759.5,
+      "sl": 6739.22,
+      "t1": 6800.06,
+      "t2": 6830.48,
+      "profit_pct": 0.6,
+      "risk_pct": 0.3,
+      "primary_reason": "PRIMARY: Morning Star \u2b50 (Tier 1 \u2014 TIER 1 \u2014 POWERFUL 3-candle bottom reversal. Red(6754.5) \u2192 Star(6756.5) \u2192 Green(6...) | Buy confirmed. Entry at open of next candle.",
+      "vol_ratio": 0.08,
+      "last_price": 6759.5,
+      "quality_score": 5,
+      "hard_stops": [
+        {
+          "name": "\u23f0 Time 10:30 AM\u2013before 3:00 PM",
+          "pass": true,
+          "reason": "14:13 \u2014 \u2705 within 10:30 AM\u20133:00 PM window"
+        },
+        {
+          "name": "\ud83c\udf0a Nifty NOT choppy",
+          "pass": true,
+          "reason": "Market: UNKNOWN \u2014 \u2705 OK to trade"
+        },
+        {
+          "name": "\ud83c\udf0a Aligned with Nifty tide",
+          "pass": true,
+          "reason": "\u2705 Signal aligned with Nifty tide"
+        },
+        {
+          "name": "\ud83d\udcca Tier not UNSTABLE",
+          "pass": true,
+          "reason": "Tier: STABLE \u2014 \u2705 stable enough"
+        },
+        {
+          "name": "\u2696\ufe0f R:R \u2265 1.5",
+          "pass": true,
+          "reason": "R:R = 2.00 \u2014 \u2705"
+        }
+      ],
+      "quality_checks": [
+        {
+          "name": "\ud83d\udcaf Confidence \u2265 70%",
+          "pass": true,
+          "reason": "Conf = 98% \u2014 \u2705"
+        },
+        {
+          "name": "\ud83d\udcc8 Stock TRENDING (ADX \u2265 25)",
+          "pass": true,
+          "reason": "ADX = 28 \u2014 \u2705 Trending"
+        },
+        {
+          "name": "\ud83d\udce6 Volume \u2265 1.5\u00d7",
+          "pass": false,
+          "reason": "Vol = 0.08\u00d7 \u2014 \u274c Low volume (no conviction)"
+        },
+        {
+          "name": "\u2b50 Tier 1 pattern",
+          "pass": true,
+          "reason": "\u2705 Has Tier 1 pattern"
+        },
+        {
+          "name": "\ud83c\udfc6 Tier proven (not NEW/UNSTABLE)",
+          "pass": true,
+          "reason": "Tier: STABLE \u2014 \u2705 proven"
+        },
+        {
+          "name": "\ud83d\udd2e Supertrend aligned",
+          "pass": true,
+          "reason": "\u2705 BUY with BULL supertrend"
+        }
+      ],
+      "traded": false,
+      "trade_outcome": null,
+      "trade_note": "",
+      "still_valid": false,
+      "stale_reasons": [
+        "Tide flipped DOWN \u2014 BUY now fights tide",
+        "After 3:00 PM"
+      ]
+    },
+    {
+      "time": "2026-06-22T14:13:32.031472",
+      "time_display": "14:13:32",
+      "candle_time": "2026-06-22 14:10:00",
+      "symbol": "BIOCON",
+      "signal": "BUY",
+      "confidence": 84,
+      "rr": 2.0,
+      "tier": "STABLE",
+      "entry": 421.6,
+      "sl": 420.34,
+      "t1": 424.12,
+      "t2": 426.01,
+      "profit_pct": 0.6,
+      "risk_pct": 0.3,
+      "primary_reason": "PRIMARY: Three Black Crows \ud83d\udc26 (Tier 1 \u2014 TIER 1 \u2014 Three consecutive strong bearish candles, each closing lower. Sustained...) | Short on next open or bounce to EMA9.",
+      "vol_ratio": 0.35,
+      "last_price": 421.6,
+      "quality_score": 5,
+      "hard_stops": [
+        {
+          "name": "\u23f0 Time 10:30 AM\u2013before 3:00 PM",
+          "pass": true,
+          "reason": "14:13 \u2014 \u2705 within 10:30 AM\u20133:00 PM window"
+        },
+        {
+          "name": "\ud83c\udf0a Nifty NOT choppy",
+          "pass": true,
+          "reason": "Market: WEAK \u2014 \u2705 OK to trade"
+        },
+        {
+          "name": "\ud83c\udf0a Aligned with Nifty tide",
+          "pass": true,
+          "reason": "\u2705 Signal aligned with Nifty tide"
+        },
+        {
+          "name": "\ud83d\udcca Tier not UNSTABLE",
+          "pass": true,
+          "reason": "Tier: STABLE \u2014 \u2705 stable enough"
+        },
+        {
+          "name": "\u2696\ufe0f R:R \u2265 1.5",
+          "pass": true,
+          "reason": "R:R = 2.00 \u2014 \u2705"
+        }
+      ],
+      "quality_checks": [
+        {
+          "name": "\ud83d\udcaf Confidence \u2265 70%",
+          "pass": true,
+          "reason": "Conf = 84% \u2014 \u2705"
+        },
+        {
+          "name": "\ud83d\udcc8 Stock TRENDING (ADX \u2265 25)",
+          "pass": true,
+          "reason": "ADX = 40 \u2014 \u2705 Trending"
+        },
+        {
+          "name": "\ud83d\udce6 Volume \u2265 1.5\u00d7",
+          "pass": false,
+          "reason": "Vol = 0.35\u00d7 \u2014 \u274c Low volume (no conviction)"
+        },
+        {
+          "name": "\u2b50 Tier 1 pattern",
+          "pass": true,
+          "reason": "\u2705 Has Tier 1 pattern"
+        },
+        {
+          "name": "\ud83c\udfc6 Tier proven (not NEW/UNSTABLE)",
+          "pass": true,
+          "reason": "Tier: STABLE \u2014 \u2705 proven"
+        },
+        {
+          "name": "\ud83d\udd2e Supertrend aligned",
+          "pass": true,
+          "reason": "\u2705 BUY with BULL supertrend"
+        }
+      ],
+      "traded": false,
+      "trade_outcome": null,
+      "trade_note": "",
+      "still_valid": false,
+      "stale_reasons": [
+        "Tide flipped DOWN \u2014 BUY now fights tide",
+        "After 3:00 PM"
+      ]
+    },
+    {
+      "time": "2026-06-22T14:13:42.586923",
+      "time_display": "14:13:42",
+      "candle_time": "2026-06-22 14:10:00",
+      "symbol": "GAIL",
+      "signal": "BUY",
+      "confidence": 87,
+      "rr": 1.7,
+      "tier": "INSTANT",
+      "entry": 176.16,
+      "sl": 175.63,
+      "t1": 177.06,
+      "t2": 178.01,
+      "profit_pct": 0.51,
+      "risk_pct": 0.3,
+      "primary_reason": "PRIMARY: Morning Star \u2b50 (Tier 1 \u2014 TIER 1 \u2014 POWERFUL 3-candle bottom reversal. Red(176.1) \u2192 Star(176.1) \u2192 Green(176...) | Buy confirmed. Entry at open of next candle.",
+      "vol_ratio": 1.66,
+      "last_price": 176.16,
+      "quality_score": 6,
+      "hard_stops": [
+        {
+          "name": "\u23f0 Time 10:30 AM\u2013before 3:00 PM",
+          "pass": true,
+          "reason": "14:13 \u2014 \u2705 within 10:30 AM\u20133:00 PM window"
+        },
+        {
+          "name": "\ud83c\udf0a Nifty NOT choppy",
+          "pass": true,
+          "reason": "Market: UNKNOWN \u2014 \u2705 OK to trade"
+        },
+        {
+          "name": "\ud83c\udf0a Aligned with Nifty tide",
+          "pass": true,
+          "reason": "\u2705 Signal aligned with Nifty tide"
+        },
+        {
+          "name": "\ud83d\udcca Tier not UNSTABLE",
+          "pass": true,
+          "reason": "Tier: INSTANT \u2014 \u2705 stable enough"
+        },
+        {
+          "name": "\u2696\ufe0f R:R \u2265 1.5",
+          "pass": true,
+          "reason": "R:R = 1.70 \u2014 \u2705"
+        }
+      ],
+      "quality_checks": [
+        {
+          "name": "\ud83d\udcaf Confidence \u2265 70%",
+          "pass": true,
+          "reason": "Conf = 87% \u2014 \u2705"
+        },
+        {
+          "name": "\ud83d\udcc8 Stock TRENDING (ADX \u2265 25)",
+          "pass": true,
+          "reason": "ADX = 35 \u2014 \u2705 Trending"
+        },
+        {
+          "name": "\ud83d\udce6 Volume \u2265 1.5\u00d7",
+          "pass": true,
+          "reason": "Vol = 1.66\u00d7 \u2014 \u2705 Good conviction"
+        },
+        {
+          "name": "\u2b50 Tier 1 pattern",
+          "pass": true,
+          "reason": "\u2705 Has Tier 1 pattern"
+        },
+        {
+          "name": "\ud83c\udfc6 Tier proven (not NEW/UNSTABLE)",
+          "pass": true,
+          "reason": "Tier: INSTANT \u2014 \u2705 proven"
+        },
+        {
+          "name": "\ud83d\udd2e Supertrend aligned",
+          "pass": true,
+          "reason": "\u2705 BUY with BULL supertrend"
+        }
+      ],
+      "traded": false,
+      "trade_outcome": null,
+      "trade_note": "",
+      "still_valid": false,
+      "stale_reasons": [
+        "Tide flipped DOWN \u2014 BUY now fights tide",
+        "After 3:00 PM"
+      ]
+    },
+    {
+      "time": "2026-06-22T14:13:48.140199",
+      "time_display": "14:13:48",
+      "candle_time": "2026-06-22 14:10:00",
+      "symbol": "JUBLFOOD",
+      "signal": "BUY",
+      "confidence": 99,
+      "rr": 2.0,
+      "tier": "STABLE",
+      "entry": 433.65,
+      "sl": 432.35,
+      "t1": 436.25,
+      "t2": 438.2,
+      "profit_pct": 0.6,
+      "risk_pct": 0.3,
+      "primary_reason": "PRIMARY: Inverse Head & Shoulders \ud83d\udcca (Tier 1 \u2014 TIER 1 \u2014 Powerful bottom reversal. Three troughs: L.Sh(425.4) > Head(425.1) < R....) | Buy on neckline breakout above 429.6",
+      "vol_ratio": 0.83,
+      "last_price": 433.65,
+      "quality_score": 5,
+      "hard_stops": [
+        {
+          "name": "\u23f0 Time 10:30 AM\u2013before 3:00 PM",
+          "pass": true,
+          "reason": "14:13 \u2014 \u2705 within 10:30 AM\u20133:00 PM window"
+        },
+        {
+          "name": "\ud83c\udf0a Nifty NOT choppy",
+          "pass": true,
+          "reason": "Market: UNKNOWN \u2014 \u2705 OK to trade"
+        },
+        {
+          "name": "\ud83c\udf0a Aligned with Nifty tide",
+          "pass": true,
+          "reason": "\u2705 Signal aligned with Nifty tide"
+        },
+        {
+          "name": "\ud83d\udcca Tier not UNSTABLE",
+          "pass": true,
+          "reason": "Tier: STABLE \u2014 \u2705 stable enough"
+        },
+        {
+          "name": "\u2696\ufe0f R:R \u2265 1.5",
+          "pass": true,
+          "reason": "R:R = 2.00 \u2014 \u2705"
+        }
+      ],
+      "quality_checks": [
+        {
+          "name": "\ud83d\udcaf Confidence \u2265 70%",
+          "pass": true,
+          "reason": "Conf = 99% \u2014 \u2705"
+        },
+        {
+          "name": "\ud83d\udcc8 Stock TRENDING (ADX \u2265 25)",
+          "pass": true,
+          "reason": "ADX = 46 \u2014 \u2705 Trending"
+        },
+        {
+          "name": "\ud83d\udce6 Volume \u2265 1.5\u00d7",
+          "pass": false,
+          "reason": "Vol = 0.83\u00d7 \u2014 \u274c Low volume (no conviction)"
+        },
+        {
+          "name": "\u2b50 Tier 1 pattern",
+          "pass": true,
+          "reason": "\u2705 Has Tier 1 pattern"
+        },
+        {
+          "name": "\ud83c\udfc6 Tier proven (not NEW/UNSTABLE)",
+          "pass": true,
+          "reason": "Tier: STABLE \u2014 \u2705 proven"
+        },
+        {
+          "name": "\ud83d\udd2e Supertrend aligned",
+          "pass": true,
+          "reason": "\u2705 BUY with BULL supertrend"
+        }
+      ],
+      "traded": false,
+      "trade_outcome": null,
+      "trade_note": "",
+      "still_valid": false,
+      "stale_reasons": [
+        "Tide flipped DOWN \u2014 BUY now fights tide",
+        "After 3:00 PM"
+      ]
+    },
+    {
+      "time": "2026-06-22T14:13:56.034116",
+      "time_display": "14:13:56",
+      "candle_time": "2026-06-22 14:10:00",
+      "symbol": "PNB",
+      "signal": "BUY",
+      "confidence": 85,
+      "rr": 2.0,
+      "tier": "INSTANT",
+      "entry": 109.3,
+      "sl": 108.97,
+      "t1": 109.96,
+      "t2": 110.45,
+      "profit_pct": 0.6,
+      "risk_pct": 0.3,
+      "primary_reason": "PRIMARY: Inverse Head & Shoulders \ud83d\udcca (Tier 1 \u2014 TIER 1 \u2014 Powerful bottom reversal. Three troughs: L.Sh(109.0) > Head(108.8) < R....) | Buy on neckline breakout above 109.1",
+      "vol_ratio": 3.34,
+      "last_price": 109.3,
+      "quality_score": 5,
+      "hard_stops": [
+        {
+          "name": "\u23f0 Time 10:30 AM\u2013before 3:00 PM",
+          "pass": true,
+          "reason": "14:13 \u2014 \u2705 within 10:30 AM\u20133:00 PM window"
+        },
+        {
+          "name": "\ud83c\udf0a Nifty NOT choppy",
+          "pass": true,
+          "reason": "Market: UNKNOWN \u2014 \u2705 OK to trade"
+        },
+        {
+          "name": "\ud83c\udf0a Aligned with Nifty tide",
+          "pass": true,
+          "reason": "\u2705 Signal aligned with Nifty tide"
+        },
+        {
+          "name": "\ud83d\udcca Tier not UNSTABLE",
+          "pass": true,
+          "reason": "Tier: INSTANT \u2014 \u2705 stable enough"
+        },
+        {
+          "name": "\u2696\ufe0f R:R \u2265 1.5",
+          "pass": true,
+          "reason": "R:R = 2.00 \u2014 \u2705"
+        }
+      ],
+      "quality_checks": [
+        {
+          "name": "\ud83d\udcaf Confidence \u2265 70%",
+          "pass": true,
+          "reason": "Conf = 85% \u2014 \u2705"
+        },
+        {
+          "name": "\ud83d\udcc8 Stock TRENDING (ADX \u2265 25)",
+          "pass": false,
+          "reason": "ADX = 16 \u2014 \u274c Choppy/weak trend"
+        },
+        {
+          "name": "\ud83d\udce6 Volume \u2265 1.5\u00d7",
+          "pass": true,
+          "reason": "Vol = 3.34\u00d7 \u2014 \u2705 Good conviction"
+        },
+        {
+          "name": "\u2b50 Tier 1 pattern",
+          "pass": true,
+          "reason": "\u2705 Has Tier 1 pattern"
+        },
+        {
+          "name": "\ud83c\udfc6 Tier proven (not NEW/UNSTABLE)",
+          "pass": true,
+          "reason": "Tier: INSTANT \u2014 \u2705 proven"
+        },
+        {
+          "name": "\ud83d\udd2e Supertrend aligned",
+          "pass": true,
+          "reason": "\u2705 BUY with BULL supertrend"
+        }
+      ],
+      "traded": false,
+      "trade_outcome": null,
+      "trade_note": "",
+      "still_valid": false,
+      "stale_reasons": [
+        "Tide flipped DOWN \u2014 BUY now fights tide",
+        "After 3:00 PM"
+      ]
+    },
+    {
+      "time": "2026-06-22T14:27:57.107468",
+      "time_display": "14:27:57",
+      "candle_time": "2026-06-22 14:25:00",
+      "symbol": "INFY",
+      "signal": "BUY",
+      "confidence": 98,
+      "rr": 2.0,
+      "tier": "CONFIRMED",
+      "entry": 1075.8,
+      "sl": 1072.57,
+      "t1": 1082.26,
+      "t2": 1087.11,
+      "profit_pct": 0.6,
+      "risk_pct": 0.3,
+      "primary_reason": "PRIMARY: Bullish Engulfing \ud83d\udfe2 (Tier 1 \u2014 TIER 1 \u2014 Green body FULLY engulfs previous red. In uptrend = continuation, weake...) | Buy above engulfing high. Confirm next candle.",
+      "vol_ratio": 0.23,
+      "last_price": 1075.8,
+      "quality_score": 5,
+      "hard_stops": [
+        {
+          "name": "\u23f0 Time 10:30 AM\u2013before 3:00 PM",
+          "pass": true,
+          "reason": "14:27 \u2014 \u2705 within 10:30 AM\u20133:00 PM window"
+        },
+        {
+          "name": "\ud83c\udf0a Nifty NOT choppy",
+          "pass": true,
+          "reason": "Market: UNKNOWN \u2014 \u2705 OK to trade"
+        },
+        {
+          "name": "\ud83c\udf0a Aligned with Nifty tide",
+          "pass": true,
+          "reason": "\u2705 Signal aligned with Nifty tide"
+        },
+        {
+          "name": "\ud83d\udcca Tier not UNSTABLE",
+          "pass": true,
+          "reason": "Tier: CONFIRMED \u2014 \u2705 stable enough"
+        },
+        {
+          "name": "\u2696\ufe0f R:R \u2265 1.5",
+          "pass": true,
+          "reason": "R:R = 2.00 \u2014 \u2705"
+        }
+      ],
+      "quality_checks": [
+        {
+          "name": "\ud83d\udcaf Confidence \u2265 70%",
+          "pass": true,
+          "reason": "Conf = 98% \u2014 \u2705"
+        },
+        {
+          "name": "\ud83d\udcc8 Stock TRENDING (ADX \u2265 25)",
+          "pass": true,
+          "reason": "ADX = 29 \u2014 \u2705 Trending"
+        },
+        {
+          "name": "\ud83d\udce6 Volume \u2265 1.5\u00d7",
+          "pass": false,
+          "reason": "Vol = 0.23\u00d7 \u2014 \u274c Low volume (no conviction)"
+        },
+        {
+          "name": "\u2b50 Tier 1 pattern",
+          "pass": true,
+          "reason": "\u2705 Has Tier 1 pattern"
+        },
+        {
+          "name": "\ud83c\udfc6 Tier proven (not NEW/UNSTABLE)",
+          "pass": true,
+          "reason": "Tier: CONFIRMED \u2014 \u2705 proven"
+        },
+        {
+          "name": "\ud83d\udd2e Supertrend aligned",
+          "pass": true,
+          "reason": "\u2705 BUY with BULL supertrend"
+        }
+      ],
+      "traded": false,
+      "trade_outcome": null,
+      "trade_note": "",
+      "still_valid": false,
+      "stale_reasons": [
+        "Tide flipped DOWN \u2014 BUY now fights tide",
+        "After 3:00 PM"
+      ]
+    },
+    {
+      "time": "2026-06-22T14:27:57.232438",
+      "time_display": "14:27:57",
+      "candle_time": "2026-06-22 14:25:00",
+      "symbol": "JUBLFOOD",
+      "signal": "BUY",
+      "confidence": 91,
+      "rr": 2.0,
+      "tier": "STABLE",
+      "entry": 432.9,
+      "sl": 431.6,
+      "t1": 435.5,
+      "t2": 437.45,
+      "profit_pct": 0.6,
+      "risk_pct": 0.3,
+      "primary_reason": "PRIMARY: Bullish Engulfing \ud83d\udfe2 (Tier 1 \u2014 TIER 1 \u2014 Green body FULLY engulfs previous red. In uptrend = continuation, weake...) | Buy above engulfing high. Confirm next candle.",
+      "vol_ratio": 0.24,
+      "last_price": 432.9,
+      "quality_score": 5,
+      "hard_stops": [
+        {
+          "name": "\u23f0 Time 10:30 AM\u2013before 3:00 PM",
+          "pass": true,
+          "reason": "14:27 \u2014 \u2705 within 10:30 AM\u20133:00 PM window"
+        },
+        {
+          "name": "\ud83c\udf0a Nifty NOT choppy",
+          "pass": true,
+          "reason": "Market: WEAK \u2014 \u2705 OK to trade"
+        },
+        {
+          "name": "\ud83c\udf0a Aligned with Nifty tide",
+          "pass": true,
+          "reason": "\u2705 Signal aligned with Nifty tide"
+        },
+        {
+          "name": "\ud83d\udcca Tier not UNSTABLE",
+          "pass": true,
+          "reason": "Tier: STABLE \u2014 \u2705 stable enough"
+        },
+        {
+          "name": "\u2696\ufe0f R:R \u2265 1.5",
+          "pass": true,
+          "reason": "R:R = 2.00 \u2014 \u2705"
+        }
+      ],
+      "quality_checks": [
+        {
+          "name": "\ud83d\udcaf Confidence \u2265 70%",
+          "pass": true,
+          "reason": "Conf = 91% \u2014 \u2705"
+        },
+        {
+          "name": "\ud83d\udcc8 Stock TRENDING (ADX \u2265 25)",
+          "pass": true,
+          "reason": "ADX = 43 \u2014 \u2705 Trending"
+        },
+        {
+          "name": "\ud83d\udce6 Volume \u2265 1.5\u00d7",
+          "pass": false,
+          "reason": "Vol = 0.24\u00d7 \u2014 \u274c Low volume (no conviction)"
+        },
+        {
+          "name": "\u2b50 Tier 1 pattern",
+          "pass": true,
+          "reason": "\u2705 Has Tier 1 pattern"
+        },
+        {
+          "name": "\ud83c\udfc6 Tier proven (not NEW/UNSTABLE)",
+          "pass": true,
+          "reason": "Tier: STABLE \u2014 \u2705 proven"
+        },
+        {
+          "name": "\ud83d\udd2e Supertrend aligned",
+          "pass": true,
+          "reason": "\u2705 BUY with BULL supertrend"
+        }
+      ],
+      "traded": false,
+      "trade_outcome": null,
+      "trade_note": "",
+      "still_valid": false,
+      "stale_reasons": [
+        "Tide flipped DOWN \u2014 BUY now fights tide",
+        "After 3:00 PM"
+      ]
+    },
+    {
+      "time": "2026-06-22T14:28:04.374927",
+      "time_display": "14:28:04",
+      "candle_time": "2026-06-22 14:25:00",
+      "symbol": "ADANIENT",
+      "signal": "BUY",
+      "confidence": 99,
+      "rr": 1.67,
+      "tier": "INSTANT",
+      "entry": 3060.0,
+      "sl": 3048.98,
+      "t1": 3078.36,
+      "t2": 3092.13,
+      "profit_pct": 0.6,
+      "risk_pct": 0.36,
+      "primary_reason": "PRIMARY: PDH Breakout \ud83d\ude80 (Tier 1 \u2014 Price 3060.0 broke ABOVE Prev Day High 3051.9. KEY LEVEL \u2014 institutional stop hu...) | Entry NOW. SL below PDH (3051.9). Volume must be 1.5x+",
+      "vol_ratio": 1.93,
+      "last_price": 3060.0,
+      "quality_score": 6,
+      "hard_stops": [
+        {
+          "name": "\u23f0 Time 10:30 AM\u2013before 3:00 PM",
+          "pass": true,
+          "reason": "14:28 \u2014 \u2705 within 10:30 AM\u20133:00 PM window"
+        },
+        {
+          "name": "\ud83c\udf0a Nifty NOT choppy",
+          "pass": true,
+          "reason": "Market: UNKNOWN \u2014 \u2705 OK to trade"
+        },
+        {
+          "name": "\ud83c\udf0a Aligned with Nifty tide",
+          "pass": true,
+          "reason": "\u2705 Signal aligned with Nifty tide"
+        },
+        {
+          "name": "\ud83d\udcca Tier not UNSTABLE",
+          "pass": true,
+          "reason": "Tier: INSTANT \u2014 \u2705 stable enough"
+        },
+        {
+          "name": "\u2696\ufe0f R:R \u2265 1.5",
+          "pass": true,
+          "reason": "R:R = 1.67 \u2014 \u2705"
+        }
+      ],
+      "quality_checks": [
+        {
+          "name": "\ud83d\udcaf Confidence \u2265 70%",
+          "pass": true,
+          "reason": "Conf = 99% \u2014 \u2705"
+        },
+        {
+          "name": "\ud83d\udcc8 Stock TRENDING (ADX \u2265 25)",
+          "pass": true,
+          "reason": "ADX = 29 \u2014 \u2705 Trending"
+        },
+        {
+          "name": "\ud83d\udce6 Volume \u2265 1.5\u00d7",
+          "pass": true,
+          "reason": "Vol = 1.93\u00d7 \u2014 \u2705 Good conviction"
+        },
+        {
+          "name": "\u2b50 Tier 1 pattern",
+          "pass": true,
+          "reason": "\u2705 Has Tier 1 pattern"
+        },
+        {
+          "name": "\ud83c\udfc6 Tier proven (not NEW/UNSTABLE)",
+          "pass": true,
+          "reason": "Tier: INSTANT \u2014 \u2705 proven"
+        },
+        {
+          "name": "\ud83d\udd2e Supertrend aligned",
+          "pass": true,
+          "reason": "\u2705 BUY with BULL supertrend"
+        }
+      ],
+      "traded": false,
+      "trade_outcome": null,
+      "trade_note": "",
+      "still_valid": false,
+      "stale_reasons": [
+        "Tide flipped DOWN \u2014 BUY now fights tide",
+        "After 3:00 PM"
+      ]
+    },
+    {
+      "time": "2026-06-22T14:33:09.965361",
+      "time_display": "14:33:09",
+      "candle_time": "2026-06-22 14:30:00",
+      "symbol": "PNB",
+      "signal": "BUY",
+      "confidence": 97,
+      "rr": 2.0,
+      "tier": "STABLE",
+      "entry": 109.46,
+      "sl": 109.13,
+      "t1": 110.12,
+      "t2": 110.61,
+      "profit_pct": 0.6,
+      "risk_pct": 0.3,
+      "primary_reason": "PRIMARY: Inverse Head & Shoulders \ud83d\udcca (Tier 1 \u2014 TIER 1 \u2014 Powerful bottom reversal. Three troughs: L.Sh(109.0) > Head(108.8) < R....) | Buy on neckline breakout above 109.1",
+      "vol_ratio": 1.46,
+      "last_price": 109.46,
+      "quality_score": 5,
+      "hard_stops": [
+        {
+          "name": "\u23f0 Time 10:30 AM\u2013before 3:00 PM",
+          "pass": true,
+          "reason": "14:33 \u2014 \u2705 within 10:30 AM\u20133:00 PM window"
+        },
+        {
+          "name": "\ud83c\udf0a Nifty NOT choppy",
+          "pass": true,
+          "reason": "Market: UNKNOWN \u2014 \u2705 OK to trade"
+        },
+        {
+          "name": "\ud83c\udf0a Aligned with Nifty tide",
+          "pass": true,
+          "reason": "\u2705 Signal aligned with Nifty tide"
+        },
+        {
+          "name": "\ud83d\udcca Tier not UNSTABLE",
+          "pass": true,
+          "reason": "Tier: STABLE \u2014 \u2705 stable enough"
+        },
+        {
+          "name": "\u2696\ufe0f R:R \u2265 1.5",
+          "pass": true,
+          "reason": "R:R = 2.00 \u2014 \u2705"
+        }
+      ],
+      "quality_checks": [
+        {
+          "name": "\ud83d\udcaf Confidence \u2265 70%",
+          "pass": true,
+          "reason": "Conf = 97% \u2014 \u2705"
+        },
+        {
+          "name": "\ud83d\udcc8 Stock TRENDING (ADX \u2265 25)",
+          "pass": true,
+          "reason": "ADX = 25 \u2014 \u2705 Trending"
+        },
+        {
+          "name": "\ud83d\udce6 Volume \u2265 1.5\u00d7",
+          "pass": false,
+          "reason": "Vol = 1.46\u00d7 \u2014 \u274c Low volume (no conviction)"
+        },
+        {
+          "name": "\u2b50 Tier 1 pattern",
+          "pass": true,
+          "reason": "\u2705 Has Tier 1 pattern"
+        },
+        {
+          "name": "\ud83c\udfc6 Tier proven (not NEW/UNSTABLE)",
+          "pass": true,
+          "reason": "Tier: STABLE \u2014 \u2705 proven"
+        },
+        {
+          "name": "\ud83d\udd2e Supertrend aligned",
+          "pass": true,
+          "reason": "\u2705 BUY with BULL supertrend"
+        }
+      ],
+      "traded": false,
+      "trade_outcome": null,
+      "trade_note": "",
+      "still_valid": false,
+      "stale_reasons": [
+        "Tide flipped DOWN \u2014 BUY now fights tide",
+        "After 3:00 PM"
+      ]
+    },
+    {
+      "time": "2026-06-22T14:38:10.042865",
+      "time_display": "14:38:10",
+      "candle_time": "2026-06-22 14:35:00",
+      "symbol": "PIDILITIND",
+      "signal": "BUY",
+      "confidence": 85,
+      "rr": 2.0,
+      "tier": "CONFIRMED",
+      "entry": 1561.3,
+      "sl": 1556.62,
+      "t1": 1570.66,
+      "t2": 1565.56,
+      "profit_pct": 0.6,
+      "risk_pct": 0.3,
+      "primary_reason": "PRIMARY: Inverse Head & Shoulders \ud83d\udcca (Tier 1 \u2014 TIER 1 \u2014 Powerful bottom reversal. Three troughs: L.Sh(1559.0) > Head(1558.7) < ...) | Buy on neckline breakout above 1561.0",
+      "vol_ratio": 0.45,
+      "last_price": 1561.3,
+      "quality_score": 5,
+      "hard_stops": [
+        {
+          "name": "\u23f0 Time 10:30 AM\u2013before 3:00 PM",
+          "pass": true,
+          "reason": "14:38 \u2014 \u2705 within 10:30 AM\u20133:00 PM window"
+        },
+        {
+          "name": "\ud83c\udf0a Nifty NOT choppy",
+          "pass": true,
+          "reason": "Market: UNKNOWN \u2014 \u2705 OK to trade"
+        },
+        {
+          "name": "\ud83c\udf0a Aligned with Nifty tide",
+          "pass": true,
+          "reason": "\u2705 Signal aligned with Nifty tide"
+        },
+        {
+          "name": "\ud83d\udcca Tier not UNSTABLE",
+          "pass": true,
+          "reason": "Tier: CONFIRMED \u2014 \u2705 stable enough"
+        },
+        {
+          "name": "\u2696\ufe0f R:R \u2265 1.5",
+          "pass": true,
+          "reason": "R:R = 2.00 \u2014 \u2705"
+        }
+      ],
+      "quality_checks": [
+        {
+          "name": "\ud83d\udcaf Confidence \u2265 70%",
+          "pass": true,
+          "reason": "Conf = 85% \u2014 \u2705"
+        },
+        {
+          "name": "\ud83d\udcc8 Stock TRENDING (ADX \u2265 25)",
+          "pass": true,
+          "reason": "ADX = 32 \u2014 \u2705 Trending"
+        },
+        {
+          "name": "\ud83d\udce6 Volume \u2265 1.5\u00d7",
+          "pass": false,
+          "reason": "Vol = 0.45\u00d7 \u2014 \u274c Low volume (no conviction)"
+        },
+        {
+          "name": "\u2b50 Tier 1 pattern",
+          "pass": true,
+          "reason": "\u2705 Has Tier 1 pattern"
+        },
+        {
+          "name": "\ud83c\udfc6 Tier proven (not NEW/UNSTABLE)",
+          "pass": true,
+          "reason": "Tier: CONFIRMED \u2014 \u2705 proven"
+        },
+        {
+          "name": "\ud83d\udd2e Supertrend aligned",
+          "pass": true,
+          "reason": "\u2705 BUY with BULL supertrend"
+        }
+      ],
+      "traded": false,
+      "trade_outcome": null,
+      "trade_note": "",
+      "still_valid": false,
+      "stale_reasons": [
+        "Tide flipped DOWN \u2014 BUY now fights tide",
+        "After 3:00 PM"
+      ]
+    },
+    {
+      "time": "2026-06-22T14:48:02.420956",
+      "time_display": "14:48:02",
+      "candle_time": "2026-06-22 14:45:00",
+      "symbol": "ADANIENT",
+      "signal": "BUY",
+      "confidence": 98,
+      "rr": 2.0,
+      "tier": "STABLE",
+      "entry": 3050.0,
+      "sl": 3040.85,
+      "t1": 3068.3,
+      "t2": 3082.03,
+      "profit_pct": 0.6,
+      "risk_pct": 0.3,
+      "primary_reason": "PRIMARY: Bullish Engulfing \ud83d\udfe2 (Tier 1 \u2014 TIER 1 \u2014 Green body FULLY engulfs previous red. In uptrend = continuation, weake...) | Buy above engulfing high. Confirm next candle.",
+      "vol_ratio": 0.17,
+      "last_price": 3050.0,
+      "quality_score": 5,
+      "hard_stops": [
+        {
+          "name": "\u23f0 Time 10:30 AM\u2013before 3:00 PM",
+          "pass": true,
+          "reason": "14:48 \u2014 \u2705 within 10:30 AM\u20133:00 PM window"
+        },
+        {
+          "name": "\ud83c\udf0a Nifty NOT choppy",
+          "pass": true,
+          "reason": "Market: UNKNOWN \u2014 \u2705 OK to trade"
+        },
+        {
+          "name": "\ud83c\udf0a Aligned with Nifty tide",
+          "pass": true,
+          "reason": "\u2705 Signal aligned with Nifty tide"
+        },
+        {
+          "name": "\ud83d\udcca Tier not UNSTABLE",
+          "pass": true,
+          "reason": "Tier: STABLE \u2014 \u2705 stable enough"
+        },
+        {
+          "name": "\u2696\ufe0f R:R \u2265 1.5",
+          "pass": true,
+          "reason": "R:R = 2.00 \u2014 \u2705"
+        }
+      ],
+      "quality_checks": [
+        {
+          "name": "\ud83d\udcaf Confidence \u2265 70%",
+          "pass": true,
+          "reason": "Conf = 98% \u2014 \u2705"
+        },
+        {
+          "name": "\ud83d\udcc8 Stock TRENDING (ADX \u2265 25)",
+          "pass": true,
+          "reason": "ADX = 34 \u2014 \u2705 Trending"
+        },
+        {
+          "name": "\ud83d\udce6 Volume \u2265 1.5\u00d7",
+          "pass": false,
+          "reason": "Vol = 0.17\u00d7 \u2014 \u274c Low volume (no conviction)"
+        },
+        {
+          "name": "\u2b50 Tier 1 pattern",
+          "pass": true,
+          "reason": "\u2705 Has Tier 1 pattern"
+        },
+        {
+          "name": "\ud83c\udfc6 Tier proven (not NEW/UNSTABLE)",
+          "pass": true,
+          "reason": "Tier: STABLE \u2014 \u2705 proven"
+        },
+        {
+          "name": "\ud83d\udd2e Supertrend aligned",
+          "pass": true,
+          "reason": "\u2705 BUY with BULL supertrend"
+        }
+      ],
+      "traded": false,
+      "trade_outcome": null,
+      "trade_note": "",
+      "still_valid": false,
+      "stale_reasons": [
+        "Tide flipped DOWN \u2014 BUY now fights tide",
+        "After 3:00 PM"
+      ]
+    },
+    {
+      "time": "2026-06-22T14:53:03.091856",
+      "time_display": "14:53:03",
+      "candle_time": "2026-06-22 14:50:00",
+      "symbol": "AUROPHARMA",
+      "signal": "BUY",
+      "confidence": 99,
+      "rr": 2.0,
+      "tier": "STABLE",
+      "entry": 1494.0,
+      "sl": 1489.52,
+      "t1": 1502.96,
+      "t2": 1498.15,
+      "profit_pct": 0.6,
+      "risk_pct": 0.3,
+      "primary_reason": "PRIMARY: Inverse Head & Shoulders \ud83d\udcca (Tier 1 \u2014 TIER 1 \u2014 Powerful bottom reversal. Three troughs: L.Sh(1481.5) > Head(1477.9) < ...) | Buy on neckline breakout above 1490.8",
+      "vol_ratio": 0.28,
+      "last_price": 1494.0,
+      "quality_score": 5,
+      "hard_stops": [
+        {
+          "name": "\u23f0 Time 10:30 AM\u2013before 3:00 PM",
+          "pass": true,
+          "reason": "14:53 \u2014 \u2705 within 10:30 AM\u20133:00 PM window"
+        },
+        {
+          "name": "\ud83c\udf0a Nifty NOT choppy",
+          "pass": true,
+          "reason": "Market: UNKNOWN \u2014 \u2705 OK to trade"
+        },
+        {
+          "name": "\ud83c\udf0a Aligned with Nifty tide",
+          "pass": true,
+          "reason": "\u2705 Signal aligned with Nifty tide"
+        },
+        {
+          "name": "\ud83d\udcca Tier not UNSTABLE",
+          "pass": true,
+          "reason": "Tier: STABLE \u2014 \u2705 stable enough"
+        },
+        {
+          "name": "\u2696\ufe0f R:R \u2265 1.5",
+          "pass": true,
+          "reason": "R:R = 2.00 \u2014 \u2705"
+        }
+      ],
+      "quality_checks": [
+        {
+          "name": "\ud83d\udcaf Confidence \u2265 70%",
+          "pass": true,
+          "reason": "Conf = 99% \u2014 \u2705"
+        },
+        {
+          "name": "\ud83d\udcc8 Stock TRENDING (ADX \u2265 25)",
+          "pass": true,
+          "reason": "ADX = 28 \u2014 \u2705 Trending"
+        },
+        {
+          "name": "\ud83d\udce6 Volume \u2265 1.5\u00d7",
+          "pass": false,
+          "reason": "Vol = 0.28\u00d7 \u2014 \u274c Low volume (no conviction)"
+        },
+        {
+          "name": "\u2b50 Tier 1 pattern",
+          "pass": true,
+          "reason": "\u2705 Has Tier 1 pattern"
+        },
+        {
+          "name": "\ud83c\udfc6 Tier proven (not NEW/UNSTABLE)",
+          "pass": true,
+          "reason": "Tier: STABLE \u2014 \u2705 proven"
+        },
+        {
+          "name": "\ud83d\udd2e Supertrend aligned",
+          "pass": true,
+          "reason": "\u2705 BUY with BULL supertrend"
+        }
+      ],
+      "traded": false,
+      "trade_outcome": null,
+      "trade_note": "",
+      "still_valid": false,
+      "stale_reasons": [
+        "Tide flipped DOWN \u2014 BUY now fights tide",
+        "After 3:00 PM"
+      ]
+    },
+    {
+      "time": "2026-06-22T14:58:03.142257",
+      "time_display": "14:58:03",
+      "candle_time": "2026-06-22 14:55:00",
+      "symbol": "ADANIENT",
+      "signal": "BUY",
+      "confidence": 98,
+      "rr": 2.0,
+      "tier": "STABLE",
+      "entry": 3048.0,
+      "sl": 3038.86,
+      "t1": 3066.28,
+      "t2": 3079.99,
+      "profit_pct": 0.6,
+      "risk_pct": 0.3,
+      "primary_reason": "PRIMARY: Inverse Head & Shoulders \ud83d\udcca (Tier 1 \u2014 TIER 1 \u2014 Powerful bottom reversal. Three troughs: L.Sh(3030.2) > Head(3029.0) < ...) | Buy on neckline breakout above 3048.8",
+      "vol_ratio": 0.23,
+      "last_price": 3048.0,
+      "quality_score": 5,
+      "hard_stops": [
+        {
+          "name": "\u23f0 Time 10:30 AM\u2013before 3:00 PM",
+          "pass": true,
+          "reason": "14:58 \u2014 \u2705 within 10:30 AM\u20133:00 PM window"
+        },
+        {
+          "name": "\ud83c\udf0a Nifty NOT choppy",
+          "pass": true,
+          "reason": "Market: UNKNOWN \u2014 \u2705 OK to trade"
+        },
+        {
+          "name": "\ud83c\udf0a Aligned with Nifty tide",
+          "pass": true,
+          "reason": "\u2705 Signal aligned with Nifty tide"
+        },
+        {
+          "name": "\ud83d\udcca Tier not UNSTABLE",
+          "pass": true,
+          "reason": "Tier: STABLE \u2014 \u2705 stable enough"
+        },
+        {
+          "name": "\u2696\ufe0f R:R \u2265 1.5",
+          "pass": true,
+          "reason": "R:R = 2.00 \u2014 \u2705"
+        }
+      ],
+      "quality_checks": [
+        {
+          "name": "\ud83d\udcaf Confidence \u2265 70%",
+          "pass": true,
+          "reason": "Conf = 98% \u2014 \u2705"
+        },
+        {
+          "name": "\ud83d\udcc8 Stock TRENDING (ADX \u2265 25)",
+          "pass": true,
+          "reason": "ADX = 34 \u2014 \u2705 Trending"
+        },
+        {
+          "name": "\ud83d\udce6 Volume \u2265 1.5\u00d7",
+          "pass": false,
+          "reason": "Vol = 0.23\u00d7 \u2014 \u274c Low volume (no conviction)"
+        },
+        {
+          "name": "\u2b50 Tier 1 pattern",
+          "pass": true,
+          "reason": "\u2705 Has Tier 1 pattern"
+        },
+        {
+          "name": "\ud83c\udfc6 Tier proven (not NEW/UNSTABLE)",
+          "pass": true,
+          "reason": "Tier: STABLE \u2014 \u2705 proven"
+        },
+        {
+          "name": "\ud83d\udd2e Supertrend aligned",
+          "pass": true,
+          "reason": "\u2705 BUY with BULL supertrend"
+        }
+      ],
+      "traded": false,
+      "trade_outcome": null,
+      "trade_note": "",
+      "still_valid": false,
+      "stale_reasons": [
+        "Tide flipped DOWN \u2014 BUY now fights tide",
+        "After 3:00 PM"
+      ]
+    },
+    {
+      "time": "2026-06-22T14:58:03.410051",
+      "time_display": "14:58:03",
+      "candle_time": "2026-06-22 14:55:00",
+      "symbol": "ADANIGREEN",
+      "signal": "BUY",
+      "confidence": 73,
+      "rr": 2.0,
+      "tier": "CONFIRMED",
+      "entry": 1535.3,
+      "sl": 1530.69,
+      "t1": 1544.52,
+      "t2": 1551.43,
+      "profit_pct": 0.6,
+      "risk_pct": 0.3,
+      "primary_reason": "PRIMARY: Evening Star \u2b50 (Tier 1 \u2014 TIER 1 \u2014 POWERFUL 3-candle top reversal. Green(1535.9) \u2192 Star(1535.9) \u2192 Red(1535...) | Short at open of next candle.",
+      "vol_ratio": 0.32,
+      "last_price": 1535.3,
+      "quality_score": 5,
+      "hard_stops": [
+        {
+          "name": "\u23f0 Time 10:30 AM\u2013before 3:00 PM",
+          "pass": true,
+          "reason": "14:58 \u2014 \u2705 within 10:30 AM\u20133:00 PM window"
+        },
+        {
+          "name": "\ud83c\udf0a Nifty NOT choppy",
+          "pass": true,
+          "reason": "Market: UNKNOWN \u2014 \u2705 OK to trade"
+        },
+        {
+          "name": "\ud83c\udf0a Aligned with Nifty tide",
+          "pass": true,
+          "reason": "\u2705 Signal aligned with Nifty tide"
+        },
+        {
+          "name": "\ud83d\udcca Tier not UNSTABLE",
+          "pass": true,
+          "reason": "Tier: CONFIRMED \u2014 \u2705 stable enough"
+        },
+        {
+          "name": "\u2696\ufe0f R:R \u2265 1.5",
+          "pass": true,
+          "reason": "R:R = 2.00 \u2014 \u2705"
+        }
+      ],
+      "quality_checks": [
+        {
+          "name": "\ud83d\udcaf Confidence \u2265 70%",
+          "pass": true,
+          "reason": "Conf = 73% \u2014 \u2705"
+        },
+        {
+          "name": "\ud83d\udcc8 Stock TRENDING (ADX \u2265 25)",
+          "pass": true,
+          "reason": "ADX = 40 \u2014 \u2705 Trending"
+        },
+        {
+          "name": "\ud83d\udce6 Volume \u2265 1.5\u00d7",
+          "pass": false,
+          "reason": "Vol = 0.32\u00d7 \u2014 \u274c Low volume (no conviction)"
+        },
+        {
+          "name": "\u2b50 Tier 1 pattern",
+          "pass": true,
+          "reason": "\u2705 Has Tier 1 pattern"
+        },
+        {
+          "name": "\ud83c\udfc6 Tier proven (not NEW/UNSTABLE)",
+          "pass": true,
+          "reason": "Tier: CONFIRMED \u2014 \u2705 proven"
+        },
+        {
+          "name": "\ud83d\udd2e Supertrend aligned",
+          "pass": true,
+          "reason": "\u2705 BUY with BULL supertrend"
+        }
+      ],
+      "traded": false,
+      "trade_outcome": null,
+      "trade_note": "",
+      "still_valid": false,
+      "stale_reasons": [
+        "Tide flipped DOWN \u2014 BUY now fights tide",
+        "After 3:00 PM"
+      ]
+    }
+  ]
+}
